@@ -1,0 +1,39 @@
+[project]
+name = "hackathon-starter"
+version = "0.1.0"
+description = "4-hour hackathon skeleton: CDK, API Gateway, Lambda, Strands agent on AgentCore"
+requires-python = ">=3.13"
+# Runtime dependencies of the API Lambda (packaged into .build/common_layer by `make build`)
+dependencies = [
+    "aws-lambda-powertools>=3.36.0",
+    "pydantic>=2.12.0",
+    "boto3",
+]
+
+[dependency-groups]
+# Runtime dependencies of the agent (packaged into .build/agent by `make build`)
+agent = [
+    "strands-agents>=1.65.0",
+    "bedrock-agentcore>=1.26.0",
+]
+dev = [
+    "aws-cdk-lib>=2.277.0",
+    "constructs>=10.0.0",
+    "pytest",
+    "requests",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev", "agent"]
+
+[tool.pytest.ini_options]
+testpaths = "tests"
+
+[tool.ruff]
+line-length = 150
+exclude = [".venv", ".build", "cdk.out", "node_modules"]
+
+[tool.ruff.format]
+quote-style = "single"
