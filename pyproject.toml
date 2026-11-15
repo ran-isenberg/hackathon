@@ -1,7 +1,7 @@
 [project]
 name = "hackathon-starter"
 version = "0.1.0"
-description = "4-hour hackathon skeleton: CDK, API Gateway, Lambda, Strands agent on AgentCore"
+description = "2-hour hackathon skeleton: CDK, API Gateway, Lambda, Strands agent on AgentCore"
 requires-python = ">=3.13"
 # Runtime dependencies of the API Lambda (packaged into .build/common_layer by `make build`)
 dependencies = [

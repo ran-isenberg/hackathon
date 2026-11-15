@@ -97,4 +97,4 @@ body = json.loads(response['response'].read())
 ## Local runs
 
 - Agent alone: `uv run python service/agent/main.py`, then `curl -X POST localhost:8080/invocations -H 'Content-Type: application/json' -d '{"message":"hi"}'`. Needs AWS credentials with Bedrock access.
-- Web and API without AWS: deploy once with `MOCK_AGENT=true` and build the page against the URL.
+- Web: deploy once and build the page against the real URL.

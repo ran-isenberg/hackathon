@@ -54,16 +54,15 @@ My advice. About 140 words in total.
 
 - The demo starts one click from the punchline. No typing, no login, no scrolling.
 - Warm up the agent with a call two minutes before going on. The first call to a new session is slow.
-- Keep the `?demo=1` offline tab open next to the live one.
-- Record a backup video at feature freeze. If the live demo stalls for 5 seconds, say one prepared line and play it.
+- The demo is always live. If a call stalls for 5 seconds, say one prepared line and click again, or switch to a second warmed tab.
 - Zoom the browser so the result is readable from the back row. Test on a 1280 by 720 window.
 - Turn off notifications. Close every other tab.
 
 ## Rehearsal
 
 - Three timed run-throughs before the buffer. Stop only when two in a row finish under the limit.
-- Rehearse the handover between speaker and demo driver, and the fallback line.
-- Rehearse once with the backup video instead of the live demo.
+- Rehearse the handover between speaker and demo driver, and the recovery line.
+- Rehearse once with a stalled call, so the recovery line is natural.
 - Ask a teammate from another lane what they remember ten seconds after. If it is not the punchline, cut until it is.
 
 ## Sources

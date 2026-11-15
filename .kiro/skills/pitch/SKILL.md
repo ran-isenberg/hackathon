@@ -1,31 +1,28 @@
 ---
 name: pitch
-description: Use after the feature freeze to write the timed pitch script and slide outline from the spec, the rubric and what the demo really does. Maps every line of the pitch to a judging criterion.
+description: Use to build the demo pitch from the spec and the rubric - a timed script, who says and clicks what, a three-slide outline and a live recovery line.
 ---
 
 # Pitch
 
-Run by the lead at about 2:45. Output goes to `docs/PITCH.md`. Read `docs/PRESENTATION_TIPS.md` first and follow its 60-second structure.
+Step 3 of 3. Output goes to `docs/PITCH.md`. Read `docs/PRESENTATION_TIPS.md` first.
 
-## Inputs to ask for
+## Ask for
 
-1. The pitch length in seconds. Assume 60 if nobody knows.
-2. What the demo really does now, including anything from the cut list.
-3. Who presents and who drives the demo.
+1. The pitch length. Assume 60 seconds.
+2. What the demo really does now.
+3. Who presents and who drives.
 
 ## Write
 
-1. The script, word for word, at 140 words per minute. For 60 seconds that is 140 words at most.
-   - Line 1: the problem in one sentence, stated with a straight face.
-   - Middle: the one live moment from the demo script, with the exact click and the exact words said while it loads.
-   - Last line: the twist and the name.
-2. Next to each line, the rubric criterion it scores, using the organisers' own words so judges can tick the box.
-3. A three-slide outline: title and tagline, the live demo, the closing line. No architecture slide.
-4. The fallback: the sentence to say while switching to the backup video if the demo stalls for 5 seconds.
-5. A rehearsal checklist: timer, warm-up call to the agent, browser zoom, `?demo=1` tab open, backup video open.
+1. The script, word for word, at 140 words a minute: the problem in one line, the live moment, the twist and the name. Mark the rubric criterion each line scores.
+2. A two-column table of what the presenter says and what the driver clicks, so the live moment lands on the right word.
+3. Three slides: title and tagline, the live demo, the closing line.
+4. The live recovery line, for when a call stalls for 5 seconds.
+5. A rehearsal checklist: timer, warm-up call, browser zoom, two warmed tabs.
 
 ## Rules
 
-- Claim only what the demo shows. Judges notice.
+- Claim only what the demo shows.
 - If the idea is funny, pitch it deadpan as a serious product.
-- Cut any sentence that does not score against the rubric.
+- Cut any sentence that scores nothing on the rubric.
