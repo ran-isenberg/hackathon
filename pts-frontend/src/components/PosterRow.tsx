@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, Text, View} from 'react-native';
 import {FocusPressable} from './FocusPressable';
 import {posters} from '../data/home';
 import {colors} from '../theme/colors';
@@ -11,7 +11,8 @@ export const PosterRow = () => (
         key={p.id}
         testID={`poster-${p.id}`}
         accessibilityLabel={p.title}
-        style={[styles.poster, {backgroundColor: p.color}]}>
+        style={styles.poster}>
+        <Image source={p.image} style={styles.image} resizeMode="cover" />
         <View style={styles.shade} />
         <Text style={styles.title}>{p.title}</Text>
       </FocusPressable>
@@ -30,10 +31,15 @@ const styles = StyleSheet.create({
     padding: 8,
     overflow: 'hidden',
   },
+  image: {...StyleSheet.absoluteFillObject, width: '100%', height: '100%'},
   shade: {
-    ...StyleSheet.absoluteFillObject,
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 44,
     backgroundColor: '#000',
-    opacity: 0.25,
+    opacity: 0.45,
   },
   title: {color: colors.text, fontSize: 12, fontWeight: '800'},
 });

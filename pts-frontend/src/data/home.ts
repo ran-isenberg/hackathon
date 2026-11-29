@@ -1,9 +1,11 @@
+import {ImageSourcePropType} from 'react-native';
+
 // Placeholder content for the fake Fire TV home screen.
 // Titles/colors are fictional; no real posters are used.
 export interface Poster {
   id: string;
   title: string;
-  color: string;
+  image: ImageSourcePropType;
 }
 
 export interface AppTile {
@@ -33,17 +35,21 @@ export const hero = {
 };
 
 export const posters: Poster[] = [
-  {id: 'p1', title: 'EMBER', color: '#7A3B22'},
-  {id: 'p2', title: 'GRAND PRIX', color: '#3C5A8A'},
-  {id: 'p3', title: 'DARK PACK', color: '#3E4A3A'},
-  {id: 'p4', title: 'THE CLINIC', color: '#2F4F6F'},
-  {id: 'p5', title: 'ALL HER FAULT', color: '#8A6B5B'},
-  {id: 'p6', title: 'HIGHWAY', color: '#5A4A2A'},
+  {id: 'p1', title: 'CINDERFALL', image: require('../assets/poster1.jpg')},
+  {
+    id: 'p2',
+    title: 'TURBO LAP: THE MOVIE',
+    image: require('../assets/poster2.jpg'),
+  },
+  {id: 'p3', title: 'DARK HOUND', image: require('../assets/poster3.jpg')},
+  {id: 'p4', title: 'THE WARD', image: require('../assets/poster4.jpg')},
+  {id: 'p5', title: 'ALL HIS FAULT', image: require('../assets/poster5.jpg')},
+  {id: 'p6', title: 'HIGHWAY 9', image: require('../assets/poster6.jpg')},
 ];
 
 export const apps: AppTile[] = [
   {id: 'netflix', name: 'NETFLIX', bg: '#141414', fg: '#E50914'},
-  {id: 'a2', name: 'prime video', bg: '#1A98FF', fg: '#FFFFFF'},
+  {id: 'prime', name: 'prime video', bg: '#1A98FF', fg: '#FFFFFF'},
   {id: 'a3', name: 'YouTube', bg: '#F1F1F1', fg: '#CC0000'},
   {id: 'a4', name: 'Disney+', bg: '#0B2A4A', fg: '#FFFFFF'},
   {id: 'a5', name: 'tubi', bg: '#3A1C71', fg: '#FFFFFF'},
