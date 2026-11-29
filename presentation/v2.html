@@ -723,7 +723,7 @@
           #07060a;
       }
       .ep-thumb.ph-img {
-        background: var(--img) var(--pos, center 35%) / cover no-repeat;
+        background: var(--img) var(--pos, center 35%) / var(--zoom, cover) no-repeat;
       }
       .scene {
         position: absolute;
@@ -1560,7 +1560,7 @@
             <p class="ep-text">Anna and Tom agree to watch it only together.</p>
           </article>
           <article>
-            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 85%">
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-together.jpg); --zoom: 190% auto; --pos: 48% 42%">
               <span class="watched" data-step data-group="together"><i class="avatar av-anna">A</i><i class="avatar av-mark">T</i>Together</span>
               <div class="ep-bar"><i></i></div>
             </div>

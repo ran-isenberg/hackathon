@@ -325,7 +325,7 @@
         background: var(--shade, rgb(13 10 18 / 0.7));
       }
       .thumb .ph.img {
-        background: var(--img) var(--pos, center 35%) / cover no-repeat;
+        background: var(--img) var(--pos, center 35%) / var(--zoom, cover) no-repeat;
       }
 
       /* === 1 and 12: WHO'S WATCHING === */
@@ -1302,7 +1302,7 @@
               <p class="ep-text">Anna and Tom agree to watch it only together.</p>
             </article>
             <article>
-              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 85%"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --zoom: 190% auto; --pos: 48% 42%"></div>
                 <span class="badge" data-step data-group="together"><i class="avatar av-anna">A</i><i class="avatar av-tom">T</i>Together</span>
                 <div class="bar-ep"><i></i></div>
               </div>
