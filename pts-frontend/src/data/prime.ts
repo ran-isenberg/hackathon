@@ -12,7 +12,7 @@ export interface Episode {
   image: ImageSourcePropType;
 }
 
-export const seriesTitle = 'Dunton Abbot';
+export const seriesTitle = 'Downton Abbey';
 
 export const primeNav = [
   'Home',
@@ -28,8 +28,8 @@ export const primeTabs = ['Episodes', 'Related', 'Details', 'Explore & Shop'];
 export const episodes: Episode[] = [
   {
     id: 'e1',
-    title: '1. Dunton Abbot: Upstairs Edition\nEpisode 1',
-    desc: 'The Crowley family and their servants learn that the heir sailed into a storm and never came home. Nobody agrees who gets the house.',
+    title: '1. Downton Abbey: Original UK Version\nEpisode 1',
+    desc: "The lives of the Crawley family and Downton Abbey's servants are changed for ever when the heir to the estate is lost at sea.",
     rating: 'TV-14',
     duration: '1 h 8 min',
     date: 'Jan 8, 2011',
@@ -37,8 +37,8 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e2',
-    title: '2. Dunton Abbot: Upstairs Edition\nEpisode 2',
-    desc: 'A distant cousin arrives to claim the estate. The family is polite to him in public and furious in the hallway.',
+    title: '2. Downton Abbey: Original UK Version\nEpisode 2',
+    desc: 'Everyone is anxious at the arrival of Matthew Crawley, the heir presumptive.',
     rating: 'TV-14',
     duration: '50min',
     date: 'Jan 8, 2011',
@@ -46,8 +46,8 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e3',
-    title: '3. Dunton Abbot: Upstairs Edition\nEpisode 3',
-    desc: 'Cora tries to arrange a match for Mary, who refuses to be arranged. A riding trip ends in an argument and a fall.',
+    title: '3. Downton Abbey: Original UK Version\nEpisode 3',
+    desc: "Cora's attempts at matchmaking and dashed when Mary is smitten not by intended target.",
     rating: 'TV-14',
     duration: '50min',
     date: 'Jan 15, 2011',
@@ -55,7 +55,7 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e4',
-    title: '4. Dunton Abbot: Upstairs Edition\nEpisode 4',
+    title: '4. Downton Abbey: Original UK Version\nEpisode 4',
     desc: 'The Dowager hears a rumor about the cousin and decides to investigate it herself, with tea and a sharp tongue.',
     rating: 'TV-14',
     duration: '50min',
@@ -64,7 +64,7 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e5',
-    title: '5. Dunton Abbot: Upstairs Edition\nEpisode 5',
+    title: '5. Downton Abbey: Original UK Version\nEpisode 5',
     desc: 'A village flower show turns into a rivalry between the abbey and the neighbors. A prize cabbage goes missing.',
     rating: 'TV-14',
     duration: '50min',
@@ -73,7 +73,7 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e6',
-    title: '6. Dunton Abbot: Upstairs Edition\nEpisode 6',
+    title: '6. Downton Abbey: Original UK Version\nEpisode 6',
     desc: 'A letter arrives for the new footman. Downstairs, everyone has a theory about who sent it and why.',
     rating: 'TV-14',
     duration: '50min',
@@ -82,7 +82,7 @@ export const episodes: Episode[] = [
   },
   {
     id: 'e7',
-    title: '7. Dunton Abbot: Upstairs Edition\nEpisode 7',
+    title: '7. Downton Abbey: Original UK Version\nEpisode 7',
     desc: 'The season ends at a grand dinner. The cousin makes an announcement, and the heir finally walks through the door.',
     rating: 'TV-14',
     duration: '1 h 30 min',

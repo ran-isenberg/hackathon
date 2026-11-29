@@ -31,7 +31,12 @@ const styles = StyleSheet.create({
     padding: 8,
     overflow: 'hidden',
   },
-  image: {...StyleSheet.absoluteFillObject, width: '100%', height: '100%'},
+  image: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+    borderRadius: 8,
+  },
   shade: {
     position: 'absolute',
     left: 0,
@@ -40,6 +45,8 @@ const styles = StyleSheet.create({
     height: 44,
     backgroundColor: '#000',
     opacity: 0.45,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
   },
   title: {color: colors.text, fontSize: 12, fontWeight: '800'},
 });

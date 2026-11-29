@@ -27,9 +27,9 @@ export const navItems = [
 ];
 
 export const hero = {
-  title: 'WASTELAND',
-  badge: 'SEASON TWO',
-  sub: 'WATCH NOW',
+  title: 'Road to re:Invent',
+  badge: 'Season TWO',
+  sub: 'Watch PURPLE Team WIN',
   cta: 'Learn more',
   color: '#6B4A1E',
 };
@@ -49,12 +49,12 @@ export const posters: Poster[] = [
 
 export const apps: AppTile[] = [
   {id: 'netflix', name: 'NETFLIX', bg: '#141414', fg: '#E50914'},
-  {id: 'prime', name: 'prime video', bg: '#1A98FF', fg: '#FFFFFF'},
-  {id: 'a3', name: 'YouTube', bg: '#F1F1F1', fg: '#CC0000'},
-  {id: 'a4', name: 'Disney+', bg: '#0B2A4A', fg: '#FFFFFF'},
-  {id: 'a5', name: 'tubi', bg: '#3A1C71', fg: '#FFFFFF'},
-  {id: 'a6', name: 'tv', bg: '#0A0A0A', fg: '#FFFFFF'},
-  {id: 'a7', name: 'Paramount+', bg: '#1E5BFF', fg: '#FFFFFF'},
-  {id: 'a8', name: 'hulu', bg: '#0A0A0A', fg: '#1CE783'},
-  {id: 'a9', name: 'STARZ', bg: '#0A0A0A', fg: '#FFFFFF'},
+  {id: 'prime', name: 'prime vedio', bg: '#1A98FF', fg: '#FFFFFF'},
+  {id: 'a3', name: 'UTube', bg: '#F1F1F1', fg: '#CC0000'},
+  {id: 'a4', name: 'Dizzy+', bg: '#0B2A4A', fg: '#FFFFFF'},
+  {id: 'a5', name: 'tubo', bg: '#3A1C71', fg: '#FFFFFF'},
+  {id: 'a6', name: 'pear tv', bg: '#0A0A0A', fg: '#FFFFFF'},
+  {id: 'a7', name: 'Parakeet+', bg: '#1E5BFF', fg: '#FFFFFF'},
+  {id: 'a8', name: 'hullo', bg: '#0A0A0A', fg: '#1CE783'},
+  {id: 'a9', name: 'STARS', bg: '#0A0A0A', fg: '#FFFFFF'},
 ];

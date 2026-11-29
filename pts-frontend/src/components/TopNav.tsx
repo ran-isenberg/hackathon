@@ -38,5 +38,14 @@ const styles = StyleSheet.create({
   },
   selected: {backgroundColor: colors.navFocus},
   glyph: {color: colors.text, fontSize: 18},
-  logo: {color: colors.text, fontSize: 18, fontWeight: '700'},
+  logo: {
+    color: colors.text,
+    fontSize: 18,
+    fontWeight: '700',
+    backgroundColor: 'rgba(6,8,13,0.6)',
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
 });

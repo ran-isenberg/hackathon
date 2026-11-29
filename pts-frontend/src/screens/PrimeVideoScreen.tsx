@@ -7,7 +7,11 @@ import {episodes, primeTabs} from '../data/prime';
 import {colors} from '../theme/colors';
 
 // Fake Prime Video: starts on the Episodes tab of a series page.
-export const PrimeVideoScreen = () => (
+export const PrimeVideoScreen = ({
+  onOpenSeries,
+}: {
+  onOpenSeries: () => void;
+}) => (
   <View style={styles.root} testID="prime-screen">
     <View style={styles.header}>
       <PrimeTopNav />
@@ -25,7 +29,11 @@ export const PrimeVideoScreen = () => (
     <Text style={styles.count}>{episodes.length} episodes</Text>
     <ScrollView contentContainerStyle={styles.grid}>
       {episodes.map((ep) => (
-        <EpisodeCard key={ep.id} ep={ep} />
+        <EpisodeCard
+          key={ep.id}
+          ep={ep}
+          onPress={ep.id === 'e1' ? onOpenSeries : undefined}
+        />
       ))}
     </ScrollView>
   </View>

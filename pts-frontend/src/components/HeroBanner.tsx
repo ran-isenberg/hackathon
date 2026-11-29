@@ -25,9 +25,8 @@ const styles = StyleSheet.create({
   wrap: {paddingTop: 30},
   title: {
     color: '#E8B93C',
-    fontSize: 54,
+    fontSize: 38,
     fontWeight: '900',
-    fontStyle: 'italic',
     letterSpacing: 2,
   },
   badgeRow: {flexDirection: 'row', alignItems: 'center', marginTop: 10},

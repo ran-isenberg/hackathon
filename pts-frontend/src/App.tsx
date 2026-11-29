@@ -2,9 +2,17 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {Animated, BackHandler, StyleSheet} from 'react-native';
 import {HomeScreen} from './screens/HomeScreen';
 import {PrimeVideoScreen} from './screens/PrimeVideoScreen';
+import {PrimeDetailScreen} from './screens/PrimeDetailScreen';
+import {PlayerScreen} from './screens/PlayerScreen';
 import {colors} from './theme/colors';
 
-type Screen = 'home' | 'prime';
+type Screen = 'home' | 'prime' | 'detail' | 'player';
+const PARENT: Record<Screen, Screen | null> = {
+  home: null,
+  prime: 'home',
+  detail: 'prime',
+  player: 'detail',
+};
 
 const FADE_OUT_MS = 220;
 const FADE_IN_MS = 320;
@@ -41,8 +49,9 @@ export const App = () => {
 
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (screen !== 'home') {
-        go('home');
+      const parent = PARENT[screen];
+      if (parent) {
+        go(parent);
         return true;
       }
       return false;
@@ -52,11 +61,14 @@ export const App = () => {
 
   return (
     <Animated.View style={[styles.fill, {opacity}]}>
-      {screen === 'home' ? (
+      {screen === 'home' && (
         <HomeScreen onOpenApp={(id) => id === 'prime' && go('prime')} />
-      ) : (
-        <PrimeVideoScreen />
       )}
+      {screen === 'prime' && (
+        <PrimeVideoScreen onOpenSeries={() => go('detail')} />
+      )}
+      {screen === 'detail' && <PrimeDetailScreen onPlay={() => go('player')} />}
+      {screen === 'player' && <PlayerScreen />}
     </Animated.View>
   );
 };
