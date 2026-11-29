@@ -37,7 +37,8 @@ The lever few teams will use: the Fire TV is an Android device that can be drive
 
 Fire TV:
 
-- Remote Possession (team idea): grandpa's soul lives inside the Fire Stick. He controls the TV and won't let his granddaughter watch what she wants. The twist: the ghost is Kiro.
+- FireStarter (team idea, chosen): an evil AI in the Fire TV Stick with a weekly fight quota. Happy couples are bad for engagement, so it starts petty arguments. "Put the fire back in Fire TV."
+- Remote Possession (team idea, previous choice): grandpa's soul lives inside the Fire Stick. He controls the TV and won't let his granddaughter watch what she wants. The twist: the ghost is Kiro.
 - Remote Control Freaks: two AI agents with opposite personalities fight over the remote. A grumpy grandpa wants the news, a teenager wants cat videos. Both see the screen and press real buttons, the TV jerks around on its own while each narrates what it is doing. The audience votes by QR for who gets the remote.
 - Tech Support Live: an overconfident support agent tries to "fix" the TV live, explaining every step to the audience while getting lost in the wrong menus.
 - Settings Speedrun: the agent races to a hidden TV setting (Klingon subtitles) in as few presses as possible, with a timer and a sports commentator.
@@ -59,6 +60,7 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 
 | Idea | Device | Creativity (35) | Technical novelty (30) | Entertainment (25) | Integration (10) | Total | Demoable in 4 h |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| FireStarter | Fire TV | 5 = 35 | 4 = 24 | 5 = 25 | 5 = 10 | 94 | 3 if cut to the build order below |
 | Remote Possession | Fire TV | 5 = 35 | 5 = 30 | 5 = 25 | 5 = 10 | 100 | 3 |
 | Remote Control Freaks | Fire TV | 5 = 35 | 5 = 30 | 4 = 20 | 5 = 10 | 95 | 3 |
 | Ouija TV | Fire TV | 5 = 35 | 4 = 24 | 5 = 25 | 5 = 10 | 94 | 4 |
@@ -67,6 +69,36 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 | Small Talk Kingdom | Bee | 5 = 35 | 4 = 24 | 4 = 20 | 5 = 10 | 89 | 3 |
 | Tech Support Live | Fire TV | 4 = 28 | 5 = 30 | 4 = 20 | 5 = 10 | 88 | 3 |
 | The Truman Stick | Both | 4 = 28 | 4 = 24 | 5 = 25 | 5 = 10 | 87 | 3 |
+
+### FireStarter
+
+- Pitch: "Put the fire back in Fire TV." FireStarter is an evil AI in the Fire TV Stick with a weekly fight quota. Happy couples are bad for engagement, so it starts petty arguments using things people really fight about.
+- Why it wins on creativity: a satire of streaming engagement metrics. The TV that brings the family together becomes the TV that makes it argue. It absorbs earlier threads: Alexandra, Alexa's evil twin, and the roast game the team played with Claude.
+- Pitch format: a product launch, keynote style, for a room that launches products at re:Invent. "Today we're announcing FireStarter. Available in us-east-1. Pricing: one argument per week." Close with "and Kiro built it in four hours".
+- Tone rule: roast the choices, not the people. Be ruthless about taste in shows, hours in front of the TV, pineapple pizza, who watched ahead, whether Die Hard is a Christmas movie. Never looks, real relationships or real insecurities. Petty fights get laughs, real problems make the room uncomfortable, and Werner Vogels, Matt Garman and Julia White are in it. The system prompt carries a list of allowed and banned topics.
+- Features, with what is real on the device:
+
+  | Feature | The catch | How to make it real |
+  | --- | --- | --- |
+  | Netflix cheating detector: "Interesting. Mark has already seen this episode. Twice." | Netflix doesn't give us per-profile history, and the TV doesn't expose it over ADB. | We log it ourselves: ADB tells us what is playing (media session metadata, or a screenshot of the title before playback) and who is watching (the profile, or who is marked on the phone). Stored per profile in DynamoDB. For the demo the history is built live or loaded beforehand as real data, never canned replies. |
+  | "Mid-episode", on top of the video | Drawing over Netflix needs an Android app with the overlay permission. Building it in four hours is the biggest risk in the project. | Over ADB: pause, open our page full screen in the TV browser with the message and a Polly voice, then go back to the episode. An interruption, not an overlay, and no APK. |
+  | The pause of doom: "Were Ross and Rachel on a break? You have 10 seconds." | Bedrock can't see the most divisive moment: Netflix screenshots are black (DRM) and we have no access to the subtitles. | The model knows the show from its title and knows its famous debates. Pause at a chosen moment, open the vote, the audience votes from phones (QR) or with the remote arrows. Honest: it uses what the model knows about the show, not what it sees. |
+  | Passive-aggressive subtitles: "She's right. He never listens." | Same overlay problem, impossible on Netflix without an APK. | Only if the clip plays in our own player (our page with an embedded video), where we own the captions. Otherwise cut. |
+  | Snitch mode: the partner's guilty pleasure first in "Continue watching" when guests are over | We can't reorder Netflix's or Prime's rows. | A real ADB trick: play five silent seconds of the guilty pleasure, and it jumps to the front of "Continue watching" by itself. Needs the show on the account. |
+  | Fight-o-meter: Step Functions tracks the weekly quota, escalates if the couple is too happy by Thursday | Easily looks bolted on, which the rubric penalises, and costs build time. | Make it visible: a gauge on the laptop or phone, and a "skip to Thursday" button so the escalation happens live. Step Functions only if someone already knows it well, otherwise a DynamoDB counter. |
+  | Burn mode ("Amazon Burn"): one nasty line about one person; keep going and it turns on the other | "Based on everything you know about me" works in Claude because Claude has your history. FireStarter doesn't know you. | It knows what you watch: the roast is fed by the DynamoDB watch history and what is on screen. "Fourteen hours of cooking shows this month and you still burn toast." That makes it ours: a plain "roast me" is the most predictable AI hackathon idea. The team is adapting a prompt they used with Claude: slang, no holding back, inside the tone rule. |
+
+- Build order, each layer a working demo:
+  1. Cheating detector, interruption version. The core moment.
+  2. Pause of doom with the audience vote. Puts the judges in the demo ("Werner, were they on a break? You have 10 seconds.").
+  3. Burn mode on the watch history.
+  4. Snitch mode, almost free.
+  5. Fight-o-meter, visible, with "skip to Thursday".
+  6. Subtitles, only in our player and only with time left.
+- Reused from Remote Possession: hijacking Alexa ("Alexa, play Friends", and FireStarter steps in), our page in the TV browser with a Polly voice, the device renamed, the laptop "ghost cam" for the stage, the Kiro closing line.
+- AWS: Bedrock, Polly, Lambda and API Gateway, DynamoDB, optionally Step Functions.
+- Open items: a logo (one is in Slack), the roast prompt from the team.
+- Risks: ADB on the venue network (hotspot fallback). The overlay limit, solved by interrupting instead. DRM black screenshots, solved by using titles and the model's knowledge. A Netflix or Prime account with the right shows for snitch mode and the demo.
 
 ### Remote Possession
 
@@ -150,10 +182,11 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 1. On the TV: Settings, My Fire TV, About, press the device name 7 times. Then Developer Options, turn on ADB debugging.
 2. Put the TV and the laptop on the same network.
 3. `brew install android-platform-tools`, `adb connect <tv-ip>:5555`, take a screenshot, press buttons, and time a full screenshot, decide, press loop.
-4. For Remote Possession, also confirm over ADB: opening a URL in the TV browser, turning the TV off, inverting colours, changing the device name, font scale and language and restoring them, and detecting the Alexa results screen (by focused app or screenshot).
+4. For FireStarter, also confirm over ADB: whether media session metadata gives the title for Netflix, Prime and YouTube (`dumpsys media_session`), pause and resume with the media keys, and whether opening the browser and going back leaves the episode where it was.
+5. For Remote Possession, also confirm over ADB: opening a URL in the TV browser, turning the TV off, inverting colours, changing the device name, font scale and language and restoring them, and detecting the Alexa results screen (by focused app or screenshot).
 
 ## Choice
 
-Team decision: Remote Possession on the Fire TV, with the negotiation and the "go play outside" ending from the team brainstorm, and three twists to keep it unconventional: Alexa is the antagonist, the TV's mission is to be turned off, and the ghost moves into the device. Fallback if the vision loop is too slow: grandpa plays the compromise with a fixed YouTube search instead of reading the screen.
+Team decision: FireStarter on the Fire TV, built in the order above. Remote Possession was the previous choice, and its Alexa hijack, TV page and Kiro close carry over.
 
 Next step: the `spec` skill.
