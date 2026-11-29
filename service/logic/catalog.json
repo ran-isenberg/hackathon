@@ -1,0 +1,818 @@
+[
+  {
+    "id": "the-boys",
+    "type": "series",
+    "title": "The Boys",
+    "year": 2019,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.7,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "A group of vigilantes sets out to take down corrupt superheroes who abuse their superpowers.",
+    "cast": [
+      "Karl Urban",
+      "Jack Quaid",
+      "Antony Starr"
+    ],
+    "seasons": [
+      {
+        "season": 2,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The Big Ride",
+            "synopsis": "With Butcher missing, the Boys hide out as wanted fugitives while Vought introduces a new member of The Seven.",
+            "duration_min": 63,
+            "release_date": "2020-09-04"
+          },
+          {
+            "episode": 2,
+            "title": "Proper Preparation and Planning",
+            "synopsis": "The Boys try to smuggle a Supe terrorist out of the country. Homelander does not like sharing the spotlight with Stormfront.",
+            "duration_min": 60,
+            "release_date": "2020-09-04"
+          },
+          {
+            "episode": 3,
+            "title": "Over the Hill with the Swords of a Thousand Men",
+            "synopsis": "The Boys hide the Supe terrorist on a boat, and The Seven come looking for him.",
+            "duration_min": 65,
+            "release_date": "2020-09-04"
+          },
+          {
+            "episode": 4,
+            "title": "Nothing Like It in the World",
+            "synopsis": "Butcher goes looking for Becca, and Hughie and Starlight take a road trip.",
+            "duration_min": 58,
+            "release_date": "2020-09-11"
+          },
+          {
+            "episode": 5,
+            "title": "We Gotta Go Now",
+            "synopsis": "Starlight's double life gets harder to keep up. The Deep tries to earn his way back into The Seven.",
+            "duration_min": 62,
+            "release_date": "2020-09-18"
+          },
+          {
+            "episode": 6,
+            "title": "The Bloody Doors Off",
+            "synopsis": "The Boys break into Sage Grove Center, where Vought has been testing Compound V.",
+            "duration_min": 60,
+            "release_date": "2020-09-25"
+          },
+          {
+            "episode": 7,
+            "title": "Butcher, Baker, Candlestick Maker",
+            "synopsis": "Butcher faces his past, and Stormfront's own history comes out.",
+            "duration_min": 57,
+            "release_date": "2020-10-02"
+          },
+          {
+            "episode": 8,
+            "title": "What I Know",
+            "synopsis": "The Boys and Starlight make their move against Stormfront.",
+            "duration_min": 63,
+            "release_date": "2020-10-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "downton-abbey",
+    "type": "series",
+    "title": "Downton Abbey",
+    "year": 2010,
+    "genres": [
+      "Drama",
+      "Historical",
+      "Melodramatic"
+    ],
+    "rating": "TV-14",
+    "imdb_rating": 8.7,
+    "image_url": null,
+    "tagline": "15x Emmy-winner starring Hugh Bonneville, dry wit included",
+    "synopsis": "After a tragedy at sea claims the life of the presumed heir, Lord Crawley is faced with the possibility that the house he's loved his whole life might someday belong to a distant cousin he's never met. Will the fate of Downton and its family be resolved?",
+    "cast": [
+      "Hugh Bonneville",
+      "Michelle Dockery",
+      "Maggie Smith"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Episode 1",
+            "synopsis": "The lives of the Crawley family and Downton Abbey's servants are changed for ever when news arrives that the heir died on the Titanic.",
+            "duration_min": 68,
+            "release_date": "2010-09-26"
+          },
+          {
+            "episode": 2,
+            "title": "Episode 2",
+            "synopsis": "Everyone is anxious at the arrival of Matthew Crawley, the heir presumptive.",
+            "duration_min": 50,
+            "release_date": "2010-10-03"
+          },
+          {
+            "episode": 3,
+            "title": "Episode 3",
+            "synopsis": "Cora's attempts at matchmaking are dashed when Mary is smitten not by the intended target but by a Turkish diplomat.",
+            "duration_min": 50,
+            "release_date": "2010-10-10"
+          },
+          {
+            "episode": 4,
+            "title": "Episode 4",
+            "synopsis": "Matthew starts to win the family over, and below stairs the staff take sides over Bates.",
+            "duration_min": 50,
+            "release_date": "2010-10-17"
+          },
+          {
+            "episode": 5,
+            "title": "Episode 5",
+            "synopsis": "Edith sets her sights on Matthew, and Mary looks for a way to strike back.",
+            "duration_min": 50,
+            "release_date": "2010-10-24"
+          },
+          {
+            "episode": 6,
+            "title": "Episode 6",
+            "synopsis": "Sybil slips away to an election count with the help of Branson, the chauffeur.",
+            "duration_min": 50,
+            "release_date": "2010-10-31"
+          },
+          {
+            "episode": 7,
+            "title": "Episode 7",
+            "synopsis": "The family hosts a garden party that ends with the news that Britain is at war.",
+            "duration_min": 50,
+            "release_date": "2010-11-07"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reacher",
+    "type": "series",
+    "title": "Reacher",
+    "year": 2022,
+    "genres": [
+      "Action",
+      "Crime",
+      "Drama"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.0,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "Jack Reacher, a veteran military police investigator, has just recently entered civilian life. Reacher is a drifter, carrying no phone and the barest of essentials as he travels the country.",
+    "cast": [
+      "Alan Ritchson",
+      "Malcolm Goodwin",
+      "Willa Fitzgerald"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Welcome to Margrave",
+            "synopsis": "Jack Reacher walks into the small town of Margrave, Georgia, and is arrested for a murder he didn't commit.",
+            "duration_min": 50,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 2,
+            "title": "First Dance",
+            "synopsis": "Reacher learns who the murdered man really was and decides to find out why he died.",
+            "duration_min": 47,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 3,
+            "title": "Spoonful",
+            "synopsis": "Reacher, Finlay and Roscoe follow the money through Margrave.",
+            "duration_min": 49,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 4,
+            "title": "In a Tree",
+            "synopsis": "The investigation points at the most powerful family in town.",
+            "duration_min": 49,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 5,
+            "title": "Pie",
+            "synopsis": "Reacher and Roscoe look for a witness while the bodies pile up.",
+            "duration_min": 48,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 6,
+            "title": "Papier",
+            "synopsis": "Reacher works out what the people behind the murders are really doing.",
+            "duration_min": 49,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 7,
+            "title": "Reacher Said Nothing",
+            "synopsis": "Reacher, Finlay and Roscoe close in on the people running Margrave.",
+            "duration_min": 47,
+            "release_date": "2022-02-04"
+          },
+          {
+            "episode": 8,
+            "title": "Pay Up",
+            "synopsis": "Reacher goes after the people who killed his brother.",
+            "duration_min": 51,
+            "release_date": "2022-02-04"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fallout",
+    "type": "series",
+    "title": "Fallout",
+    "year": 2024,
+    "genres": [
+      "Science Fiction",
+      "Drama",
+      "Action"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.3,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "Two hundred years after the apocalypse, a vault dweller leaves her shelter and finds a strange, violent world waiting on the surface.",
+    "cast": [
+      "Ella Purnell",
+      "Aaron Moten",
+      "Walton Goggins"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "The End",
+            "synopsis": "After raiders attack Vault 33, Lucy leaves for the surface to find her father.",
+            "duration_min": 74,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 2,
+            "title": "The Target",
+            "synopsis": "Lucy, Maximus and the Ghoul all chase the same bounty: a scientist everyone wants.",
+            "duration_min": 49,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 3,
+            "title": "The Head",
+            "synopsis": "Lucy learns how the Wasteland works, with the Ghoul close behind.",
+            "duration_min": 57,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 4,
+            "title": "The Ghouls",
+            "synopsis": "Lucy and Maximus team up, and the Ghoul needs a fix.",
+            "duration_min": 50,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 5,
+            "title": "The Past",
+            "synopsis": "Lucy and Maximus keep moving, and back in Vault 33 Norm starts asking questions.",
+            "duration_min": 52,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 6,
+            "title": "The Trap",
+            "synopsis": "Lucy finds Vault 4 and the people who live there.",
+            "duration_min": 60,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 7,
+            "title": "The Radio",
+            "synopsis": "Maximus has to choose between the Brotherhood and Lucy.",
+            "duration_min": 58,
+            "release_date": "2024-04-10"
+          },
+          {
+            "episode": 8,
+            "title": "The Beginning",
+            "synopsis": "Lucy finds her father, and the truth about the vaults comes out.",
+            "duration_min": 59,
+            "release_date": "2024-04-10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invincible",
+    "type": "series",
+    "title": "Invincible",
+    "year": 2021,
+    "genres": [
+      "Animation",
+      "Action",
+      "Superhero"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.7,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "Mark Grayson is a normal teenager, except his father is Omni-Man, the most powerful superhero on the planet. Mark's own powers are about to show up.",
+    "cast": [
+      "Steven Yeun",
+      "Sandra Oh",
+      "J.K. Simmons"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "It's About Time",
+            "synopsis": "Mark Grayson, son of the world's most powerful superhero, finally gets his powers.",
+            "duration_min": 46,
+            "release_date": "2021-03-26"
+          },
+          {
+            "episode": 2,
+            "title": "Here Goes Nothing",
+            "synopsis": "Mark tries to balance high school, a job and being a superhero.",
+            "duration_min": 43,
+            "release_date": "2021-03-26"
+          },
+          {
+            "episode": 3,
+            "title": "Who You Calling Ugly?",
+            "synopsis": "Mark gets a lesson in what a superhero should be.",
+            "duration_min": 43,
+            "release_date": "2021-03-26"
+          },
+          {
+            "episode": 4,
+            "title": "Neil Armstrong, Eat Your Heart Out",
+            "synopsis": "Mark's training continues while the Guardians of the Globe case stays open.",
+            "duration_min": 46,
+            "release_date": "2021-04-02"
+          },
+          {
+            "episode": 5,
+            "title": "That Actually Hurt",
+            "synopsis": "Mark finds out how much he can take.",
+            "duration_min": 45,
+            "release_date": "2021-04-09"
+          },
+          {
+            "episode": 6,
+            "title": "You Look Kinda Dead",
+            "synopsis": "Debbie starts to suspect what happened to the Guardians.",
+            "duration_min": 44,
+            "release_date": "2021-04-16"
+          },
+          {
+            "episode": 7,
+            "title": "We Need to Talk",
+            "synopsis": "Mark learns something terrible about his father.",
+            "duration_min": 47,
+            "release_date": "2021-04-23"
+          },
+          {
+            "episode": 8,
+            "title": "Where I Really Come From",
+            "synopsis": "Omni-Man tells Mark where he really comes from.",
+            "duration_min": 51,
+            "release_date": "2021-04-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-marvelous-mrs-maisel",
+    "type": "series",
+    "title": "The Marvelous Mrs. Maisel",
+    "year": 2017,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.7,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "It's 1958 and Miriam 'Midge' Maisel has everything she ever wanted, until her life takes a turn and she discovers a talent she never knew she had: stand-up comedy.",
+    "cast": [
+      "Rachel Brosnahan",
+      "Alex Borstein",
+      "Tony Shalhoub"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Pilot",
+            "synopsis": "Midge Maisel's perfect life falls apart, and she ends up on stage at the Gaslight Café.",
+            "duration_min": 57,
+            "release_date": "2017-03-17"
+          },
+          {
+            "episode": 2,
+            "title": "Ya Shivu v Bolshom Dome Na Kholme",
+            "synopsis": "Midge moves back in with her parents and gets help from Susie.",
+            "duration_min": 59,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 3,
+            "title": "Because You Left",
+            "synopsis": "Midge and Susie plan her next set.",
+            "duration_min": 53,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 4,
+            "title": "The Disappearing Husband",
+            "synopsis": "Midge tries out new material and runs into trouble.",
+            "duration_min": 51,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 5,
+            "title": "Doink",
+            "synopsis": "Midge balances a day job with nights in the clubs.",
+            "duration_min": 54,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 6,
+            "title": "Mrs. X at the Gaslight",
+            "synopsis": "Midge goes back to the Gaslight as Mrs. X.",
+            "duration_min": 52,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 7,
+            "title": "Put That on Your Plate!",
+            "synopsis": "Midge's two lives start to collide.",
+            "duration_min": 58,
+            "release_date": "2017-11-29"
+          },
+          {
+            "episode": 8,
+            "title": "Thank You and Good Night",
+            "synopsis": "Midge gets her biggest night yet.",
+            "duration_min": 59,
+            "release_date": "2017-11-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "good-omens",
+    "type": "series",
+    "title": "Good Omens",
+    "year": 2019,
+    "genres": [
+      "Fantasy",
+      "Comedy"
+    ],
+    "rating": "TV-14",
+    "imdb_rating": 8.0,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "An angel and a demon who have grown fond of life on Earth join forces to stop the coming of the end of the world.",
+    "cast": [
+      "Michael Sheen",
+      "David Tennant",
+      "Jon Hamm"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "In the Beginning",
+            "synopsis": "An angel and a demon learn that the Antichrist has been born and the end of the world is coming.",
+            "duration_min": 54,
+            "release_date": "2019-05-31"
+          },
+          {
+            "episode": 2,
+            "title": "The Book",
+            "synopsis": "Aziraphale and Crowley search for the Antichrist, who is not where they think.",
+            "duration_min": 56,
+            "release_date": "2019-05-31"
+          },
+          {
+            "episode": 3,
+            "title": "Hard Times",
+            "synopsis": "A look back at how Aziraphale and Crowley spent the last six thousand years.",
+            "duration_min": 56,
+            "release_date": "2019-05-31"
+          },
+          {
+            "episode": 4,
+            "title": "Saturday Morning Funtime",
+            "synopsis": "Adam starts to discover his powers.",
+            "duration_min": 57,
+            "release_date": "2019-05-31"
+          },
+          {
+            "episode": 5,
+            "title": "The Doomsday Option",
+            "synopsis": "The Four Horsemen gather, and Armageddon gets closer.",
+            "duration_min": 57,
+            "release_date": "2019-05-31"
+          },
+          {
+            "episode": 6,
+            "title": "The Very Last Day of the Rest of Their Lives",
+            "synopsis": "The end of the world arrives, more or less on schedule.",
+            "duration_min": 57,
+            "release_date": "2019-05-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jack-ryan",
+    "type": "series",
+    "title": "Tom Clancy's Jack Ryan",
+    "year": 2018,
+    "genres": [
+      "Action",
+      "Thriller"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 8.0,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "CIA analyst Jack Ryan is thrust into a dangerous field assignment after he uncovers a pattern in terrorist communication.",
+    "cast": [
+      "John Krasinski",
+      "Wendell Pierce",
+      "Abbie Cornish"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "Pilot",
+            "synopsis": "CIA analyst Jack Ryan spots suspicious bank transfers and is pulled into the field.",
+            "duration_min": 63,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 2,
+            "title": "French Connection",
+            "synopsis": "Ryan and Greer follow the money to a rising terrorist leader, Suleiman.",
+            "duration_min": 47,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 3,
+            "title": "Black 22",
+            "synopsis": "A drone pilot questions his work, and Ryan's team closes in.",
+            "duration_min": 45,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 4,
+            "title": "The Wolf",
+            "synopsis": "Ryan and Greer search for Suleiman in Europe.",
+            "duration_min": 46,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 5,
+            "title": "End of Honor",
+            "synopsis": "Suleiman's wife plans an escape with her daughters.",
+            "duration_min": 46,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 6,
+            "title": "Sources and Methods",
+            "synopsis": "Ryan and Greer work to stop an attack.",
+            "duration_min": 50,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 7,
+            "title": "Inshallah",
+            "synopsis": "The hunt for Suleiman reaches a turning point.",
+            "duration_min": 46,
+            "release_date": "2018-08-31"
+          },
+          {
+            "episode": 8,
+            "title": "Persona Non Grata",
+            "synopsis": "Ryan races to stop Suleiman's final attack in Washington.",
+            "duration_min": 53,
+            "release_date": "2018-08-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the-rings-of-power",
+    "type": "series",
+    "title": "The Lord of the Rings: The Rings of Power",
+    "year": 2022,
+    "genres": [
+      "Fantasy",
+      "Adventure",
+      "Drama"
+    ],
+    "rating": "TV-14",
+    "imdb_rating": 6.9,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "Thousands of years before The Hobbit and The Lord of the Rings, Middle-earth's heroes face the return of evil.",
+    "cast": [
+      "Morfydd Clark",
+      "Robert Aramayo",
+      "Charlie Vickers"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "A Shadow of the Past",
+            "synopsis": "Galadriel hunts for Sauron as signs of a returning evil appear across Middle-earth.",
+            "duration_min": 66,
+            "release_date": "2022-09-01"
+          },
+          {
+            "episode": 2,
+            "title": "Adrift",
+            "synopsis": "Elrond visits the Dwarves of Khazad-dûm, and Galadriel is lost at sea.",
+            "duration_min": 68,
+            "release_date": "2022-09-01"
+          },
+          {
+            "episode": 3,
+            "title": "Adar",
+            "synopsis": "Galadriel and Halbrand reach Númenor. Arondir meets the orcs' leader.",
+            "duration_min": 69,
+            "release_date": "2022-09-09"
+          },
+          {
+            "episode": 4,
+            "title": "The Great Wave",
+            "synopsis": "Queen Regent Míriel faces unrest in Númenor.",
+            "duration_min": 68,
+            "release_date": "2022-09-16"
+          },
+          {
+            "episode": 5,
+            "title": "Partings",
+            "synopsis": "The Southlanders prepare for an attack, and Númenor sails for Middle-earth.",
+            "duration_min": 70,
+            "release_date": "2022-09-23"
+          },
+          {
+            "episode": 6,
+            "title": "Udûn",
+            "synopsis": "Adar's army attacks the village of Tirharad.",
+            "duration_min": 69,
+            "release_date": "2022-09-30"
+          },
+          {
+            "episode": 7,
+            "title": "The Eye",
+            "synopsis": "The Southlands are hit by disaster.",
+            "duration_min": 71,
+            "release_date": "2022-10-07"
+          },
+          {
+            "episode": 8,
+            "title": "Alloyed",
+            "synopsis": "Celebrimbor forges new rings, and Halbrand's true identity comes out.",
+            "duration_min": 72,
+            "release_date": "2022-10-14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gen-v",
+    "type": "series",
+    "title": "Gen V",
+    "year": 2023,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Drama"
+    ],
+    "rating": "TV-MA",
+    "imdb_rating": 7.6,
+    "image_url": null,
+    "tagline": null,
+    "synopsis": "From the world of The Boys: young Supes at Godolkin University compete for a spot in The Seven, until the school's dark secrets come out.",
+    "cast": [
+      "Jaz Sinclair",
+      "Chance Perdomo",
+      "Lizze Broadway"
+    ],
+    "seasons": [
+      {
+        "season": 1,
+        "episodes": [
+          {
+            "episode": 1,
+            "title": "God U.",
+            "synopsis": "Marie Moreau gets into Godolkin University, the top school for young Supes.",
+            "duration_min": 52,
+            "release_date": "2023-09-29"
+          },
+          {
+            "episode": 2,
+            "title": "First Day",
+            "synopsis": "Marie and her friends deal with a tragedy on campus.",
+            "duration_min": 50,
+            "release_date": "2023-09-29"
+          },
+          {
+            "episode": 3,
+            "title": "#ThinkBrink",
+            "synopsis": "The students start looking into a secret place under the school called the Woods.",
+            "duration_min": 49,
+            "release_date": "2023-09-29"
+          },
+          {
+            "episode": 4,
+            "title": "The Whole Truth",
+            "synopsis": "Marie and her friends dig deeper into what the school is hiding.",
+            "duration_min": 52,
+            "release_date": "2023-10-06"
+          },
+          {
+            "episode": 5,
+            "title": "Welcome to the Monster Club",
+            "synopsis": "Marie and her friends meet the Supes kept in the Woods.",
+            "duration_min": 51,
+            "release_date": "2023-10-13"
+          },
+          {
+            "episode": 6,
+            "title": "Jumanji",
+            "synopsis": "Secrets come out across the university.",
+            "duration_min": 50,
+            "release_date": "2023-10-20"
+          },
+          {
+            "episode": 7,
+            "title": "Sick",
+            "synopsis": "Marie finds out what the virus can do.",
+            "duration_min": 49,
+            "release_date": "2023-10-27"
+          },
+          {
+            "episode": 8,
+            "title": "Guardians of Godolkin",
+            "synopsis": "Homelander comes to Godolkin.",
+            "duration_min": 55,
+            "release_date": "2023-11-03"
+          }
+        ]
+      }
+    ]
+  }
+]

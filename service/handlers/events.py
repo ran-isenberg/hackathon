@@ -9,6 +9,7 @@ from aws_lambda_powertools.logging import correlation_paths
 from botocore.exceptions import ConnectTimeoutError, ReadTimeoutError
 from pydantic import ValidationError
 
+from service.handlers.videos import router as videos_router
 from service.logic.remark import write_remark
 from service.logic.snitch import find_watched_ahead, new_ulid, query_show, save_overlay, store_event
 from service.models.events import EventIn, EventOut, Overlay
@@ -16,6 +17,7 @@ from service.models.events import EventIn, EventOut, Overlay
 logger = Logger()
 tracer = Tracer()
 app = APIGatewayHttpResolver()
+app.include_router(videos_router)
 
 INDEX = Path(__file__).parent.parent / 'web' / 'index.html'  # `make build` copies web/ into service/web/
 DURATION_SEC = 8
