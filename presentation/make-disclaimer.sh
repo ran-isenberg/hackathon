@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 VOICE="${1:-Matthew}"
-TEXT="Not official therapist advice. Side effects may include sleeping on the couch, separate Netflix profiles, and finally knowing whether Die Hard is a Christmas movie. Ask your partner if FireStarter is right for you."
+TEXT="Not official therapist advice. Side effects may include sleeping on the couch, separate Prime Video profiles, and finally knowing whether Die Hard is a Christmas movie. Ask your partner if FireStarter is right for you."
 
 mkdir -p assets
 aws polly synthesize-speech \

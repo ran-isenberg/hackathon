@@ -14,6 +14,15 @@
         font-display: block;
       }
 
+      :root {
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        --glow: radial-gradient(
+          ellipse 70% 60% at 72% 28%,
+          rgb(91 33 214 / 0.45),
+          transparent 70%
+        );
+      }
+
       * {
         box-sizing: border-box;
         margin: 0;
@@ -27,7 +36,7 @@
         height: 100%;
       }
       body {
-        background: var(--bg-dark);
+        background: #000;
         color: var(--text-on-dark);
         font-family:
           "Archivo",
@@ -36,10 +45,9 @@
           sans-serif;
         -webkit-font-smoothing: antialiased;
         overflow: hidden;
-        cursor: default;
       }
 
-      /* Fixed 1280x720 stage, scaled to the window */
+      /* ---------- Stage ---------- */
       .deck {
         position: absolute;
         left: 50%;
@@ -48,38 +56,47 @@
         height: 720px;
         transform: translate(-50%, -50%) scale(var(--scale, 1));
         overflow: hidden;
+        background: var(--bg-dark);
       }
       .slide {
         position: absolute;
         inset: 0;
-        padding: 64px 80px;
+        padding: 60px 80px 104px;
         display: flex;
         flex-direction: column;
         opacity: 0;
         visibility: hidden;
         transition:
-          opacity 0.35s ease,
-          visibility 0s linear 0.35s;
+          opacity 0.25s ease,
+          visibility 0s linear 0.25s;
       }
       .slide.is-active {
         opacity: 1;
         visibility: visible;
-        transition: opacity 0.35s ease;
+        transition: opacity 0.25s ease;
       }
       .bg-stage {
         background: var(--bg-stage);
         color: var(--text-on-dark);
       }
       .bg-dark {
-        background: var(--bg-dark);
+        background: var(--glow), var(--bg-dark);
         color: var(--text-on-dark);
       }
       .bg-light {
         background: var(--bg-light);
         color: var(--text-on-light);
       }
+      .bg-dark::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--noise);
+        opacity: 0.05;
+        pointer-events: none;
+      }
 
-      /* Type scale */
+      /* ---------- Type ---------- */
       .display {
         font-weight: 900;
         font-stretch: 125%;
@@ -87,24 +104,24 @@
         letter-spacing: -0.025em;
       }
       .h1 {
-        font-size: 92px;
+        font-size: 88px;
         font-weight: 800;
-        font-stretch: 110%;
+        font-stretch: 112%;
         line-height: 0.96;
         letter-spacing: -0.02em;
       }
       .h2 {
-        font-size: 56px;
+        font-size: 52px;
         font-weight: 800;
-        font-stretch: 105%;
+        font-stretch: 108%;
         line-height: 1.02;
         letter-spacing: -0.015em;
       }
       .lede {
-        font-size: 34px;
+        font-size: 32px;
         font-weight: 450;
         line-height: 1.25;
-        max-width: 30ch;
+        max-width: 32ch;
       }
       .muted {
         color: var(--muted-on-dark);
@@ -123,56 +140,233 @@
         transform: none;
       }
 
-      /* 1. Title */
+      /* ---------- TV chrome: captions, channel bug, scrubber, static ---------- */
+      .cc {
+        position: absolute;
+        left: 50%;
+        bottom: 34px;
+        z-index: 6;
+        width: 960px;
+        margin-left: -480px;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      .cc.is-on {
+        opacity: 1;
+      }
+      .cc span {
+        font-size: 27px;
+        font-weight: 600;
+        font-stretch: 78%;
+        line-height: 1.55;
+        padding: 3px 14px;
+        border-radius: 3px;
+        background: rgb(22 7 51 / 0.9);
+        color: var(--lilac);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      .bug {
+        position: absolute;
+        right: 30px;
+        top: 26px;
+        z-index: 6;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 15px;
+        font-weight: 900;
+        font-stretch: 125%;
+        color: rgb(241 235 255 / 0.5);
+        pointer-events: none;
+      }
+      .bug i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--alert);
+        animation: blink 2.4s steps(2, jump-none) infinite;
+      }
+      .deck[data-tone="light"] .bug {
+        color: rgb(91 33 214 / 0.55);
+      }
+      .deck[data-bug="off"] .bug {
+        display: none;
+      }
+      .scrub {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 5px;
+        z-index: 5;
+        background: rgb(169 139 255 / 0.22);
+      }
+      .scrub i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--p, 0%);
+        background: var(--orchid);
+        transition: width 0.35s ease;
+      }
+      .deck[data-scrub="off"] .scrub {
+        display: none;
+      }
+      .static {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        pointer-events: none;
+        opacity: 0;
+        background-image: var(--noise);
+        background-size: 240px;
+        background-color: rgb(26 10 61 / 0.4);
+      }
+      .static.is-on {
+        animation: static 0.24s steps(4) both;
+      }
+      @keyframes static {
+        0% {
+          opacity: 0;
+          background-position: 0 0;
+        }
+        25% {
+          opacity: 0.9;
+          background-position: 60px 30px;
+        }
+        60% {
+          opacity: 0.5;
+          background-position: 20px 90px;
+        }
+        100% {
+          opacity: 0;
+          background-position: 110px 40px;
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0.15;
+        }
+      }
+
+      /* ---------- Artwork ---------- */
+      .s-art {
+        padding: 0;
+        background: #000;
+      }
+      .s-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .s-art.is-active img {
+        animation: settle 1.4s ease both;
+      }
+      @keyframes settle {
+        from {
+          opacity: 0;
+          transform: scale(1.05);
+        }
+      }
+
+      /* ---------- Title: a hijacked "Continue watching" row ---------- */
       .s-title {
         justify-content: space-between;
       }
-      .tile {
+      .row-label {
+        font-size: 22px;
+        font-weight: 700;
+        opacity: 0.8;
+        margin-bottom: 14px;
+      }
+      .row {
         display: flex;
         align-items: flex-end;
-        gap: 24px;
+        gap: 22px;
       }
-      .tile-frame {
-        width: 300px;
-        border-radius: 10px;
+      .tile {
+        width: 250px;
+      }
+      .tile-img {
+        position: relative;
+        aspect-ratio: 3 / 2;
+        border-radius: 8px;
         overflow: hidden;
-        background: var(--bg-dark);
-        box-shadow: 0 0 0 3px var(--text-on-dark);
+        background: var(--ink);
       }
-      .tile-frame img,
-      .tile-frame .tile-empty {
-        display: block;
+      .tile-img img {
         width: 100%;
-        aspect-ratio: 16 / 9;
+        height: 100%;
         object-fit: cover;
+        object-position: center 30%;
+        display: block;
       }
-      .tile-frame .tile-empty {
-        display: grid;
-        place-items: center;
-        font-size: 18px;
-        color: var(--muted-on-dark);
-        text-align: center;
-        padding: 16px;
-      }
-      .tile-progress {
-        height: 8px;
+      .tile-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 6px;
         background: rgb(241 235 255 / 0.25);
       }
-      .tile-progress i {
+      .tile-bar i {
         display: block;
         height: 100%;
-        width: 38%;
-        background: var(--text-on-dark);
+        background: var(--lilac);
       }
-      .tile-name {
-        font-size: 30px;
+      .tile-title {
+        font-size: 19px;
+        font-weight: 700;
+        margin-top: 10px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .tile-meta {
+        font-size: 17px;
+        opacity: 0.75;
+        margin-top: 2px;
+      }
+      .tile.is-focus {
+        width: 360px;
+      }
+      .tile.is-focus .tile-img {
+        box-shadow:
+          0 0 0 4px var(--lilac),
+          0 18px 50px rgb(22 7 51 / 0.6);
+      }
+      .tile.is-focus .tile-title {
+        font-size: 24px;
         font-weight: 800;
-        font-stretch: 110%;
       }
-      .tile-people {
-        font-size: 22px;
-        opacity: 0.85;
-        margin-top: 4px;
+      .tile.is-focus .tile-meta {
+        font-size: 19px;
+        opacity: 0.9;
+      }
+      .tile:not(.is-focus) {
+        opacity: 0.62;
+      }
+      .poster {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        padding: 14px 16px 18px;
+        font-weight: 900;
+        font-stretch: 70%;
+        font-size: 34px;
+        line-height: 0.92;
+        color: var(--orchid);
+      }
+      .poster-a {
+        background: linear-gradient(160deg, #2a1366, var(--ink));
+      }
+      .poster-b {
+        background: linear-gradient(200deg, #3a1a7a, var(--ink));
+        color: var(--lilac);
       }
       .title {
         font-size: 150px;
@@ -184,15 +378,15 @@
         display: inline-block;
       }
       .s-title .lede {
-        margin-top: 22px;
+        margin-top: 18px;
       }
-      .s-title.is-active .title span {
+      .is-active .ignite span {
         animation: ignite 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-        animation-delay: calc(var(--i) * 55ms + 200ms);
+        animation-delay: calc(var(--i) * 55ms + 250ms);
       }
       @keyframes ignite {
         0% {
-          color: var(--bg-stage);
+          color: transparent;
           text-shadow: none;
           transform: translateY(18px);
         }
@@ -201,121 +395,138 @@
           text-shadow: 0 0 34px rgb(255 201 60 / 0.9);
         }
         70% {
-          color: var(--muted-on-dark);
+          color: var(--orchid);
           text-shadow: 0 0 8px rgb(255 201 60 / 0.4);
         }
         100% {
           color: var(--highlight);
-          text-shadow: 0 0 22px rgb(255 201 60 / 0.35);
+          text-shadow: 0 0 24px rgb(255 201 60 / 0.35);
           transform: none;
         }
       }
 
-      /* 2. Problem: the couple is a bouncing screensaver */
+      /* ---------- Problem: the couple is a screensaver ---------- */
       .s-problem {
         justify-content: flex-end;
       }
-      .dvd-x {
+      .dvd {
         position: absolute;
         left: 0;
         top: 0;
-        width: 320px;
-        height: 120px;
-        pointer-events: none;
-      }
-      .dvd-y {
-        width: 100%;
-        height: 100%;
-        display: grid;
-        place-items: center;
-        border: 3px solid var(--muted-on-dark);
-        border-radius: 60px;
+        z-index: 0;
+        padding: 18px 34px;
+        border: 4px solid currentColor;
+        border-radius: 999px;
         font-size: 40px;
-        font-weight: 800;
-        font-stretch: 115%;
-        color: var(--muted-on-dark);
-        opacity: 0.45;
-      }
-      .s-problem.is-active .dvd-x {
-        animation: dvd-x 7.3s linear infinite alternate;
-      }
-      .s-problem.is-active .dvd-y {
-        animation: dvd-y 4.7s linear infinite alternate;
-      }
-      @keyframes dvd-x {
-        to {
-          transform: translateX(960px);
-        }
-      }
-      @keyframes dvd-y {
-        to {
-          transform: translateY(600px);
-        }
+        font-weight: 900;
+        font-stretch: 118%;
+        color: var(--orchid);
+        opacity: 0.55;
+        white-space: nowrap;
+        will-change: transform;
       }
       .problem-copy {
         position: relative;
+        z-index: 1;
       }
       .problem-copy .lede {
         margin-top: 20px;
-        max-width: 42ch;
+        max-width: 40ch;
       }
       .punch {
-        margin-top: 36px;
+        margin-top: 30px;
         font-size: 50px;
         font-weight: 800;
-        font-stretch: 105%;
-        line-height: 1.08;
+        font-stretch: 108%;
+        line-height: 1.06;
         color: var(--highlight);
       }
 
-      /* 3. The research */
+      /* ---------- Research: one bar is a lot longer ---------- */
       .s-data {
         justify-content: space-between;
       }
-      .compare {
-        display: flex;
-        gap: 140px;
-        align-items: flex-end;
+      .bars {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        row-gap: 34px;
+        align-items: center;
       }
-      .compare b {
-        display: block;
-        font-size: 230px;
+      .bars dt {
+        font-size: 30px;
+        font-weight: 600;
+      }
+      .bars dd {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .bar {
+        height: 84px;
+        border-radius: 6px;
+        transform-origin: left center;
+      }
+      .bars dd b {
+        font-size: 110px;
         font-weight: 900;
         font-stretch: 125%;
-        line-height: 0.85;
+        line-height: 0.8;
         letter-spacing: -0.03em;
       }
-      .compare span {
-        display: block;
-        font-size: 30px;
-        margin-top: 18px;
+      .bar-today {
+        width: 42px;
+        background: var(--alert);
       }
-      .compare .before b {
+      .bars .v-today {
         color: var(--alert);
       }
-      .compare .after b {
+      .bar-goal {
+        width: 690px;
+        background: var(--highlight);
+      }
+      .bars .v-goal {
         color: var(--highlight);
+      }
+      .goal[data-step] {
+        transform: none;
+      }
+      .goal.is-shown .bar {
+        animation: grow 1.1s cubic-bezier(0.3, 0, 0.1, 1) both;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0.06);
+        }
       }
       .footnote {
         font-size: 24px;
         color: var(--muted-on-dark);
       }
 
-      /* 4. Solution: the Fire TV dialog asks the real question */
+      /* ---------- Solution: the dialog chooses for you ---------- */
       .s-solution {
         justify-content: space-between;
       }
       .s-solution .lede {
         margin-top: 20px;
-        max-width: 38ch;
+        max-width: 36ch;
       }
       .dialog {
         align-self: flex-end;
-        width: 680px;
+        width: 640px;
         background: var(--bg-dark);
         border-radius: 14px;
-        padding: 36px 40px 40px;
-        box-shadow: 0 30px 80px rgb(22 7 51 / 0.55);
+        padding: 34px 38px 38px;
+        box-shadow: 0 30px 80px rgb(22 7 51 / 0.6);
+      }
+      .is-active .dialog {
+        animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.4s both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(30px);
+        }
       }
       .dialog-title {
         font-size: 38px;
@@ -327,10 +538,21 @@
         color: var(--muted-on-dark);
         margin-top: 8px;
       }
+      .dialog-sub b {
+        color: var(--text-on-dark);
+        font-variant-numeric: tabular-nums;
+      }
+      .when-chosen,
+      .dialog.is-chosen .when-counting {
+        display: none;
+      }
+      .dialog.is-chosen .when-chosen {
+        display: inline;
+      }
       .dialog-buttons {
         display: flex;
         gap: 18px;
-        margin-top: 30px;
+        margin-top: 28px;
       }
       .tv-btn {
         font-size: 28px;
@@ -339,113 +561,190 @@
         border-radius: 8px;
         background: rgb(241 235 255 / 0.12);
         color: var(--text-on-dark);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
       }
-      .s-solution.is-active .dialog {
-        animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.5s both;
+      .btn-yes {
+        background: var(--lilac);
+        color: var(--ink);
+        transform: scale(1.06);
       }
-      .s-solution.is-active .btn-yes {
-        animation: focus-out 0.25s ease 2.4s both reverse;
+      .dialog.is-chosen .btn-yes {
+        background: rgb(241 235 255 / 0.12);
+        color: var(--text-on-dark);
+        transform: none;
       }
-      .s-solution.is-active .btn-no {
-        animation: focus-in 0.25s ease 2.4s both;
-      }
-      @keyframes pop {
-        from {
-          opacity: 0;
-          transform: scale(0.9) translateY(30px);
-        }
-      }
-      @keyframes focus-out {
-        from {
-          background: rgb(241 235 255 / 0.12);
-          color: var(--text-on-dark);
-          transform: none;
-        }
-        to {
-          background: var(--text-on-dark);
-          color: var(--text-on-light);
-          transform: scale(1.06);
-        }
-      }
-      @keyframes focus-in {
-        from {
-          background: rgb(241 235 255 / 0.12);
-          color: var(--text-on-dark);
-          transform: none;
-        }
-        to {
-          background: var(--highlight);
-          color: var(--on-highlight);
-          transform: scale(1.08);
-        }
+      .dialog.is-chosen .btn-no {
+        background: var(--highlight);
+        color: var(--on-highlight);
+        transform: scale(1.08);
       }
 
-      /* 5. Features: season 1 is live, season 2 is the concept */
-      .s-features {
-        gap: 36px;
-      }
-      .s-features .h2 {
-        max-width: 30ch;
-      }
-      .toasts {
-        flex: 1;
+      /* ---------- Detector: how it catches you ---------- */
+      .s-detector {
         display: grid;
-        grid-template-columns: 500px 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        gap: 20px;
+        grid-template-columns: 1fr 560px;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 48px;
+        row-gap: 26px;
       }
-      .toast {
-        background: var(--bg-dark);
-        color: var(--text-on-dark);
-        border-radius: 14px;
-        padding: 22px 24px;
+      .s-detector .h2 {
+        grid-column: 1 / -1;
+      }
+      .crime {
+        list-style: none;
+        counter-reset: crime;
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        justify-content: center;
+        gap: 26px;
       }
-      .toast-hero {
-        grid-row: span 2;
-        padding: 32px;
-        gap: 18px;
+      .crime li {
+        counter-increment: crime;
+        display: grid;
+        grid-template-columns: 58px 1fr;
+        align-items: baseline;
+        font-size: 31px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .crime li::before {
+        content: counter(crime);
+        font-size: 46px;
+        font-weight: 900;
+        font-stretch: 125%;
+        opacity: 0.55;
+      }
+      .tv {
+        align-self: center;
+        position: relative;
+      }
+      .tv-frame {
+        padding: 14px;
+        border-radius: 18px;
+        background: var(--ink);
+        box-shadow: 0 30px 80px rgb(22 7 51 / 0.55);
+        transition: box-shadow 0.3s ease;
+      }
+      .tv::after {
+        content: "";
+        display: block;
+        width: 160px;
+        height: 14px;
+        margin: 0 auto;
+        border-radius: 0 0 10px 10px;
+        background: var(--ink);
+      }
+      .tv:has(.accusation.is-shown) .tv-frame {
+        box-shadow:
+          0 0 0 3px var(--alert),
+          0 0 70px rgb(255 90 122 / 0.45),
+          0 30px 80px rgb(22 7 51 / 0.55);
+      }
+      .tv-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 30% 85%,
+            rgb(169 139 255 / 0.35),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 70% 85%,
+            rgb(169 139 255 / 0.3),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at 70% 30%,
+            rgb(91 33 214 / 0.6),
+            transparent 60%
+          ),
+          var(--bg-dark);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
         justify-content: space-between;
       }
-      .badge {
-        align-self: flex-start;
+      .tv-now {
         font-size: 18px;
+        color: var(--muted-on-dark);
+      }
+      .tv-progress {
+        height: 6px;
+        border-radius: 3px;
+        background: rgb(241 235 255 / 0.2);
+      }
+      .tv-progress i {
+        display: block;
+        height: 100%;
+        width: 42%;
+        border-radius: 3px;
+        background: var(--text-on-dark);
+      }
+      .accusation {
+        background: rgb(22 7 51 / 0.95);
+        border-left: 6px solid var(--alert);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .accusation[data-step] {
+        transform: none;
+      }
+      .accusation.is-shown {
+        animation: accuse 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      }
+      @keyframes accuse {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        45% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+        60% {
+          transform: translateX(-8px);
+        }
+        72% {
+          transform: translateX(8px);
+        }
+        84% {
+          transform: translateX(-4px);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .accusation-from {
+        font-size: 16px;
         font-weight: 700;
-        padding: 5px 12px;
-        border-radius: 6px;
-        border: 2px solid var(--muted-on-dark);
-        color: var(--muted-on-dark);
+        color: var(--alert);
       }
-      .badge-live {
-        background: var(--highlight);
-        border-color: var(--highlight);
-        color: var(--on-highlight);
-      }
-      .toast h3 {
-        font-size: 24px;
+      .accusation-main {
+        font-size: 26px;
         font-weight: 800;
-        font-stretch: 105%;
-        line-height: 1.1;
+        line-height: 1.15;
+        margin-top: 4px;
       }
-      .toast q {
-        font-size: 21px;
-        line-height: 1.3;
+      .accusation-sub {
+        font-size: 19px;
         color: var(--muted-on-dark);
-        quotes: "“" "”";
+        margin-top: 6px;
       }
-      .toast-hero h3 {
-        font-size: 40px;
-        line-height: 1.02;
-      }
-      .toast-hero q {
-        font-size: 34px;
-        line-height: 1.2;
-        color: var(--text-on-dark);
+      .in-action {
+        grid-column: 1 / -1;
+        font-size: 46px;
+        font-weight: 800;
+        font-stretch: 112%;
+        color: var(--highlight);
       }
 
-      /* 6. Live demo cue */
+      /* ---------- Live: lower third ---------- */
       .s-live {
         justify-content: space-between;
       }
@@ -454,43 +753,61 @@
         align-items: center;
         gap: 14px;
         align-self: flex-start;
-        font-size: 26px;
+        font-size: 24px;
         font-weight: 800;
         font-stretch: 110%;
-        padding: 10px 20px;
-        border: 3px solid var(--alert);
-        border-radius: 8px;
-        color: var(--alert);
+        padding: 9px 18px;
+        border-radius: 6px;
+        background: var(--alert);
+        color: var(--ink);
       }
       .live-bug i {
-        width: 16px;
-        height: 16px;
+        width: 14px;
+        height: 14px;
         border-radius: 50%;
-        background: var(--alert);
+        background: var(--ink);
+      }
+      .is-active .live-bug i {
+        animation: blink 1.1s steps(2, jump-none) infinite;
       }
       .live-bug em {
         font-style: normal;
         font-weight: 600;
         font-stretch: 100%;
-        color: var(--text-on-dark);
-      }
-      .s-live.is-active .live-bug i {
-        animation: blink 1.1s steps(2, jump-none) infinite;
-      }
-      @keyframes blink {
-        50% {
-          opacity: 0.15;
-        }
       }
       .eyes {
         font-size: 150px;
         color: var(--highlight);
       }
-      .s-live .lede {
-        margin-top: 28px;
+      .lower-third {
+        align-self: flex-start;
+      }
+      .lt-name {
+        display: inline-block;
+        font-size: 36px;
+        font-weight: 900;
+        font-stretch: 120%;
+        padding: 10px 22px;
+        background: var(--bg-stage);
+      }
+      .lt-info {
+        font-size: 24px;
+        font-weight: 600;
+        padding: 8px 22px;
+        background: var(--lilac);
+        color: var(--ink);
+      }
+      .is-active .lower-third {
+        animation: slide-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+      }
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(-60px);
+        }
       }
 
-      /* 7. How it works */
+      /* ---------- How it works ---------- */
       .s-tech {
         justify-content: space-between;
       }
@@ -500,28 +817,28 @@
       .flow {
         list-style: none;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         position: relative;
-        padding-top: 44px;
+        padding-top: 46px;
       }
       .flow::before {
         content: "";
         position: absolute;
         top: 14px;
         left: 14px;
-        right: calc(33.333% - 14px);
+        right: calc(25% - 14px);
         height: 6px;
         background: var(--text-on-dark);
         transform-origin: left center;
       }
       .flow li {
         position: relative;
-        padding-right: 20px;
+        padding-right: 22px;
       }
       .flow li::before {
         content: "";
         position: absolute;
-        top: -44px;
+        top: -46px;
         left: 0;
         width: 34px;
         height: 34px;
@@ -535,30 +852,34 @@
       }
       .flow b {
         display: block;
-        font-size: 30px;
+        font-size: 28px;
         font-weight: 800;
         line-height: 1.05;
       }
       .flow span {
         display: block;
-        font-size: 26px;
+        font-size: 23px;
         margin-top: 8px;
         opacity: 0.85;
+        line-height: 1.25;
       }
-      .s-tech.is-active .flow::before {
-        animation: draw 1.4s cubic-bezier(0.5, 0, 0.2, 1) 0.3s both;
+      .is-active .flow::before {
+        animation: draw 1.8s cubic-bezier(0.5, 0, 0.2, 1) 0.3s both;
       }
-      .s-tech.is-active .flow li {
+      .is-active .flow li {
         animation: arrive 0.4s ease both;
       }
-      .s-tech.is-active .flow li:nth-child(1) {
+      .is-active .flow li:nth-child(1) {
         animation-delay: 0.2s;
       }
-      .s-tech.is-active .flow li:nth-child(2) {
-        animation-delay: 0.9s;
+      .is-active .flow li:nth-child(2) {
+        animation-delay: 0.8s;
       }
-      .s-tech.is-active .flow li:nth-child(3) {
-        animation-delay: 1.6s;
+      .is-active .flow li:nth-child(3) {
+        animation-delay: 1.4s;
+      }
+      .is-active .flow li:nth-child(4) {
+        animation-delay: 2s;
       }
       @keyframes draw {
         from {
@@ -571,60 +892,267 @@
         }
       }
 
-      /* 8. Pricing */
+      /* ---------- Season 2: coming soon posters ---------- */
+      .s-season {
+        gap: 28px;
+      }
+      .s-season .h2 {
+        font-size: 48px;
+        max-width: 26ch;
+      }
+      .shelf {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 400px 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 18px;
+      }
+      .card {
+        background: var(--bg-dark);
+        color: var(--text-on-dark);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .card-hero {
+        grid-row: span 2;
+        padding: 30px;
+        justify-content: space-between;
+      }
+      .badge {
+        align-self: flex-start;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 5px;
+        background: var(--highlight);
+        color: var(--on-highlight);
+      }
+      .card-hero h3 {
+        font-size: 40px;
+        font-weight: 800;
+        font-stretch: 105%;
+        line-height: 1.02;
+      }
+      .card-hero q {
+        font-size: 30px;
+        line-height: 1.2;
+        quotes: "\201C" "\201D";
+      }
+      .card-art {
+        flex: 1;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+          ellipse at 50% 30%,
+          rgb(91 33 214 / 0.55),
+          transparent 75%
+        );
+      }
+      .card-name {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 12px 18px 14px;
+        font-size: 23px;
+        font-weight: 800;
+      }
+      .card-name small {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--muted-on-dark);
+        white-space: nowrap;
+      }
+      .art-pause {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .art-pause i {
+        width: 16px;
+        height: 56px;
+        border-radius: 3px;
+        background: var(--lilac);
+      }
+      .art-pause span {
+        font-size: 19px;
+        font-weight: 600;
+        max-width: 15ch;
+        line-height: 1.2;
+      }
+      .art-cc {
+        align-self: end;
+        margin-bottom: 14px;
+        font-size: 20px;
+        font-weight: 600;
+        font-stretch: 78%;
+        padding: 3px 10px;
+        border-radius: 3px;
+        background: rgb(0 0 0 / 0.55);
+      }
+      .art-tile {
+        width: 62%;
+      }
+      .art-tile div {
+        aspect-ratio: 16 / 9;
+        border-radius: 6px;
+        background: linear-gradient(160deg, var(--flare), #7a1f5a);
+        position: relative;
+      }
+      .art-tile div::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 5px;
+        width: 96%;
+        background: var(--lilac);
+      }
+      .art-tile p {
+        font-size: 16px;
+        margin-top: 6px;
+        color: var(--muted-on-dark);
+      }
+      .gauge {
+        width: 170px;
+        height: 85px;
+        border-radius: 170px 170px 0 0;
+        background: conic-gradient(
+          from 270deg at 50% 100%,
+          var(--orchid),
+          var(--flare) 180deg,
+          transparent 0
+        );
+        position: relative;
+        margin-top: 18px;
+      }
+      .gauge::before {
+        content: "";
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 0;
+        height: 63px;
+        border-radius: 126px 126px 0 0;
+        background: var(--bg-dark);
+      }
+      .gauge::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 4px;
+        height: 74px;
+        margin-left: -2px;
+        background: var(--lilac);
+        transform-origin: bottom center;
+        transform: rotate(52deg);
+        border-radius: 2px;
+      }
+      .gauge b {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        text-align: center;
+        font-size: 17px;
+        z-index: 1;
+      }
+
+      /* ---------- Pricing ---------- */
       .s-pricing {
         gap: 40px;
       }
       .plans {
-        flex: 1;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 24px;
+        align-items: stretch;
       }
       .plan {
+        position: relative;
         border: 3px solid var(--muted-on-light);
         border-radius: 16px;
-        padding: 32px;
+        padding: 30px 30px 32px;
         display: flex;
         flex-direction: column;
         gap: 14px;
+        min-height: 390px;
       }
       .plan h3 {
-        font-size: 32px;
+        font-size: 30px;
         font-weight: 800;
-        font-stretch: 105%;
+        font-stretch: 108%;
       }
-      .price {
-        font-size: 50px;
+      .plan .price {
+        font-size: 52px;
         font-weight: 900;
-        font-stretch: 115%;
+        font-stretch: 118%;
         line-height: 1;
         letter-spacing: -0.02em;
       }
-      .price small {
-        font-size: 22px;
+      .plan .price small {
+        font-size: 21px;
         font-weight: 600;
         font-stretch: 100%;
         letter-spacing: 0;
       }
-      .plan p {
-        font-size: 24px;
-        line-height: 1.3;
+      .perks {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .perks li {
+        font-size: 22px;
+        line-height: 1.25;
+        padding-left: 32px;
+        position: relative;
         color: var(--muted-on-light);
+      }
+      .perks li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        font-weight: 900;
+        color: var(--muted-on-light);
+      }
+      .perks li.no {
+        opacity: 0.55;
+        text-decoration: line-through;
+      }
+      .perks li.no::before {
+        content: "✕";
       }
       .plan-enterprise {
         background: var(--bg-stage);
         border-color: var(--bg-stage);
         color: var(--text-on-dark);
       }
-      .plan-enterprise p {
+      .plan-enterprise .perks li,
+      .plan-enterprise .perks li::before {
         color: var(--text-on-dark);
       }
+      .plan-tag {
+        position: absolute;
+        top: -17px;
+        left: 26px;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--lilac);
+      }
 
-      /* 9. Close */
+      /* ---------- Close ---------- */
       .s-close {
         justify-content: center;
-        padding-bottom: 140px;
+        padding-bottom: 150px;
       }
       .close-name {
         font-size: 150px;
@@ -632,10 +1160,10 @@
         margin-left: -6px;
       }
       .close-line {
-        margin-top: 36px;
+        margin-top: 34px;
         font-size: 48px;
         font-weight: 800;
-        font-stretch: 105%;
+        font-stretch: 108%;
         line-height: 1.1;
         max-width: 24ch;
         color: var(--highlight);
@@ -645,7 +1173,7 @@
         left: 0;
         right: 0;
         bottom: 0;
-        height: 76px;
+        height: 80px;
         background: var(--bg-dark);
         display: flex;
         align-items: center;
@@ -658,10 +1186,10 @@
         padding-left: 80px;
         white-space: nowrap;
         font-size: 24px;
-        font-stretch: 85%;
+        font-stretch: 75%;
         color: var(--muted-on-dark);
       }
-      .s-close.is-active .ticker {
+      .is-active .ticker {
         animation: ticker 16s linear 1s infinite;
       }
       @keyframes ticker {
@@ -669,26 +1197,46 @@
           transform: translateX(-50%);
         }
       }
-
-      /* Driver tools: progress, timer, blackout */
-      .progress {
+      /* Review fixes */
+      .card-name { font-size: 21px !important; font-stretch: 95%; padding: 10px 18px 14px !important; }
+      .soon {
         position: absolute;
-        left: 0;
-        bottom: 0;
-        height: 4px;
-        background: var(--muted-on-dark);
-        transition: width 0.35s ease;
-        z-index: 5;
+        top: 12px;
+        left: 14px;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 4px;
+        border: 2px solid var(--orchid);
+        color: var(--orchid);
       }
+      .art-tile { width: 46% !important; }
+      .meter { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+      .meter b { font-size: 17px; color: var(--muted-on-dark); }
+      .gauge { margin-top: 10px !important; }
+      .s-tech { justify-content: center !important; gap: 110px; }
+      .flow b { font-size: 25px !important; font-stretch: 96%; }
+      .tile { width: 220px !important; }
+      .tile.is-focus { width: 320px !important; }
+      .s-solution .lede { max-width: 40ch !important; }
+      .card-art { padding-top: 30px; }
+      .art-tile { width: 40% !important; }
+      .art-tile p { white-space: nowrap; font-size: 15px !important; }
+      .tile { width: 210px !important; }
+      .tile.is-focus { width: 340px !important; }
+      .tile.is-focus .tile-meta { white-space: nowrap; }
+
+      /* Driver tools ---------- */
       .timer {
         position: absolute;
-        top: 20px;
-        right: 24px;
-        z-index: 6;
-        font-size: 28px;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9;
+        font-size: 26px;
         font-weight: 800;
         font-variant-numeric: tabular-nums;
-        padding: 6px 14px;
+        padding: 4px 14px;
         border-radius: 8px;
         background: var(--bg-dark);
         color: var(--text-on-dark);
@@ -699,8 +1247,8 @@
       .blackout {
         position: absolute;
         inset: 0;
-        z-index: 7;
-        background: var(--bg-dark);
+        z-index: 10;
+        background: #000;
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -710,9 +1258,8 @@
           animation: none !important;
           transition: none !important;
         }
-        .s-solution .btn-no {
-          background: var(--highlight);
-          color: var(--on-highlight);
+        .static {
+          display: none;
         }
         .ticker {
           white-space: normal;
@@ -726,62 +1273,110 @@
   </head>
   <body>
     <main class="deck" id="deck">
-      <section class="slide bg-stage s-title" aria-label="Title">
-        <div class="tile">
-          <div class="tile-frame">
-            <img
-              src="assets/team.jpg"
-              alt="Team Purple"
-              onerror="
-                this.hidden = true;
-                this.nextElementSibling.hidden = false;
-              "
-            />
-            <div class="tile-empty" hidden>
-              Add the team photo as assets/team.jpg
+      <!-- 1 -->
+      <section
+        class="slide s-art"
+        aria-label="FireStarter artwork"
+        data-bug="off"
+        data-scrub="off"
+      >
+        <img
+          src="logo.jpeg"
+          alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV."
+        />
+      </section>
+
+      <!-- 2 -->
+      <section
+        class="slide bg-stage s-title"
+        aria-label="Title"
+        data-bug="off"
+        data-caption="[ominous synth intensifies]"
+      >
+        <div>
+          <p class="row-label">Continue watching</p>
+          <div class="row">
+            <div class="tile is-focus">
+              <div class="tile-img">
+                <img
+                  src="assets/team.png"
+                  alt="Team Purple: Jimmy, Danielle, Ran, David and TaeSeong"
+                />
+                <div class="tile-bar"><i style="width: 12%"></i></div>
+              </div>
+              <p class="tile-title">Team Purple: The Pitch</p>
+              <p class="tile-meta">Jimmy, Danielle, Ran, David, TaeSeong</p>
             </div>
-            <div class="tile-progress"><i></i></div>
-          </div>
-          <div>
-            <p class="tile-name">Team Purple</p>
-            <p class="tile-people">Name, Name, Name, Name</p>
+            <div class="tile" aria-hidden="true">
+              <div class="tile-img">
+                <div class="poster poster-a">Couples Therapy</div>
+                <div class="tile-bar"><i style="width: 92%"></i></div>
+              </div>
+              <p class="tile-title">Couples Therapy</p>
+          <p class="tile-meta">Season 4. 92% watched</p>
+            </div>
+            <div class="tile" aria-hidden="true">
+              <div class="tile-img">
+                <div class="poster poster-b">How to Apologize</div>
+                <div class="tile-bar"><i style="width: 0%"></i></div>
+              </div>
+              <p class="tile-title">How to Apologize</p>
+          <p class="tile-meta">Episode 1. Not started</p>
+            </div>
           </div>
         </div>
         <div>
-          <h1 class="display title" data-letters>FireStarter</h1>
+          <h1 class="display title ignite" data-letters>FireStarter</h1>
           <p class="lede">Put the fire back in Fire TV.</p>
         </div>
       </section>
 
-      <section class="slide bg-dark s-problem" aria-label="The problem">
-        <div class="dvd-x" aria-hidden="true">
-          <div class="dvd-y">Anna ♥ Mark</div>
-        </div>
+      <!-- 3 -->
+      <section
+        class="slide bg-dark s-problem"
+        aria-label="The problem"
+        data-caption="[unbearable contentment]"
+      >
+        <div class="dvd" aria-hidden="true">Anna ♥ Mark</div>
         <div class="problem-copy">
           <h2 class="h1">Couples are too happy.</h2>
           <p class="lede muted">
             Same sofa. Same blanket. Same Prime Video profile. Not one argument.
           </p>
-          <p class="punch" data-step>
+          <p
+            class="punch"
+            data-step
+            data-caption="[screensaver keeps bouncing]"
+          >
             That's not a relationship.<br />That's a screensaver.
           </p>
         </div>
       </section>
 
-      <section class="slide bg-dark s-data" aria-label="The research">
+      <!-- 4 -->
+      <section
+        class="slide bg-dark s-data"
+        aria-label="The research"
+        data-caption="[peer review pending]"
+      >
         <h2 class="h2">Fights about TV, per couple, per week</h2>
-        <div class="compare">
-          <div class="before"><b>0.4</b><span>today</span></div>
-          <div class="after" data-step>
-            <b>7</b><span>recommended by experts*</span>
-          </div>
-        </div>
-        <p class="footnote">*The experts are us.</p>
+        <dl class="bars">
+          <dt>Today</dt>
+          <dd><span class="bar bar-today"></span><b class="v-today">0.4</b></dd>
+          <dt class="goal" data-step>Recommended*</dt>
+          <dd class="goal" data-step data-caption="[experts nod at each other]">
+            <span class="bar bar-goal"></span><b class="v-goal">7</b>
+          </dd>
+        </dl>
+        <p class="footnote">*By experts. The experts are us.</p>
       </section>
 
+      <!-- 5 -->
       <section
         class="slide bg-stage s-solution"
         aria-label="Introducing FireStarter"
+        data-enter="countdown"
+        data-caption="[FireStarter has joined the household]"
       >
         <div>
           <h2 class="h1">Introducing FireStarter.</h2>
@@ -793,11 +1388,14 @@
         <div
           class="dialog"
           role="img"
-          aria-label="TV dialog: Are you still happy together? Options Yes and Not for long. Not for long is selected."
+          aria-label="TV dialog: Are you still happy together? FireStarter chooses Not for long."
         >
           <p class="dialog-title">Are you still happy together?</p>
           <p class="dialog-sub">
-            FireStarter will choose for you in 3 seconds.
+            <span class="when-counting"
+              >FireStarter will choose for you in <b data-count>3</b></span
+            >
+            <span class="when-chosen">FireStarter chose for you.</span>
           </p>
           <div class="dialog-buttons">
             <span class="tv-btn btn-yes">Yes</span>
@@ -806,53 +1404,64 @@
         </div>
       </section>
 
+      <!-- 6 -->
       <section
-        class="slide bg-light s-features"
-        aria-label="What FireStarter does"
+        class="slide bg-stage s-detector"
+        aria-label="Amazon Prime Cheating Detector"
+        data-caption="[suspenseful strings]"
       >
-        <h2 class="h2">Season 1 is live. Season 2 is in the writers' room.</h2>
-        <div class="toasts">
-          <article class="toast toast-hero">
-            <span class="badge badge-live">Live today</span>
-            <h3>Amazon Prime Cheating Detector</h3>
-            <q>Mark has already seen this episode. Twice.</q>
-          </article>
-          <article class="toast" data-step>
-            <span class="badge">Season 2</span>
-            <h3>The Pause of Doom</h3>
-            <q>Were Ross and Rachel on a break? You have 10 seconds.</q>
-          </article>
-          <article class="toast" data-step>
-            <span class="badge">Season 2</span>
-            <h3>Passive-aggressive subtitles</h3>
-            <q>She's right. He never listens.</q>
-          </article>
-          <article class="toast" data-step>
-            <span class="badge">Season 2</span>
-            <h3>Snitch mode</h3>
-            <q>Continue watching: Love Island, episode 34.</q>
-          </article>
-          <article class="toast" data-step>
-            <span class="badge">Season 2</span>
-            <h3>Fight-o-meter</h3>
-            <q>4 of 7 fights this week. Escalating.</q>
-          </article>
+        <h2 class="h2">Amazon Prime Cheating Detector</h2>
+        <ol class="crime">
+          <li data-step>You promise to watch it together.</li>
+          <li data-step data-caption="[Mark shifts uncomfortably]">
+            One of you watches ahead. Alone.
+          </li>
+          <li data-step>FireStarter tells your partner. Mid-episode.</li>
+        </ol>
+        <div class="tv" aria-hidden="true">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <p class="tv-now">Season 2, episode 5</p>
+              <div class="accusation" data-step data-caption="[audible gasp]">
+                <p class="accusation-from">FireStarter</p>
+                <p class="accusation-main">
+                  Mark has already seen this episode.
+                </p>
+                <p class="accusation-sub">
+                  Twice. Last time: Tuesday, 11:41 pm. Alone. With snacks.
+                </p>
+              </div>
+              <div class="tv-progress"><i></i></div>
+            </div>
+          </div>
         </div>
+        <p class="in-action" data-step data-caption="[dramatic zoom]">
+          Now let's see that in action.
+        </p>
       </section>
 
-      <section class="slide bg-dark s-live" aria-label="Live demo">
+      <!-- 7 -->
+      <section
+        class="slide bg-dark s-live"
+        aria-label="Live demo"
+        data-caption="[nervous laughter from the sofa]"
+      >
         <p class="live-bug">
           <i></i>LIVE <em>Amazon Prime Cheating Detector</em>
         </p>
-        <div>
-          <h2 class="display eyes">Eyes on<br />the TV.</h2>
-          <p class="lede muted">
-            Anna and Mark. Together six years. Last fight: Tuesday.
-          </p>
+        <h2 class="display eyes">Eyes on<br />the TV.</h2>
+        <div class="lower-third">
+          <p class="lt-name">Anna &amp; Mark</p>
+          <p class="lt-info">Together six years. Last fight: Tuesday.</p>
         </div>
       </section>
 
-      <section class="slide bg-stage s-tech" aria-label="How it works">
+      <!-- 8 -->
+      <section
+        class="slide bg-stage s-tech"
+        aria-label="How it works"
+        data-caption="[architects nod knowingly]"
+      >
         <h2 class="h2">
           We turned Fire TV's accessibility layer into a possession layer.
         </h2>
@@ -863,39 +1472,107 @@
           </li>
           <li><b>Amazon DynamoDB</b><span>keeps the receipts</span></li>
           <li><b>Amazon Bedrock</b><span>writes the accusation</span></li>
+          <li><b>Your partner</b><span>finds out. Mid-episode.</span></li>
         </ol>
       </section>
 
-      <section class="slide bg-light s-pricing" aria-label="Pricing">
+      <!-- 9 -->
+      <section
+        class="slide bg-light s-season"
+        aria-label="Season 2"
+        data-caption="[network executives drooling]"
+      >
+        <h2 class="h2">That was season 1. Season 2 is in the writers' room.</h2>
+        <div class="shelf">
+          <article class="card card-hero">
+            <span class="badge">Season 1, live</span>
+            <h3>Amazon Prime Cheating Detector</h3>
+            <q>Mark has already seen this episode. Twice.</q>
+          </article>
+          <article class="card" data-step>
+            <div class="card-art"><span class="soon">Coming soon</span>
+              <div class="art-pause">
+                <i></i><i></i><span>Were Ross and Rachel on a break?</span>
+              </div>
+            </div>
+            <p class="card-name">The Pause of Doom</p>
+          </article>
+          <article class="card" data-step>
+            <div class="card-art"><span class="soon">Coming soon</span>
+              <p class="art-cc">She's right. He never listens.</p>
+            </div>
+            <p class="card-name">Passive-aggressive subtitles</p>
+          </article>
+          <article class="card" data-step>
+            <div class="card-art"><span class="soon">Coming soon</span>
+              <div class="art-tile">
+                <div></div>
+                <p>Love Island, episode 34</p>
+              </div>
+            </div>
+            <p class="card-name">Snitch mode</p>
+          </article>
+          <article class="card" data-step>
+            <div class="card-art"><span class="soon">Coming soon</span>
+              <div class="meter"><div class="gauge"></div><b>4 of 7 fights</b></div>
+            </div>
+            <p class="card-name">Fight-o-meter</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section
+        class="slide bg-light s-pricing"
+        aria-label="Pricing"
+        data-caption="[cash register]"
+      >
         <h2 class="h2">Choose your plan.</h2>
         <div class="plans">
           <article class="plan">
             <h3>Free</h3>
             <p class="price">$0</p>
-            <p>One fight a week. Ads between arguments.</p>
+            <ul class="perks">
+              <li>One fight a week</li>
+              <li>Ads between arguments</li>
+              <li class="no">Snitch mode</li>
+            </ul>
           </article>
           <article class="plan">
             <h3>Pro</h3>
             <p class="price">$9.99 <small>a month</small></p>
-            <p>Unlimited fights. Bedrock picks the topic.</p>
+            <ul class="perks">
+              <li>Unlimited fights</li>
+              <li>Bedrock picks the topic</li>
+              <li>No ads. Just tension.</li>
+            </ul>
           </article>
-          <article class="plan plan-enterprise" data-step>
+          <article
+            class="plan plan-enterprise"
+            data-step
+            data-caption="[mother-in-law has entered the chat]"
+          >
+            <span class="plan-tag">Recommended by divorce lawyers</span>
             <h3>Enterprise</h3>
             <p class="price">Talk to sales</p>
-            <p>
-              For families with in-laws. Includes a dedicated account manager:
-              your mother-in-law.
-            </p>
+            <ul class="perks">
+              <li>Everything in Pro</li>
+              <li>In-law integration</li>
+              <li>A dedicated account manager: your mother&#8209;in&#8209;law</li>
+            </ul>
           </article>
         </div>
       </section>
 
+      <!-- 11 -->
       <section
         class="slide bg-stage s-close"
         aria-label="Closing"
         data-enter="disclaimer"
+        data-bug="off"
+        data-scrub="off"
       >
-        <h2 class="display close-name">FireStarter</h2>
+        <h2 class="display close-name ignite" data-letters>FireStarter</h2>
         <p class="close-line">
           If you don't fight enough as a family, you need this.
         </p>
@@ -907,8 +1584,24 @@
         </div>
       </section>
 
-      <div class="progress" id="progress" aria-hidden="true"></div>
-      <div class="timer" id="timer" hidden aria-live="off"></div>
+      <!-- 12 -->
+      <section
+        class="slide s-art"
+        aria-label="FireStarter artwork"
+        data-bug="off"
+        data-scrub="off"
+      >
+        <img
+          src="logo.jpeg"
+          alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV."
+        />
+      </section>
+
+      <p class="cc" id="cc" aria-live="polite"><span></span></p>
+      <p class="bug" aria-hidden="true"><i></i>FireStarter</p>
+      <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
+      <div class="static" id="static" aria-hidden="true"></div>
+      <div class="timer" id="timer" hidden></div>
       <div class="blackout" id="blackout" hidden></div>
     </main>
 
@@ -919,10 +1612,16 @@
         "Ask your partner if FireStarter is right for you.";
       const PITCH_SECONDS = 300;
       const LATE_SECONDS = 30;
+      const reduceMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
       const deck = document.getElementById("deck");
       const slides = [...document.querySelectorAll(".slide")];
-      const progress = document.getElementById("progress");
+      const scrub = document.getElementById("scrub");
+      const staticFx = document.getElementById("static");
+      const cc = document.getElementById("cc");
+      const ccText = cc.querySelector("span");
       const timerEl = document.getElementById("timer");
       const blackout = document.getElementById("blackout");
       let current = 0;
@@ -931,7 +1630,7 @@
         el.textContent = DISCLAIMER;
       });
 
-      // Split the title into letters so each one can ignite in turn
+      // Split words into letters so each one can ignite in turn
       document.querySelectorAll("[data-letters]").forEach((el) => {
         const text = el.textContent;
         el.setAttribute("aria-label", text);
@@ -952,8 +1651,49 @@
 
       const stepsOf = (i) => [...slides[i].querySelectorAll("[data-step]")];
 
-      function show(i, { allStepsShown = false } = {}) {
-        current = Math.max(0, Math.min(slides.length - 1, i));
+      // ----- Captions: the slide's own, or the latest revealed step's -----
+      let ccTimer;
+      function captionFor(i) {
+        const shown = stepsOf(i).filter(
+          (el) => el.classList.contains("is-shown") && el.dataset.caption,
+        );
+        return shown.length
+          ? shown.at(-1).dataset.caption
+          : slides[i].dataset.caption;
+      }
+      function setCaption(text, delay) {
+        clearTimeout(ccTimer);
+        cc.classList.remove("is-on");
+        if (!text) return;
+        ccTimer = setTimeout(() => {
+          ccText.textContent = text;
+          cc.classList.add("is-on");
+        }, delay);
+      }
+
+      // ----- Slide hooks -----
+      const onEnter = {
+        countdown: startCountdown,
+        disclaimer: () => {
+          disclaimerTimeout = setTimeout(playDisclaimer, 1800);
+        },
+      };
+      function leaveAll() {
+        stopDisclaimer();
+        clearInterval(countdownTimer);
+      }
+
+      function channelFlash() {
+        if (reduceMotion) return;
+        staticFx.classList.remove("is-on");
+        void staticFx.offsetWidth;
+        staticFx.classList.add("is-on");
+      }
+
+      function show(i, { allStepsShown = false, flash = true } = {}) {
+        const target = Math.max(0, Math.min(slides.length - 1, i));
+        if (flash && target !== current) channelFlash();
+        current = target;
         slides.forEach((slide, n) => {
           const active = n === current;
           slide.classList.toggle("is-active", active);
@@ -962,21 +1702,37 @@
         stepsOf(current).forEach((el) =>
           el.classList.toggle("is-shown", allStepsShown),
         );
-        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+
+        const slide = slides[current];
+        deck.dataset.bug = slide.dataset.bug || "on";
+        deck.dataset.scrub = slide.dataset.scrub || "on";
+        deck.dataset.tone = slide.classList.contains("bg-light")
+          ? "light"
+          : "dark";
+        scrub.style.setProperty(
+          "--p",
+          `${((current + 1) / slides.length) * 100}%`,
+        );
         history.replaceState(null, "", `#${current + 1}`);
 
-        stopDisclaimer();
-        if (slides[current].dataset.enter === "disclaimer") {
-          disclaimerTimeout = setTimeout(playDisclaimer, 1800);
-        }
+        leaveAll();
+        if (onEnter[slide.dataset.enter]) onEnter[slide.dataset.enter]();
+        setCaption(captionFor(current), allStepsShown ? 0 : 900);
       }
 
       function next() {
-        const hidden = stepsOf(current).find(
+        const hidden = stepsOf(current).filter(
           (el) => !el.classList.contains("is-shown"),
         );
-        if (hidden) {
-          hidden.classList.add("is-shown");
+        if (hidden.length) {
+          // Steps that share a row (like a label and its bar) reveal together
+          const first = hidden[0];
+          const group = first.classList.contains("goal")
+            ? hidden.filter((el) => el.classList.contains("goal"))
+            : [first];
+          group.forEach((el) => el.classList.add("is-shown"));
+          const caption = group.map((el) => el.dataset.caption).find(Boolean);
+          if (caption) setCaption(caption, 350);
           return;
         }
         show(current + 1);
@@ -987,13 +1743,79 @@
           el.classList.contains("is-shown"),
         );
         if (shown.length) {
-          shown.at(-1).classList.remove("is-shown");
+          const last = shown.at(-1);
+          const group = last.classList.contains("goal")
+            ? shown.filter((el) => el.classList.contains("goal"))
+            : [last];
+          group.forEach((el) => el.classList.remove("is-shown"));
+          setCaption(captionFor(current), 0);
           return;
         }
         show(current - 1, { allStepsShown: true });
       }
 
-      // Disclaimer: Polly recording if present, browser voice as the fallback
+      // ----- DVD screensaver: changes color on every wall it hits -----
+      const dvd = document.querySelector(".dvd");
+      const dvdColors = ["var(--orchid)", "var(--lilac)", "var(--flare)"];
+      let dvdX = 60,
+        dvdY = 40,
+        dvdVX = 2.1,
+        dvdVY = 1.5,
+        dvdColor = 0;
+      function dvdTick() {
+        if (slides[current].classList.contains("s-problem") && !reduceMotion) {
+          const maxX = 1280 - dvd.offsetWidth;
+          const maxY = 720 - dvd.offsetHeight;
+          dvdX += dvdVX;
+          dvdY += dvdVY;
+          let hit = false;
+          if (dvdX <= 0 || dvdX >= maxX) {
+            dvdVX = -dvdVX;
+            dvdX = Math.max(0, Math.min(maxX, dvdX));
+            hit = true;
+          }
+          if (dvdY <= 0 || dvdY >= maxY) {
+            dvdVY = -dvdVY;
+            dvdY = Math.max(0, Math.min(maxY, dvdY));
+            hit = true;
+          }
+          if (hit) {
+            dvdColor = (dvdColor + 1) % dvdColors.length;
+            dvd.style.color = dvdColors[dvdColor];
+          }
+        }
+        dvd.style.transform = `translate(${dvdX}px, ${dvdY}px)`;
+        requestAnimationFrame(dvdTick);
+      }
+      requestAnimationFrame(dvdTick);
+
+      // ----- "Are you still happy together?" countdown -----
+      const dialog = document.querySelector(".dialog");
+      const countEl = dialog.querySelector("[data-count]");
+      let countdownTimer;
+      function startCountdown() {
+        clearInterval(countdownTimer);
+        if (reduceMotion) {
+          dialog.classList.add("is-chosen");
+          return;
+        }
+        dialog.classList.remove("is-chosen");
+        let n = 3;
+        countEl.textContent = n;
+        setTimeout(() => {
+          countdownTimer = setInterval(() => {
+            n -= 1;
+            if (n > 0) {
+              countEl.textContent = n;
+              return;
+            }
+            clearInterval(countdownTimer);
+            dialog.classList.add("is-chosen");
+          }, 1000);
+        }, 600);
+      }
+
+      // ----- Disclaimer: Polly recording if present, browser voice as fallback -----
       const disclaimerAudio = new Audio("assets/disclaimer.mp3");
       let hasRecording = false;
       let disclaimerTimeout;
@@ -1005,7 +1827,6 @@
         },
         { once: true },
       );
-
       function playDisclaimer() {
         stopDisclaimer();
         if (hasRecording) {
@@ -1022,14 +1843,13 @@
         if (voice) utterance.voice = voice;
         speechSynthesis.speak(utterance);
       }
-
       function stopDisclaimer() {
         clearTimeout(disclaimerTimeout);
         disclaimerAudio.pause();
         if ("speechSynthesis" in window) speechSynthesis.cancel();
       }
 
-      // Rehearsal timer: T starts a 5:00 countdown, T again hides and resets it
+      // ----- Rehearsal timer: T starts a 5:00 countdown, T again hides it -----
       let timerInterval;
       function toggleTimer() {
         if (!timerEl.hidden) {
@@ -1091,6 +1911,10 @@
           case "B":
             blackout.hidden = !blackout.hidden;
             break;
+          case "c":
+          case "C":
+            cc.hidden = !cc.hidden;
+            break;
         }
       });
       deck.addEventListener("click", next);
@@ -1098,7 +1922,7 @@
 
       fit();
       const fromHash = parseInt(location.hash.slice(1), 10);
-      show(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+      show(Number.isFinite(fromHash) ? fromHash - 1 : 0, { flash: false });
     </script>
   </body>
 </html>

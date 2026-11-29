@@ -1,41 +1,72 @@
-# FireStarter: 2-minute pitch
+# FireStarter: 5-minute pitch
 
-Deck: `presentation/index.html`. Open it in Chrome, press `F` for full screen.
+Deck: `presentation/index.html`. Open it in Chrome and press `F` for full screen.
 
-Roles: the **presenter** talks and nothing else. The **driver** runs the deck and the Fire TV switch. **Anna** and **Mark** are two teammates on the sofa with the remote. Replace the names with the real ones in the deck and the script.
+Team: Jimmy, Danielle, Ran, David, TaeSeong.
+
+Roles: the **presenter** talks and nothing else. The **driver** runs the deck. The **switcher** moves the screen between the deck and the Fire TV. **Anna** and **Mark** are two teammates on the sofa with the remote. Replace "Anna" and "Mark" with the real names in the deck (slides 3 and 7) and in this script.
 
 Rubric tags: **[C]** Unconventional Creativity (35), **[T]** Technical Novelty (30), **[E]** Entertainment Excellence (25), **[I]** Device and Service Integration (10).
 
-> The demo section assumes the planned features: catching who watched ahead, the vote pause, and the fight-o-meter. Before rehearsal, cut every line about a feature the demo doesn't do live. Claim only what the demo shows.
+**Live:** the Amazon Prime Cheating Detector. **Pitched as the concept:** everything on slide 9, labeled "Season 2". Never say a Season 2 feature works today.
 
-## Script (about 220 spoken words, leaves room for laughs)
+**Check before rehearsal:**
+- Slide 6 shows the detector's accusation as an illustration: "Mark has already seen this episode. Twice. Last time: Tuesday, 11:41 pm. Alone." Make it match what the real detector says, so the live demo pays off the slide.
+- Slide 8 says the stick reads what's playing, DynamoDB keeps the receipts and Bedrock writes the accusation. If the build does it differently, change the slide and the line.
+
+## Story
+
+1. The problem: couples are too happy (slides 3 and 4).
+2. The product: FireStarter (slide 5).
+3. The detector, explained step by step, ending on "Now let's see that in action" (slide 6).
+4. The live demo on the Fire TV (slide 7).
+5. How it works (slide 8), the Season 2 vision (slide 9) and pricing (slide 10).
+6. The close and the disclaimer (slide 11).
+
+## Script (about 400 spoken words, ends near 4:35, leaving 25 seconds of buffer)
 
 | Time | Slide | Presenter says | Driver does |
 |---|---|---|---|
-| 0:00 | 1 Title | "Jeff. Swami. We're Team Purple, and we're here about a crisis in the living room." **[E]** | Deck already on slide 1 |
-| 0:08 | 2 Problem | "Couples are too happy. Same sofa. Same blanket. Same Netflix profile. Not one argument." **[C]** | Next on "living room" |
-| 0:18 | 2 Problem | (beat) "That's not a relationship. That's a screensaver." **[E]** | Next on "That's not", reveals the punchline |
-| 0:25 | 3 Solution | "So we built FireStarter. An evil AI that lives inside a Fire TV Stick and keeps your household on its weekly fight quota." **[C] [I]** | Next. The dialog pops up and picks "Not for long" by itself |
-| 0:35 | 3 Solution | (point at the dialog) "It even asks the hard questions." | |
-| 0:40 | 4 Live | "Meet Anna and Mark. Together six years. Last fight: Tuesday. Unacceptable." | Next, then switch the screen to the Fire TV |
-| 0:48 | TV | "They're watching their show together. Like they promised." | Anna presses play |
-| 0:55 | TV | "But FireStarter read the watch history. Mark already watched this episode." (beat) "Twice." **[T] [E]** | The exposure appears on the TV. Wait for the laugh |
-| 1:08 | TV | "Now it pauses at the most divisive moment and makes them vote." **[C]** | The vote appears |
-| 1:15 | TV | "Anna says yes. Mark says no. The fight-o-meter is climbing. Our work here is done." **[E]** | Anna and Mark vote with the remote |
-| 1:28 | 5 How | "Under the hood, we turned Fire TV's accessibility layer into a possession layer. The stick reads what you're watching, Amazon Bedrock picks the fight, and Step Functions escalates until you hit quota." **[T] [I]** | Switch back to the deck, next |
-| 1:42 | 6 Close | "FireStarter. If you don't fight enough as a family, you need this." **[C]** | Next. The disclaimer plays by itself after 2 seconds |
-| 1:47 | 6 Close | (silent, straight face, while the disclaimer reads) | Press `D` if it didn't play |
-| 1:58 | | End. | |
+| before | 1 Artwork | (nothing, the team walks on) | Deck on slide 1 while the team sets up |
+| 0:00 | 2 Title | "Jeff. Swami. We're Team Purple. We're here about a crisis in the living room that nobody wants to talk about." **[E]** | Next as the presenter starts. The title lights up |
+| 0:15 | 3 Problem | "Couples are too happy. Every night, millions of them sit on the same sofa, under the same blanket, on the same Prime Video profile. Not one argument." **[C]** | Next on "living room" |
+| 0:30 | 3 Problem | (beat) "That's not a relationship. That's a screensaver." **[E]** | Next on "That's not", reveals the punchline |
+| 0:40 | 4 Research | "We did the research. The average couple has zero point four fights about TV a week. The recommended amount is seven." (beat) "The experts are us." **[E]** | Next, then next on "seven", reveals the 7 |
+| 0:55 | 5 Solution | "So we built FireStarter. An evil AI that lives inside your Fire TV Stick, and keeps your household on its weekly fight quota." **[C] [I]** | Next. The dialog pops up and picks "Not for long" by itself |
+| 1:08 | 5 Solution | (point at the dialog) "It even asks the hard questions. And it doesn't wait for your answer." | |
+| 1:15 | 6 Detector | "Season 1 ships with one feature. The most dangerous feature in streaming: the Amazon Prime Cheating Detector." **[C]** | Next |
+| 1:25 | 6 Detector | "Here's how it works. Step one: you and your partner promise to watch a show together. Only together. That's the deal." | Next, reveals step 1 |
+| 1:35 | 6 Detector | "Step two: one of you breaks the deal. Late at night. Alone. One more episode." | Next, reveals step 2 |
+| 1:45 | 6 Detector | "Step three: FireStarter notices. It watches every profile on the Fire TV, so it knows exactly who watched ahead, when, and how many times. And it waits." **[T]** | Next, reveals step 3 |
+| 1:57 | 6 Detector | "Until the next time you're both on the sofa. Then, mid-episode, it tells your partner." | Next, the accusation pops up on the TV |
+| 2:05 | 6 Detector | (beat) "Now let's see that in action." | Next, reveals the line |
+| 2:10 | 7 Live | "Meet Anna and Mark. Together six years. Last fight: Tuesday. Unacceptable." | Next. Switcher moves the screen to the Fire TV |
+| 2:20 | TV | "Anna and Mark have a show they only watch together. Anna, press play." | Anna presses play |
+| 2:28 | TV | (wait for it) | The detector fires on the TV |
+| 2:35 | TV | (read the accusation off the screen, slowly, deadpan) **[T] [E]** | Hold. Wait for the laugh |
+| 2:55 | TV | (to Mark) "Mark. Anything you want to say?" (Mark looks at the floor) "We'll give them a minute." **[E]** | |
+| 3:15 | 8 How | "Under the hood, we turned Fire TV's accessibility layer into a possession layer. The stick reads what's playing on every profile. DynamoDB keeps the receipts. Amazon Bedrock writes the accusation, personal and in real time." **[T] [I]** | Switcher moves back to the deck. Next |
+| 3:35 | 8 How | "No cloud service was harmed. Several relationships were." **[E]** | |
+| 3:40 | 9 Season 2 | "That was season 1. Season 2 is in the writers' room. The Pause of Doom stops your show at the most divisive moment and makes you vote." **[C]** | Next, reveals card 1 |
+| 3:50 | 9 Season 2 | "Passive-aggressive subtitles take sides. Snitch mode puts your guilty pleasure at the front of Continue Watching, but only when guests are over." **[E]** | Next, then next, reveals cards 2 and 3 |
+| 4:00 | 9 Season 2 | "And the fight-o-meter escalates until you hit quota." | Next, reveals card 4 |
+| 4:05 | 10 Pricing | "Free gets you one fight a week, with ads between arguments. Pro is nine ninety-nine for unlimited fights." | Next |
+| 4:12 | 10 Pricing | "For families with in-laws, Enterprise comes with a dedicated account manager." (beat) "Your mother-in-law." **[E]** | Next on "Enterprise", reveals the card |
+| 4:20 | 11 Close | "FireStarter. Put the fire back in Fire TV. If you don't fight enough as a family, you need this." **[C]** | Next. The disclaimer plays by itself after 2 seconds |
+| 4:25 | 11 Close | (silent, straight face, while the disclaimer is read) | Press `D` if it didn't play |
+| 4:35 | 12 Artwork | "Thank you." | Next. The artwork stays up while the judges confer |
 
-**Optional judge moment.** At 1:08 the vote could go to the judges instead: "Jeff, Swami, you've worked together for years. Far too peacefully. Is Die Hard a Christmas movie?" It's the bigger laugh, but it only works if a judge can vote without help. Decide in rehearsal.
+**Optional judge moment.** At 2:55, instead of asking Mark, turn to the judges: "Jeff, Swami. You've worked together for years. Far too peacefully. Who watched ahead?" Decide in rehearsal whether it lands.
+
+**If you're running long,** cut the Season 2 lines to one sentence: "Season 2 adds the Pause of Doom, passive-aggressive subtitles, snitch mode and a fight-o-meter." The driver reveals all four cards in a row.
 
 ## Recovery line
 
-If the TV stalls for 5 seconds, the presenter says:
+If the detector doesn't fire within 5 seconds of Anna pressing play, the presenter says:
 
 > "Give it a second. It's going through six years of your watch history."
 
-The driver triggers it again. If it stalls a second time, the presenter says "It's still building the case," and the driver moves on to slide 5.
+The driver triggers it again. If it stalls a second time, the presenter says "It's still building the case. You saw what it does on the slide," and the switcher moves back to the deck for slide 8.
 
 ## Deck keys
 
@@ -44,25 +75,32 @@ The driver triggers it again. If it stalls a second time, the presenter says "It
 | Right, Space, Page Down, clicker | Next step or slide |
 | Left, Page Up | Back |
 | `F` | Full screen |
-| `T` | Start the 2:00 rehearsal timer. Press again to hide it |
+| `T` | Start the 5:00 rehearsal timer (turns red at 0:30). Press again to hide it |
 | `B` | Black screen while switching to the TV |
 | `D` | Play the disclaimer again |
+| `C` | Hide or show the captions |
+
+## Captions
+
+Every slide shows a TV caption, like "[unbearable contentment]" or "[Mark shifts uncomfortably]". Captions appear by themselves about a second after each slide, and some change when the driver reveals a step. Nobody reads them aloud. The presenter can glance at one now and then, deadpan, and leave a beat for the laugh. If they distract from the demo, the driver presses `C`.
 
 ## Before going on
 
-- [ ] Team photo saved as `presentation/assets/team.jpg` (16:9) and the names filled in on slide 1.
-- [ ] Polly disclaimer recorded: `presentation/make-disclaimer.sh`. Without it, the deck falls back to the browser voice.
-- [ ] The Fire TV is visible on the stream: an HDMI capture card into the laptop, or a switcher the driver controls. Test the switch twice.
+- [ ] Team photo saved as `presentation/assets/team.png` (16:9).
+- [ ] Sofa names put in the deck on slides 3 and 7, and on slide 6 if the accusation names someone.
+- [ ] Polly disclaimer recorded with `presentation/make-disclaimer.sh`. Without it, the deck falls back to the browser voice.
+- [ ] The Fire TV is visible on the stream, through an HDMI capture card into the laptop or a switcher. Test the switch twice.
+- [ ] Mark's profile has the episode watched ahead, so the detector has something to catch.
 - [ ] Warm-up run two minutes before going on, so the first Bedrock call isn't the slow one.
-- [ ] Fire TV paused at the right spot in the episode, with the screensaver and sleep timer off.
+- [ ] Fire TV paused at the right episode, with the screensaver and sleep timer off.
 - [ ] Spare batteries in the remote. Fire TV volume set for the room.
 - [ ] Deck in full screen at 1280x720. Notifications off, other tabs closed.
-- [ ] A second deck tab open on slide 5, in case the first tab gets stuck after the TV switch.
+- [ ] A second deck tab open on slide 8, in case the first tab gets stuck after the TV switch.
 
 ## Rehearsal
 
-- [ ] Three timed runs with `T`. Stop when two in a row end under 2:00.
+- [ ] Three timed runs with `T`. Stop when two in a row end under 5:00.
 - [ ] Rehearse the switch from the deck to the TV and back. That's where time goes.
-- [ ] One run with a stalled call, so the recovery line sounds natural.
+- [ ] One run with a stalled detector, so the recovery line sounds natural.
 - [ ] Straight faces. Deliver it as a serious product. Don't laugh at your own jokes.
-- [ ] Ask someone outside the team what they remember after 10 seconds. If it isn't "watched ahead, twice" or the tagline, cut until it is.
+- [ ] Ask someone outside the team what they remember after 10 seconds. If it isn't the cheating detector or the tagline, cut until it is.
