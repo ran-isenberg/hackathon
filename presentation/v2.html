@@ -846,12 +846,16 @@
       }
 
       /* 8: details tab */
+      .arch-img {
+        display: block;
+        height: 450px;
+        margin: 26px auto 0;
+      }
       .s-details .synopsis {
-        font-size: 48px;
+        font-size: 34px;
         font-weight: 800;
         line-height: 1.1;
-        max-width: 24ch;
-        margin-top: 34px;
+        margin-top: 26px;
       }
       .credits {
         display: grid;
@@ -1549,38 +1553,7 @@
         </div>
         <div class="tabs"><span>Episodes</span><span>Related</span><span class="on">Details</span></div>
         <p class="synopsis">We turned Fire TV's debug bridge into a possession layer.</p>
-        <div class="arch">
-          <div class="node">
-            <b>Fire TV Stick</b>
-            <small>Android Debug Bridge</small>
-            <p>Sees the screen<br /><code>adb screencap</code></p>
-            <p>Holds the remote<br /><code>adb input keyevent</code></p>
-          </div>
-          <div class="wires" aria-hidden="true">
-            <span class="wire to-right">what's playing</span>
-            <span class="wire to-left">pause + accuse</span>
-          </div>
-          <div class="node node-agent">
-            <b>FireStarter agent</b>
-            <small>Amazon Bedrock AgentCore Runtime</small>
-            <p>Watches every profile and decides when to strike.</p>
-          </div>
-          <div class="bus" aria-hidden="true"><i></i></div>
-          <div class="services">
-            <div class="node">
-              <b>AgentCore Memory</b>
-              <p>Remembers who watched what</p>
-            </div>
-            <div class="node">
-              <b>Amazon DynamoDB</b>
-              <p>Keeps the receipts</p>
-            </div>
-            <div class="node">
-              <b>Amazon Bedrock</b>
-              <p>Writes the accusation</p>
-            </div>
-          </div>
-        </div>
+        <img class="arch-img" src="assets/architecture.png" alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, AWS Lambda, the FireStarter agent on Amazon Bedrock AgentCore Runtime, Claude vision on Amazon Bedrock, AgentCore Memory and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation." />
       </section>
 
       <!-- 9: The full season -->
