@@ -5,6 +5,7 @@ Rules for every Claude Code session in this repo. The rules live once, in the Ki
 @.kiro/steering/hackathon-mode.md
 @.kiro/steering/stack.md
 @.kiro/steering/spec.md
+@.kiro/steering/bedrock-access.md
 
 ## Skills
 

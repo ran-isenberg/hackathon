@@ -6,7 +6,7 @@ Stack: AWS CDK (Python), API Gateway HTTP API, Lambda, Strands agent on Bedrock 
 
 ## Get started
 
-Before the day: install `uv`, Node.js and the AWS CLI, bootstrap CDK, enable Bedrock model access, then run `make dev`. Optionally add ideas to `docs/IDEAS.md`.
+Before the day: install `uv`, Node.js and the AWS CLI, bootstrap CDK, then run `make dev`. Bedrock is reached through a separate account whose Bedrock API key lives in Secrets Manager: export `BEDROCK_SECRET_ARN` before deploying (see `.kiro/steering/bedrock-access.md` and `docs/bedrock-setup.md`). Optionally add ideas to `docs/IDEAS.md`.
 
 On the day, in Kiro or Claude Code:
 
@@ -46,11 +46,13 @@ On the day, in Kiro or Claude Code:
 .kiro/steering/hackathon-mode.md   rules: simplest thing, no mocks, live demo, suggest then ask
 .kiro/steering/stack.md            the stack, layout and conventions
 .kiro/steering/spec.md             the spec template, filled by /spec
+.kiro/steering/bedrock-access.md   how every Bedrock call gets its API key (secret in Secrets Manager)
 .kiro/skills/                      ideas, spec, pitch
-CLAUDE.md                          Claude Code rules: imports the three steering files
+CLAUDE.md                          Claude Code rules: imports the steering files
 .claude/skills/                    the same three skills for Claude Code
 docs/examples/                     a filled-in example spec
 docs/agentcore-notes.md            AgentCore and Strands details for building
+docs/bedrock-setup.md              create, store, rotate and remove the Bedrock API key
 docs/PRESENTATION_TIPS.md          how to pitch and demo in 60 seconds
 docs/IDEAS.md                      idea bank, read and written by /ideas
 service/, cdk/, web/, tests/       where the code goes

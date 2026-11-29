@@ -12,7 +12,8 @@ Serverless only. Use this stack and layout. If something else is clearly simpler
 - AWS CDK in Python, one stack.
 - API Gateway HTTP API with one Lambda. Powertools `APIGatewayHttpResolver` and `Logger`, Pydantic models.
 - Strands agent on Bedrock AgentCore Runtime, deployed as a zip, no container.
-- Model: a fast Haiku-class Claude model on Bedrock, set with `MODEL_ID`. IAM must allow the inference profile ARN and the model ARNs it routes to. Can be opus or sonnet - let the team choose
+- Model: a fast Haiku-class Claude model on Bedrock, set with `MODEL_ID`. Can be opus or sonnet - let the team choose.
+- The Bedrock API key comes from a secret in Secrets Manager, not from the stack's IAM role. Follow `bedrock-access.md` for every Bedrock call.
 - Web: one `index.html` with inline CSS and JavaScript, served by the Lambda at `GET /`.
 - Data: small read-only data ships as a JSON file next to the tool that reads it.
 - State: the AgentCore Runtime session. One on-demand DynamoDB table only if the demo needs more.
