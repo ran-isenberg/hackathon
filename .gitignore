@@ -1,5 +1,6 @@
 .venv/
 .build/
+tv-android/build/
 cdk.out/
 node_modules/
 __pycache__/
