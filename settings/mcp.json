@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "aws-docs": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws-cli@2.0.0",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--metadata",
+        "AWS_REGION=us-east-1",
+        "--read-only"
+      ],
+      "timeout": 100000
+    },
+    "strands-docs": {
+      "command": "uvx",
+      "args": ["strands-agents-mcp-server@0.4.0"],
+      "autoApprove": ["search_docs", "fetch_doc"]
+    }
+  }
+}

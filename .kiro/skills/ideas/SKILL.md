@@ -12,6 +12,12 @@ Step 1 of 3. Changes no code.
 1. The challenge and the judging criteria, word for word, with weights only if the organisers give them.
 2. The team's ideas. Also read `docs/IDEAS.md`.
 
+## what we are building
+
+one aws service, one amazon device.
+Developers will work in teams to build something unconventional and entertaining in a technically novel way. Every team must use one Amazon device as part of their application and incorporate at least one AWS service.
+Traducción: Los desa
+
 ## Steps
 
 1. Top the list up to 10 ideas with your own, one line each.
