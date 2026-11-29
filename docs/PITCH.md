@@ -104,3 +104,15 @@ Every slide shows a TV caption, like "[unbearable contentment]" or "[Tom shifts 
 - [ ] One run with a stalled detector, so the recovery line sounds natural.
 - [ ] Straight faces. Deliver it as a serious product. Don't laugh at your own jokes.
 - [ ] Ask someone outside the team what they remember after 10 seconds. If it isn't the cheating detector or the tagline, cut until it is.
+
+## Deck v2
+
+`presentation/v2.html` is the same deck with a new slide 8: the FireStarter architecture in product voice. adb on the Fire TV Stick for the screen and the remote, an agent on Amazon Bedrock AgentCore Runtime, AgentCore Memory, Amazon DynamoDB and Amazon Bedrock. Every other slide, step and key is the same as `index.html`.
+
+If you pitch from v2, the presenter says this at 3:15 instead of the slide 8 line above:
+
+> "Under the hood, we turned Fire TV's debug bridge into a possession layer. Through adb, FireStarter sees the screen and holds the remote. An agent on Amazon Bedrock AgentCore decides when to strike. AgentCore Memory remembers who watched what, DynamoDB keeps the receipts, and Amazon Bedrock writes the accusation, personal and in real time."
+
+In Q&A, be ready to say which parts run in today's demo.
+
+The artwork on slides 1 and 12 lists Step Functions under "Built with", which slide 8 doesn't use. Edit the image or drop slide 12 before pitching from v2.

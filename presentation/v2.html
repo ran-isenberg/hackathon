@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FireStarter, Team Purple</title>
+    <link rel="stylesheet" href="colors.css" />
+    <style>
+      /*
+    FireStarter deck. The deck is the TV that FireStarter has taken over.
+    Only TV vernacular: rows, tiles, dialogs, captions, lower thirds, plan tables.
+    Captions are the one bold element. Everything else stays quiet.
+
+    Type: Archivo, one family, three widths with three jobs.
+      125% black      the product's voice (display)
+      100-110%        headlines and body
+      75% condensed   the TV's own voice (captions, fine print)
+    Scale (px): 18 21 24 36 48 60 96 144
+  */
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/fonts/Archivo-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        font-display: block;
+      }
+
+      :root {
+        --margin: 80px;
+        --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        background: #000;
+        color: var(--text-on-dark);
+        font-family:
+          "Archivo",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+
+      /* ===== Stage ===== */
+      .deck {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 720px;
+        transform: translate(-50%, -50%) scale(var(--scale, 1));
+        overflow: hidden;
+        background: var(--bg-dark);
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 60px var(--margin) 120px;
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.25s ease,
+          visibility 0s linear 0.25s;
+      }
+      .slide.is-active {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.25s ease;
+      }
+
+      .bg-stage {
+        background: var(--bg-stage);
+        color: var(--text-on-dark);
+      }
+      .bg-light {
+        background: var(--bg-light);
+        color: var(--text-on-light);
+      }
+      /* Dark slides are a room lit by a screen: one glow, from where the TV would be */
+      .bg-dark {
+        background:
+          radial-gradient(
+            ellipse 70% 60% at 75% 25%,
+            rgb(91 33 214 / 0.42),
+            transparent 70%
+          ),
+          var(--bg-dark);
+        color: var(--text-on-dark);
+      }
+      .bg-dark::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--noise);
+        opacity: 0.05;
+        pointer-events: none;
+      }
+
+      /* ===== Type ===== */
+      .t-display {
+        font-size: 144px;
+        font-weight: 900;
+        font-stretch: 125%;
+        line-height: 0.88;
+        letter-spacing: -0.025em;
+      }
+      .t-h1 {
+        font-size: 96px;
+        font-weight: 800;
+        font-stretch: 100%;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+      }
+      .t-h2 {
+        font-size: 60px;
+        font-weight: 800;
+        font-stretch: 104%;
+        line-height: 1.02;
+        letter-spacing: -0.015em;
+      }
+      .t-h3 {
+        font-size: 48px;
+        font-weight: 800;
+        font-stretch: 108%;
+        line-height: 1.06;
+      }
+      .t-lede {
+        font-size: 36px;
+        font-weight: 450;
+        line-height: 1.22;
+      }
+      .t-label {
+        font-size: 21px;
+        font-weight: 700;
+      }
+      .muted {
+        color: var(--muted-on-dark);
+      }
+
+      /* Steps revealed by the driver, one press each */
+      [data-step] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+      }
+      [data-step].is-shown {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===== TV chrome: captions, scrubber, channel static ===== */
+      .cc {
+        position: absolute;
+        left: 140px;
+        right: 140px;
+        bottom: 40px;
+        z-index: 6;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.12s ease;
+      }
+      .cc.is-on {
+        opacity: 1;
+      }
+      .cc span {
+        font-size: 36px;
+        font-weight: 600;
+        font-stretch: 75%;
+        line-height: 1.45;
+        padding: 2px 16px 4px;
+        border-radius: 2px;
+        background: rgb(22 7 51 / 0.92);
+        color: var(--lilac);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+      }
+      .scrub {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 5px;
+        z-index: 5;
+        background: rgb(169 139 255 / 0.22);
+      }
+      .scrub i {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--p, 0%);
+        background: var(--orchid);
+        transition: width 0.35s ease;
+      }
+      .deck[data-scrub="off"] .scrub {
+        display: none;
+      }
+      .static {
+        position: absolute;
+        inset: 0;
+        z-index: 8;
+        pointer-events: none;
+        opacity: 0;
+        background-image: var(--noise);
+        background-size: 240px;
+        background-color: rgb(26 10 61 / 0.45);
+      }
+      .static.is-on {
+        animation: static 0.18s steps(3) both;
+      }
+      @keyframes static {
+        0% {
+          opacity: 0;
+          background-position: 0 0;
+        }
+        35% {
+          opacity: 0.75;
+          background-position: 60px 30px;
+        }
+        100% {
+          opacity: 0;
+          background-position: 110px 80px;
+        }
+      }
+
+      /* ===== TV tiles (shared by the title row and the Season 2 lineup) ===== */
+      .row-label {
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        opacity: 0.85;
+      }
+      .tile-art {
+        position: relative;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--ink);
+      }
+      .tile-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 6px;
+        background: rgb(22 7 51 / 0.4);
+      }
+      .tile-bar i {
+        display: block;
+        height: 100%;
+        width: var(--w);
+        background: var(--lilac);
+      }
+      .tile-name {
+        display: block;
+        font-size: 21px;
+        font-weight: 700;
+        margin-top: 10px;
+        white-space: nowrap;
+      }
+      .tile-meta {
+        display: block;
+        font-size: 18px;
+        margin-top: 2px;
+        opacity: 0.8;
+        white-space: nowrap;
+      }
+      .is-focus .tile-art {
+        box-shadow:
+          0 0 0 4px var(--lilac),
+          0 18px 48px rgb(22 7 51 / 0.5);
+      }
+      .bg-light .is-focus .tile-art {
+        box-shadow:
+          0 0 0 4px var(--bg-stage),
+          0 18px 48px rgb(22 7 51 / 0.25);
+      }
+
+      /* ===== Artwork ===== */
+      .s-art {
+        padding: 0;
+        background: #000;
+      }
+      .s-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ===== 2. Title: a hijacked "Continue watching" row ===== */
+      .s-title {
+        justify-content: space-between;
+      }
+      .home-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 24px;
+      }
+      .home-row .tile {
+        width: 214px;
+        opacity: 0.7;
+      }
+      .home-row .tile.is-focus {
+        width: 320px;
+        opacity: 1;
+      }
+      .home-row .tile-art {
+        aspect-ratio: 3 / 2;
+      }
+      .home-row .tile-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+        display: block;
+      }
+      .home-row .is-focus .tile-name {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .poster-therapy {
+        display: flex;
+        align-items: flex-end;
+        padding: 12px 14px 18px;
+        background: var(--flare);
+        color: var(--ink);
+        font-size: 36px;
+        font-weight: 900;
+        font-stretch: 75%;
+        line-height: 0.9;
+      }
+      .poster-apology {
+        display: grid;
+        place-items: center;
+        background: var(--lilac);
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .title {
+        color: var(--highlight);
+        white-space: nowrap;
+        margin-left: -6px;
+      }
+      .title span,
+      .close-name span {
+        display: inline-block;
+      }
+      .s-title .t-lede {
+        margin-top: 16px;
+      }
+      .is-active .ignite span {
+        animation: ignite 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+        animation-delay: calc(var(--i) * 55ms + 250ms);
+      }
+      @keyframes ignite {
+        0% {
+          color: transparent;
+          text-shadow: none;
+          transform: translateY(18px);
+        }
+        45% {
+          color: var(--highlight);
+          text-shadow: 0 0 34px rgb(255 201 60 / 0.9);
+        }
+        70% {
+          color: var(--orchid);
+          text-shadow: 0 0 8px rgb(255 201 60 / 0.4);
+        }
+        100% {
+          color: var(--highlight);
+          text-shadow: 0 0 22px rgb(255 201 60 / 0.3);
+          transform: none;
+        }
+      }
+
+      /* ===== 3. Problem: the couple is a screensaver ===== */
+      .s-problem {
+        justify-content: flex-end;
+      }
+      .dvd {
+        position: absolute;
+        left: 0;
+        top: 0;
+        padding: 16px 32px;
+        border: 4px solid currentColor;
+        border-radius: 999px;
+        font-size: 36px;
+        font-weight: 900;
+        font-stretch: 118%;
+        color: var(--orchid);
+        opacity: 0.55;
+        white-space: nowrap;
+        will-change: transform;
+      }
+      .problem-copy {
+        position: relative;
+        z-index: 1;
+      }
+      .problem-copy .t-lede {
+        margin-top: 20px;
+        max-width: 34ch;
+      }
+      .punch {
+        margin-top: 28px;
+        color: var(--highlight);
+      }
+
+      /* ===== 4. Research: one bar is a lot longer ===== */
+      .s-data {
+        justify-content: space-between;
+      }
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 260px auto auto;
+        justify-content: start;
+        align-items: center;
+        column-gap: 24px;
+      }
+      .bar-label {
+        font-size: 36px;
+        font-weight: 600;
+      }
+      .bar {
+        height: 96px;
+        border-radius: 6px;
+        transform-origin: left center;
+      }
+      .bar-today {
+        width: 44px;
+        background: var(--alert);
+      }
+      .bar-goal {
+        width: 640px;
+        background: var(--highlight);
+      }
+      .bar-value {
+        font-size: 144px;
+        font-weight: 900;
+        font-stretch: 125%;
+        line-height: 0.8;
+        letter-spacing: -0.03em;
+      }
+      .v-today {
+        color: var(--alert);
+      }
+      .v-goal {
+        color: var(--highlight);
+      }
+      .bar-row[data-step] {
+        transform: none;
+      }
+      .bar-row.is-shown .bar {
+        animation: grow 1.1s cubic-bezier(0.3, 0, 0.1, 1) both;
+      }
+      @keyframes grow {
+        from {
+          transform: scaleX(0.07);
+        }
+      }
+      .footnote {
+        font-size: 24px;
+        color: var(--muted-on-dark);
+      }
+
+      /* ===== 5. Solution: the dialog chooses for you ===== */
+      .s-solution {
+        justify-content: space-between;
+      }
+      .s-solution .t-lede {
+        margin-top: 20px;
+      }
+      .dialog {
+        align-self: flex-end;
+        width: 620px;
+        background: var(--bg-dark);
+        border-radius: 14px;
+        padding: 32px 36px 36px;
+        box-shadow: 0 30px 80px rgb(22 7 51 / 0.6);
+      }
+      .is-active .dialog {
+        animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.4s both;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(30px);
+        }
+      }
+      .dialog-title {
+        font-size: 36px;
+        font-weight: 700;
+        font-stretch: 104%;
+      }
+      .dialog-sub {
+        font-size: 21px;
+        color: var(--muted-on-dark);
+        margin-top: 8px;
+      }
+      .dialog-sub b {
+        color: var(--text-on-dark);
+        font-variant-numeric: tabular-nums;
+      }
+      .when-chosen {
+        display: none;
+      }
+      .dialog.is-chosen .when-counting {
+        display: none;
+      }
+      .dialog.is-chosen .when-chosen {
+        display: inline;
+      }
+      .dialog-buttons {
+        display: flex;
+        gap: 16px;
+        margin-top: 26px;
+      }
+      .tv-btn {
+        font-size: 24px;
+        font-weight: 700;
+        padding: 15px 32px;
+        border-radius: 8px;
+        background: rgb(241 235 255 / 0.12);
+        color: var(--text-on-dark);
+        transition:
+          background 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+      .btn-yes {
+        background: var(--lilac);
+        color: var(--ink);
+        transform: scale(1.06);
+      }
+      .dialog.is-chosen .btn-yes {
+        background: rgb(241 235 255 / 0.12);
+        color: var(--text-on-dark);
+        transform: none;
+      }
+      .dialog.is-chosen .btn-no {
+        background: var(--highlight);
+        color: var(--on-highlight);
+        transform: scale(1.08);
+      }
+
+      /* ===== The TV screen (detector slide, and small on the lineup) ===== */
+      .tv-screen {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            circle at 70% 30%,
+            rgb(91 33 214 / 0.55),
+            transparent 60%
+          ),
+          var(--bg-dark);
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .tv-now {
+        font-size: 18px;
+        color: var(--muted-on-dark);
+      }
+      .tv-progress {
+        height: 6px;
+        border-radius: 3px;
+        background: rgb(241 235 255 / 0.2);
+      }
+      .tv-progress i {
+        display: block;
+        height: 100%;
+        width: 42%;
+        border-radius: 3px;
+        background: var(--text-on-dark);
+      }
+      .accusation {
+        background: rgb(22 7 51 / 0.95);
+        color: var(--lilac);
+        border-left: 6px solid var(--alert);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .accusation-from {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--alert);
+      }
+      .accusation-main {
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.15;
+        margin-top: 4px;
+      }
+      .accusation-sub {
+        font-size: 18px;
+        color: var(--muted-on-dark);
+        margin-top: 6px;
+      }
+
+      /* ===== 6. Detector: how it catches you ===== */
+      .s-detector {
+        display: grid;
+        grid-template-columns: 1fr 560px;
+        grid-template-rows: auto 1fr auto;
+        column-gap: 48px;
+        row-gap: 20px;
+      }
+      .s-detector .t-h2 {
+        grid-column: 1 / -1;
+      }
+      .crime {
+        list-style: none;
+        counter-reset: crime;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 22px;
+      }
+      .crime li {
+        counter-increment: crime;
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        align-items: baseline;
+        font-size: 30px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .crime li::before {
+        content: counter(crime);
+        font-size: 48px;
+        font-weight: 900;
+        font-stretch: 125%;
+        opacity: 0.5;
+      }
+      .tv {
+        align-self: center;
+      }
+      .tv-frame {
+        padding: 14px;
+        border-radius: 18px;
+        background: var(--ink);
+        box-shadow: 0 30px 80px rgb(22 7 51 / 0.55);
+        transition: box-shadow 0.3s ease;
+      }
+      .tv::after {
+        content: "";
+        display: block;
+        width: 160px;
+        height: 14px;
+        margin: 0 auto;
+        border-radius: 0 0 10px 10px;
+        background: var(--ink);
+      }
+      .tv:has(.accusation.is-shown) .tv-frame {
+        box-shadow:
+          0 0 0 3px var(--alert),
+          0 0 70px rgb(255 90 122 / 0.45),
+          0 30px 80px rgb(22 7 51 / 0.55);
+      }
+      .tv .accusation[data-step] {
+        transform: none;
+      }
+      .tv .accusation.is-shown {
+        animation: accuse 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+      }
+      @keyframes accuse {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        45% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+        60% {
+          transform: translateX(-8px);
+        }
+        72% {
+          transform: translateX(8px);
+        }
+        84% {
+          transform: translateX(-4px);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .in-action {
+        grid-column: 1 / -1;
+        color: var(--highlight);
+      }
+
+      /* ===== 7. Live ===== */
+      .s-live {
+        justify-content: space-between;
+      }
+      .live-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        align-self: flex-start;
+        font-size: 24px;
+        font-weight: 800;
+        padding: 8px 18px;
+        border-radius: 6px;
+        background: var(--alert);
+        color: var(--ink);
+      }
+      .live-tag i {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--ink);
+      }
+      .live-tag span {
+        font-weight: 600;
+      }
+      .eyes {
+        color: var(--highlight);
+      }
+      .lower-third {
+        align-self: flex-start;
+      }
+      .lt-name {
+        display: inline-block;
+        font-size: 36px;
+        font-weight: 900;
+        font-stretch: 120%;
+        padding: 10px 22px;
+        background: var(--bg-stage);
+      }
+      .lt-info {
+        font-size: 24px;
+        font-weight: 600;
+        padding: 8px 22px;
+        background: var(--lilac);
+        color: var(--ink);
+      }
+      .is-active .lower-third {
+        animation: slide-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s both;
+      }
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(-60px);
+        }
+      }
+
+      /* ===== 8. Architecture: how FireStarter possesses the TV ===== */
+      .s-arch {
+        gap: 40px;
+      }
+      .s-arch .t-h2 {
+        max-width: 26ch;
+      }
+      .arch {
+        display: grid;
+        grid-template-columns: 270px 150px 1fr 70px 330px;
+        align-items: center;
+      }
+      .node {
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: var(--bg-dark);
+        color: var(--text-on-dark);
+      }
+      .node b {
+        display: block;
+        font-size: 26px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .node small {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--muted-on-dark);
+        margin-top: 4px;
+      }
+      .node p {
+        font-size: 20px;
+        line-height: 1.3;
+        margin-top: 10px;
+      }
+      .node code {
+        font-family: ui-monospace, "SF Mono", Menlo, monospace;
+        font-size: 17px;
+        color: var(--muted-on-dark);
+      }
+      .node-agent {
+        padding: 30px 30px 32px;
+        box-shadow: 0 0 0 4px var(--highlight);
+      }
+      .node-agent b {
+        font-size: 34px;
+        color: var(--highlight);
+      }
+      .node-agent p {
+        font-size: 22px;
+      }
+      .wires {
+        display: flex;
+        flex-direction: column;
+        gap: 34px;
+        padding: 0 12px;
+      }
+      .wire {
+        position: relative;
+        font-size: 16px;
+        font-weight: 700;
+        text-align: center;
+        padding-bottom: 10px;
+      }
+      .wire::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--text-on-dark);
+      }
+      .wire::before {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+      }
+      .wire.to-right::before {
+        right: -2px;
+        border-left: 12px solid var(--text-on-dark);
+      }
+      .wire.to-left::before {
+        left: -2px;
+        border-right: 12px solid var(--text-on-dark);
+      }
+      /* The agent reaches three services: one bracket, three short wires */
+      .bus {
+        align-self: stretch;
+        position: relative;
+        margin: 54px 0;
+      }
+      .bus::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 34px;
+        top: 50%;
+        height: 3px;
+        background: var(--text-on-dark);
+      }
+      .bus::after {
+        content: "";
+        position: absolute;
+        left: 34px;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        border: 3px solid var(--text-on-dark);
+        border-right: 0;
+      }
+      .bus i {
+        position: absolute;
+        left: 34px;
+        right: 0;
+        top: 50%;
+        height: 3px;
+        background: var(--text-on-dark);
+      }
+      .services {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .services .node {
+        padding: 16px 22px;
+      }
+      .services .node b {
+        font-size: 22px;
+      }
+      .services .node p {
+        font-size: 18px;
+        margin-top: 4px;
+      }
+      .is-active .arch > * {
+        animation: arrive 0.4s ease both;
+      }
+      .is-active .arch > :nth-child(2) {
+        animation-delay: 0.4s;
+      }
+      .is-active .arch > :nth-child(3) {
+        animation-delay: 0.8s;
+      }
+      .is-active .arch > :nth-child(4),
+      .is-active .arch > :nth-child(5) {
+        animation-delay: 1.2s;
+      }
+
+      /* ===== 8. How it works (previous timeline, unused) ===== */
+      .s-tech {
+        justify-content: center;
+        gap: 96px;
+      }
+      .s-tech .t-h2 {
+        max-width: 22ch;
+      }
+      .flow {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: relative;
+        padding-top: 52px;
+      }
+      .flow::before {
+        content: "";
+        position: absolute;
+        top: 17px;
+        left: 18px;
+        right: calc(25% - 18px);
+        height: 6px;
+        background: var(--text-on-dark);
+        transform-origin: left center;
+      }
+      .flow li {
+        position: relative;
+        padding-right: 20px;
+      }
+      .flow li::before {
+        content: "";
+        position: absolute;
+        top: -52px;
+        left: 0;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--bg-stage);
+        border: 6px solid var(--text-on-dark);
+      }
+      .flow li:last-child::before {
+        background: var(--highlight);
+        border-color: var(--highlight);
+      }
+      .flow b {
+        display: block;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1.1;
+        white-space: nowrap;
+      }
+      .flow span {
+        display: block;
+        font-size: 24px;
+        margin-top: 6px;
+        opacity: 0.85;
+        line-height: 1.25;
+      }
+      .is-active .flow::before {
+        animation: draw 1.8s cubic-bezier(0.5, 0, 0.2, 1) 0.3s both;
+      }
+      .is-active .flow li {
+        animation: arrive 0.4s ease both;
+      }
+      .is-active .flow li:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .is-active .flow li:nth-child(2) {
+        animation-delay: 0.8s;
+      }
+      .is-active .flow li:nth-child(3) {
+        animation-delay: 1.4s;
+      }
+      .is-active .flow li:nth-child(4) {
+        animation-delay: 2s;
+      }
+      @keyframes draw {
+        from {
+          transform: scaleX(0);
+        }
+      }
+      @keyframes arrive {
+        from {
+          opacity: 0;
+        }
+      }
+
+      /* ===== 9. Season 2: the home screen lineup ===== */
+      .s-season {
+        gap: 28px;
+      }
+      .lineup {
+        display: grid;
+        grid-template-columns: 480px 1fr;
+        column-gap: 40px;
+      }
+      .lineup .tile-art {
+        aspect-ratio: 16 / 9;
+      }
+      .lineup-now .tile-art {
+        background: none;
+      }
+      .lineup-now .tv-screen {
+        padding: 18px;
+      }
+      .lineup-now .tile-name {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .soon-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 20px;
+      }
+      .soon-grid .tile-name {
+        font-size: 21px;
+      }
+      .art-pause {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 0 18px;
+        color: var(--lilac);
+      }
+      .art-pause i {
+        flex: none;
+        width: 14px;
+        height: 54px;
+        border-radius: 3px;
+        background: var(--lilac);
+      }
+      .art-pause span {
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.2;
+        max-width: 14ch;
+      }
+      .art-subs {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 14px;
+        background: var(--bg-dark);
+      }
+      .art-subs span {
+        font-size: 21px;
+        font-weight: 600;
+        font-stretch: 75%;
+        padding: 2px 10px;
+        border-radius: 2px;
+        background: rgb(0 0 0 / 0.6);
+        color: var(--lilac);
+      }
+      .art-snitch {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 0 0 16px;
+        background: var(--bg-stage);
+      }
+      .art-snitch div {
+        flex: none;
+        width: 46%;
+        aspect-ratio: 16 / 9;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+      }
+      .art-snitch .guilty {
+        background: var(--flare);
+        box-shadow: 0 0 0 3px var(--lilac);
+      }
+      .art-snitch .guilty::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 5px;
+        width: 96%;
+        background: var(--lilac);
+      }
+      .art-snitch .other {
+        background: rgb(241 235 255 / 0.25);
+      }
+      .art-meter {
+        display: grid;
+        place-items: center;
+      }
+      .gauge {
+        width: 150px;
+        height: 75px;
+        border-radius: 150px 150px 0 0;
+        background: conic-gradient(
+          from 270deg at 50% 100%,
+          var(--orchid),
+          var(--flare) 180deg,
+          transparent 0
+        );
+        position: relative;
+        margin-top: 14px;
+      }
+      .gauge::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        bottom: 0;
+        height: 55px;
+        border-radius: 110px 110px 0 0;
+        background: var(--ink);
+      }
+      .gauge::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 4px;
+        height: 66px;
+        margin-left: -2px;
+        border-radius: 2px;
+        background: var(--lilac);
+        transform-origin: bottom center;
+        transform: rotate(52deg);
+      }
+
+      /* ===== 10. Pricing: a plan comparison table ===== */
+      .s-pricing {
+        gap: 32px;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: 290px 180px 300px 1fr;
+        margin-top: 8px;
+      }
+      .plan-col {
+        display: flex;
+        flex-direction: column;
+      }
+      .plan-col > * {
+        height: 50px;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+        font-size: 24px;
+        border-top: 1px solid rgb(91 33 214 / 0.25);
+      }
+      .plan-col > .plan-head {
+        height: 132px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-end;
+        padding-bottom: 14px;
+        border-top: 0;
+      }
+      .plan-head b {
+        font-size: 24px;
+        font-weight: 800;
+      }
+      .plan-head em {
+        font-style: normal;
+        white-space: nowrap;
+        font-size: 48px;
+        font-weight: 900;
+        font-stretch: 110%;
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .plan-head em small {
+        font-size: 21px;
+        font-weight: 600;
+        font-stretch: 100%;
+        letter-spacing: 0;
+      }
+      .plan-head em.ask {
+        font-size: 36px;
+      }
+      .col-labels > * {
+        padding-left: 0;
+        font-weight: 600;
+      }
+      .yes::before {
+        content: "✓";
+        font-weight: 900;
+        color: var(--bg-stage);
+      }
+      .no::before {
+        content: "✕";
+        color: var(--muted-on-light);
+        opacity: 0.55;
+      }
+      .plan-ent {
+        position: relative;
+        background: var(--bg-stage);
+        color: var(--text-on-dark);
+        border-radius: 14px;
+      }
+      .plan-ent > * {
+        border-top-color: rgb(241 235 255 / 0.25);
+      }
+      .plan-ent .yes::before {
+        color: var(--text-on-dark);
+      }
+      .plan-ent .plan-head {
+        border-top: 0;
+      }
+      .plan-tag {
+        position: absolute;
+        top: -16px;
+        left: 18px;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--lilac);
+      }
+
+      /* ===== 11. Close ===== */
+      .s-close {
+        justify-content: center;
+        padding-bottom: 150px;
+      }
+      .close-name {
+        white-space: nowrap;
+        margin-left: -6px;
+      }
+      .close-line {
+        margin-top: 32px;
+        max-width: 24ch;
+        color: var(--highlight);
+      }
+      .fineprint {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 80px;
+        background: var(--bg-dark);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+      }
+      .ticker {
+        display: flex;
+        flex-shrink: 0;
+        gap: 80px;
+        padding-left: var(--margin);
+        white-space: nowrap;
+        font-size: 24px;
+        font-stretch: 75%;
+        color: var(--muted-on-dark);
+      }
+      .is-active .ticker {
+        animation: ticker 16s linear 1s infinite;
+      }
+      @keyframes ticker {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ===== Driver tools ===== */
+      .timer {
+        position: absolute;
+        top: 16px;
+        right: 20px;
+        z-index: 9;
+        font-size: 24px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        padding: 4px 12px;
+        border-radius: 8px;
+        background: var(--bg-dark);
+        color: var(--text-on-dark);
+      }
+      .timer.is-late {
+        color: var(--alert);
+      }
+      .blackout {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        background: #000;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .static {
+          display: none;
+        }
+        .ticker {
+          white-space: normal;
+          font-size: 21px;
+        }
+        .ticker span + span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <!-- 1. Walk-on artwork -->
+      <section
+        class="slide s-art"
+        aria-label="FireStarter artwork"
+        data-scrub="off"
+      >
+        <img
+          src="logo.jpeg"
+          alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV."
+        />
+      </section>
+
+      <!-- 2. Title -->
+      <section
+        class="slide bg-stage s-title"
+        aria-label="Title"
+        data-caption="[ominous synth intensifies]"
+      >
+        <div>
+          <p class="row-label">Continue watching</p>
+          <div class="home-row">
+            <figure class="tile is-focus">
+              <div class="tile-art">
+                <img
+                  src="assets/team.png"
+                  alt="Team Purple: Jimmy, Danielle, Ran, David and TaeSeong"
+                />
+                <span class="tile-bar"><i style="--w: 12%"></i></span>
+              </div>
+              <figcaption>
+                <b class="tile-name">Team Purple: The Pitch</b>
+                <span class="tile-meta"
+                  >Jimmy, Danielle, Ran, David, TaeSeong</span
+                >
+              </figcaption>
+            </figure>
+            <figure class="tile" aria-hidden="true">
+              <div class="tile-art poster-therapy">
+                Couples Therapy<span class="tile-bar"
+                  ><i style="--w: 92%"></i
+                ></span>
+              </div>
+              <figcaption>
+                <b class="tile-name">Couples Therapy</b>
+                <span class="tile-meta">Season 4. 92% watched</span>
+              </figcaption>
+            </figure>
+            <figure class="tile" aria-hidden="true">
+              <div class="tile-art poster-apology">
+                How to Apologize<span class="tile-bar"
+                  ><i style="--w: 0%"></i
+                ></span>
+              </div>
+              <figcaption>
+                <b class="tile-name">How to Apologize</b>
+                <span class="tile-meta">Episode 1. Not started</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+        <div>
+          <h1 class="t-display title ignite" data-letters>FireStarter</h1>
+          <p class="t-lede">Put the fire back in Fire TV.</p>
+        </div>
+      </section>
+
+      <!-- 3. Problem -->
+      <section
+        class="slide bg-dark s-problem"
+        aria-label="The problem"
+        data-caption="[unbearable contentment]"
+      >
+        <div class="dvd" aria-hidden="true">Anna ♥ Tom</div>
+        <div class="problem-copy">
+          <h2 class="t-h1">Couples are too happy.</h2>
+          <p class="t-lede muted">
+            Same sofa. Same blanket. Same Prime Video profile. Not one argument.
+          </p>
+          <p
+            class="t-h3 punch"
+            data-step
+            data-caption="[screensaver keeps bouncing]"
+          >
+            That's not a relationship.<br />That's a screensaver.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. Research -->
+      <section
+        class="slide bg-dark s-data"
+        aria-label="The research"
+        data-caption="[peer review pending]"
+      >
+        <h2 class="t-h2">Fights about TV, per couple, per week</h2>
+        <div class="bars">
+          <div class="bar-row">
+            <span class="bar-label">Today</span>
+            <span class="bar bar-today"></span>
+            <b class="bar-value v-today">0.4</b>
+          </div>
+          <div
+            class="bar-row"
+            data-step
+            data-caption="[experts nod at each other]"
+          >
+            <span class="bar-label">Recommended*</span>
+            <span class="bar bar-goal"></span>
+            <b class="bar-value v-goal">7</b>
+          </div>
+        </div>
+        <p class="footnote">*By experts. The experts are us.</p>
+      </section>
+
+      <!-- 5. Solution -->
+      <section
+        class="slide bg-stage s-solution"
+        aria-label="Introducing FireStarter"
+        data-enter="countdown"
+        data-caption="[FireStarter has joined the household]"
+      >
+        <div>
+          <h2 class="t-h1">Introducing FireStarter.</h2>
+          <p class="t-lede">
+            An evil AI that lives in your Fire TV Stick<br />and keeps your household
+            on its weekly fight quota.
+          </p>
+        </div>
+        <div
+          class="dialog"
+          role="img"
+          aria-label="TV dialog: Are you still happy together? FireStarter chooses Not for long."
+        >
+          <p class="dialog-title">Are you still happy together?</p>
+          <p class="dialog-sub">
+            <span class="when-counting"
+              >FireStarter will choose for you in <b data-count>3</b></span
+            >
+            <span class="when-chosen">FireStarter chose for you.</span>
+          </p>
+          <div class="dialog-buttons">
+            <span class="tv-btn btn-yes">Yes</span>
+            <span class="tv-btn btn-no">Not for long</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Detector -->
+      <section
+        class="slide bg-stage s-detector"
+        aria-label="Amazon Prime Cheating Detector"
+        data-caption="[suspenseful strings]"
+      >
+        <h2 class="t-h2">Amazon Prime Cheating Detector</h2>
+        <ol class="crime">
+          <li data-step>You promise to watch it together.</li>
+          <li data-step data-caption="[Tom shifts uncomfortably]">
+            Tom watches ahead. Alone.
+          </li>
+          <li data-step>FireStarter tells your partner. Mid-episode.</li>
+        </ol>
+        <div class="tv" aria-hidden="true">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <p class="tv-now">Season 2, episode 5</p>
+              <div class="accusation" data-step data-caption="[audible gasp]">
+                <p class="accusation-from">FireStarter</p>
+                <p class="accusation-main">
+                  Tom has already seen this episode.
+                </p>
+                <p class="accusation-sub">
+                  Twice. Last time: Tuesday, 11:41 pm. Alone. With snacks.
+                </p>
+              </div>
+              <div class="tv-progress"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <p class="t-h3 in-action" data-step data-caption="[dramatic zoom]">
+          Now let's see that in action.
+        </p>
+      </section>
+
+      <!-- 7. Live -->
+      <section
+        class="slide bg-dark s-live"
+        aria-label="Live demo"
+        data-caption="[nervous laughter from the sofa]"
+      >
+        <p class="live-tag">
+          <i></i>Live <span>Amazon Prime Cheating Detector</span>
+        </p>
+        <h2 class="t-display eyes">Eyes on<br />the TV.</h2>
+        <div class="lower-third">
+          <p class="lt-name">Anna &amp; Tom</p>
+          <p class="lt-info">Together six years. Last fight: Tuesday.</p>
+        </div>
+      </section>
+
+      <!-- 8. How it works: the possession stack -->
+      <section
+        class="slide bg-stage s-arch"
+        aria-label="How it works"
+        data-caption="[architects nod knowingly]"
+      >
+        <h2 class="t-h2">
+          We turned Fire TV's debug bridge into a possession layer.
+        </h2>
+        <div class="arch">
+          <div class="node">
+            <b>Fire TV Stick</b>
+            <small>Android Debug Bridge</small>
+            <p>Sees the screen<br /><code>adb screencap</code></p>
+            <p>Holds the remote<br /><code>adb input keyevent</code></p>
+          </div>
+          <div class="wires" aria-hidden="true">
+            <span class="wire to-right">what's playing</span>
+            <span class="wire to-left">pause + accuse</span>
+          </div>
+          <div class="node node-agent">
+            <b>FireStarter agent</b>
+            <small>Amazon Bedrock AgentCore Runtime</small>
+            <p>Watches every profile and decides when to strike.</p>
+          </div>
+          <div class="bus" aria-hidden="true"><i></i></div>
+          <div class="services">
+            <div class="node">
+              <b>AgentCore Memory</b>
+              <p>Remembers who watched what</p>
+            </div>
+            <div class="node">
+              <b>Amazon DynamoDB</b>
+              <p>Keeps the receipts</p>
+            </div>
+            <div class="node">
+              <b>Amazon Bedrock</b>
+              <p>Writes the accusation</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Season 2 -->
+      <section
+        class="slide bg-light s-season"
+        aria-label="Season 2"
+        data-caption="[network executives drooling]"
+      >
+        <h2 class="t-h2">Season 2 is in the writers' room.</h2>
+        <div class="lineup">
+          <div class="lineup-now">
+            <p class="row-label">Now streaming</p>
+            <figure class="tile is-focus">
+              <div class="tile-art">
+                <div class="tv-screen">
+                  <p class="tv-now">Season 1</p>
+                  <div class="accusation">
+                    <p class="accusation-from">FireStarter</p>
+                    <p class="accusation-main">
+                      Tom has already seen this episode.
+                    </p>
+                    <p class="accusation-sub">Twice.</p>
+                  </div>
+                  <div class="tv-progress"><i></i></div>
+                </div>
+              </div>
+              <figcaption>
+                <b class="tile-name">Amazon Prime Cheating Detector</b>
+                <span class="tile-meta">Season 1. You just saw it.</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="lineup-soon">
+            <p class="row-label">Coming soon</p>
+            <div class="soon-grid">
+              <figure class="tile" data-step>
+                <div class="tile-art art-pause">
+                  <i></i><i></i
+                  ><span>Were Ross and Rachel on a break? Vote now.</span>
+                </div>
+                <figcaption>
+                  <b class="tile-name">The Pause of Doom</b>
+                </figcaption>
+              </figure>
+              <figure class="tile" data-step>
+                <div class="tile-art art-subs">
+                  <span>She's right. He never listens.</span>
+                </div>
+                <figcaption>
+                  <b class="tile-name">Passive-aggressive subtitles</b>
+                </figcaption>
+              </figure>
+              <figure class="tile" data-step>
+                <div class="tile-art art-snitch">
+                  <div class="guilty"></div>
+                  <div class="other"></div>
+                </div>
+                <figcaption><b class="tile-name">Snitch mode</b></figcaption>
+              </figure>
+              <figure class="tile" data-step>
+                <div class="tile-art art-meter"><div class="gauge"></div></div>
+                <figcaption><b class="tile-name">Fight-o-meter</b></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Pricing -->
+      <section
+        class="slide bg-light s-pricing"
+        aria-label="Pricing"
+        data-caption="[cash register]"
+      >
+        <h2 class="t-h2">Choose your plan.</h2>
+        <div class="plans">
+          <div class="plan-col col-labels">
+            <p class="plan-head"></p>
+            <p>Fights per week</p>
+            <p>Ads between arguments</p>
+            <p>Bedrock picks the topic</p>
+            <p>Snitch mode</p>
+            <p>In-law integration</p>
+            <p>Account manager</p>
+          </div>
+          <div class="plan-col">
+            <p class="plan-head"><b>Free</b><em>$0</em></p>
+            <p>1</p>
+            <p>Yes</p>
+            <p class="no" aria-label="No"></p>
+            <p class="no" aria-label="No"></p>
+            <p class="no" aria-label="No"></p>
+            <p class="no" aria-label="No"></p>
+          </div>
+          <div class="plan-col">
+            <p class="plan-head">
+              <b>Pro</b><em>$9.99 <small>a month</small></em>
+            </p>
+            <p>Unlimited</p>
+            <p>No</p>
+            <p class="yes" aria-label="Yes"></p>
+            <p class="yes" aria-label="Yes"></p>
+            <p class="no" aria-label="No"></p>
+            <p class="no" aria-label="No"></p>
+          </div>
+          <div
+            class="plan-col plan-ent"
+            data-step
+            data-caption="[mother-in-law has entered the chat]"
+          >
+            <span class="plan-tag">Recommended by divorce lawyers</span>
+            <p class="plan-head"><b>Enterprise</b><em class="ask">Talk to sales</em></p>
+            <p>Unlimited</p>
+            <p>No</p>
+            <p class="yes" aria-label="Yes"></p>
+            <p class="yes" aria-label="Yes"></p>
+            <p class="yes" aria-label="Yes"></p>
+            <p>Your mother&#8209;in&#8209;law</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Close -->
+      <section
+        class="slide bg-stage s-close"
+        aria-label="Closing"
+        data-enter="disclaimer"
+        data-scrub="off"
+      >
+        <h2 class="t-display close-name">FireStarter</h2>
+        <p class="t-h3 close-line">
+          If you don't fight enough as a family, you need this.
+        </p>
+        <div class="fineprint" aria-label="Fine print">
+          <p class="ticker">
+            <span data-disclaimer></span
+            ><span aria-hidden="true" data-disclaimer></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 12. Hold artwork -->
+      <section
+        class="slide s-art"
+        aria-label="FireStarter artwork"
+        data-scrub="off"
+      >
+        <img
+          src="logo.jpeg"
+          alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV."
+        />
+      </section>
+
+      <p class="cc" id="cc" aria-live="polite"><span></span></p>
+      <div class="scrub" aria-hidden="true"><i id="scrub"></i></div>
+      <div class="static" id="static" aria-hidden="true"></div>
+      <div class="timer" id="timer" hidden></div>
+      <div class="blackout" id="blackout" hidden></div>
+    </main>
+
+    <script>
+      const DISCLAIMER =
+        "Not official therapist advice. Side effects may include sleeping on the couch, " +
+        "separate Prime Video profiles, and finally knowing whether Die Hard is a Christmas movie. " +
+        "Ask your partner if FireStarter is right for you.";
+      const PITCH_SECONDS = 300;
+      const LATE_SECONDS = 30;
+      const reduceMotion = matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const deck = document.getElementById("deck");
+      const slides = [...document.querySelectorAll(".slide")];
+      const scrub = document.getElementById("scrub");
+      const staticFx = document.getElementById("static");
+      const cc = document.getElementById("cc");
+      const ccText = cc.querySelector("span");
+      const timerEl = document.getElementById("timer");
+      const blackout = document.getElementById("blackout");
+      let current = 0;
+
+      document.querySelectorAll("[data-disclaimer]").forEach((el) => {
+        el.textContent = DISCLAIMER;
+      });
+
+      // Split words into letters so each one can ignite in turn
+      document.querySelectorAll("[data-letters]").forEach((el) => {
+        const text = el.textContent;
+        el.setAttribute("aria-label", text);
+        el.textContent = "";
+        [...text].forEach((ch, i) => {
+          const span = document.createElement("span");
+          span.textContent = ch;
+          span.style.setProperty("--i", i);
+          span.setAttribute("aria-hidden", "true");
+          el.appendChild(span);
+        });
+      });
+
+      function fit() {
+        const scale = Math.min(innerWidth / 1280, innerHeight / 720);
+        document.documentElement.style.setProperty("--scale", scale);
+      }
+
+      const stepsOf = (i) => [...slides[i].querySelectorAll("[data-step]")];
+
+      // ----- Captions: the slide's own, or the latest revealed step's -----
+      let ccTimer;
+      function captionFor(i) {
+        const shown = stepsOf(i).filter(
+          (el) => el.classList.contains("is-shown") && el.dataset.caption,
+        );
+        return shown.length
+          ? shown.at(-1).dataset.caption
+          : slides[i].dataset.caption;
+      }
+      function setCaption(text, delay) {
+        clearTimeout(ccTimer);
+        cc.classList.remove("is-on");
+        if (!text) return;
+        ccTimer = setTimeout(() => {
+          ccText.textContent = text;
+          cc.classList.add("is-on");
+        }, delay);
+      }
+
+      // ----- Slide hooks -----
+      const onEnter = {
+        countdown: startCountdown,
+        disclaimer: () => {
+          disclaimerTimeout = setTimeout(playDisclaimer, 1800);
+        },
+      };
+      function leaveAll() {
+        stopDisclaimer();
+        stopCountdown();
+      }
+
+      function channelFlash() {
+        if (reduceMotion) return;
+        staticFx.classList.remove("is-on");
+        void staticFx.offsetWidth;
+        staticFx.classList.add("is-on");
+      }
+
+      function show(i, { allStepsShown = false, flash = true } = {}) {
+        const target = Math.max(0, Math.min(slides.length - 1, i));
+        if (flash && target !== current) channelFlash();
+        current = target;
+        slides.forEach((slide, n) => {
+          const active = n === current;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", String(!active));
+        });
+        stepsOf(current).forEach((el) =>
+          el.classList.toggle("is-shown", allStepsShown),
+        );
+
+        const slide = slides[current];
+        deck.dataset.scrub = slide.dataset.scrub || "on";
+        scrub.style.setProperty(
+          "--p",
+          `${((current + 1) / slides.length) * 100}%`,
+        );
+        history.replaceState(null, "", `#${current + 1}`);
+
+        leaveAll();
+        if (onEnter[slide.dataset.enter]) onEnter[slide.dataset.enter]();
+        setCaption(captionFor(current), allStepsShown ? 0 : 900);
+      }
+
+      function next() {
+        const hidden = stepsOf(current).find(
+          (el) => !el.classList.contains("is-shown"),
+        );
+        if (hidden) {
+          hidden.classList.add("is-shown");
+          if (hidden.dataset.caption) setCaption(hidden.dataset.caption, 350);
+          return;
+        }
+        show(current + 1);
+      }
+
+      function prev() {
+        const shown = stepsOf(current).filter((el) =>
+          el.classList.contains("is-shown"),
+        );
+        if (shown.length) {
+          shown.at(-1).classList.remove("is-shown");
+          setCaption(captionFor(current), 0);
+          return;
+        }
+        show(current - 1, { allStepsShown: true });
+      }
+
+      // ----- DVD screensaver: changes color on every wall it hits -----
+      const dvd = document.querySelector(".dvd");
+      const dvdColors = ["var(--orchid)", "var(--lilac)", "var(--flare)"];
+      let dvdX = 60,
+        dvdY = 40,
+        dvdVX = 2.1,
+        dvdVY = 1.5,
+        dvdColor = 0;
+      function dvdTick() {
+        if (slides[current].classList.contains("s-problem") && !reduceMotion) {
+          const maxX = 1280 - dvd.offsetWidth;
+          const maxY = 720 - dvd.offsetHeight;
+          dvdX += dvdVX;
+          dvdY += dvdVY;
+          let hit = false;
+          if (dvdX <= 0 || dvdX >= maxX) {
+            dvdVX = -dvdVX;
+            dvdX = Math.max(0, Math.min(maxX, dvdX));
+            hit = true;
+          }
+          if (dvdY <= 0 || dvdY >= maxY) {
+            dvdVY = -dvdVY;
+            dvdY = Math.max(0, Math.min(maxY, dvdY));
+            hit = true;
+          }
+          if (hit) {
+            dvdColor = (dvdColor + 1) % dvdColors.length;
+            dvd.style.color = dvdColors[dvdColor];
+          }
+        }
+        dvd.style.transform = `translate(${dvdX}px, ${dvdY}px)`;
+        requestAnimationFrame(dvdTick);
+      }
+      requestAnimationFrame(dvdTick);
+
+      // ----- "Are you still happy together?" counts down, then chooses -----
+      const dialog = document.querySelector(".dialog");
+      const countEl = dialog.querySelector("[data-count]");
+      let countdownStart, countdownTimer;
+      function startCountdown() {
+        stopCountdown();
+        if (reduceMotion) {
+          dialog.classList.add("is-chosen");
+          return;
+        }
+        dialog.classList.remove("is-chosen");
+        let n = 3;
+        countEl.textContent = n;
+        countdownStart = setTimeout(() => {
+          countdownTimer = setInterval(() => {
+            n -= 1;
+            if (n > 0) {
+              countEl.textContent = n;
+              return;
+            }
+            clearInterval(countdownTimer);
+            dialog.classList.add("is-chosen");
+          }, 1000);
+        }, 600);
+      }
+      function stopCountdown() {
+        clearTimeout(countdownStart);
+        clearInterval(countdownTimer);
+      }
+
+      // ----- Disclaimer: Polly recording if present, browser voice as fallback -----
+      const disclaimerAudio = new Audio("assets/disclaimer.mp3");
+      let hasRecording = false;
+      let disclaimerTimeout;
+      disclaimerAudio.preload = "auto";
+      disclaimerAudio.addEventListener(
+        "canplaythrough",
+        () => {
+          hasRecording = true;
+        },
+        { once: true },
+      );
+      function playDisclaimer() {
+        stopDisclaimer();
+        if (hasRecording) {
+          disclaimerAudio.currentTime = 0;
+          disclaimerAudio.play().catch(() => {});
+          return;
+        }
+        if (!("speechSynthesis" in window)) return;
+        const utterance = new SpeechSynthesisUtterance(DISCLAIMER);
+        utterance.rate = 1.6;
+        const voice = speechSynthesis
+          .getVoices()
+          .find((v) => v.lang === "en-US");
+        if (voice) utterance.voice = voice;
+        speechSynthesis.speak(utterance);
+      }
+      function stopDisclaimer() {
+        clearTimeout(disclaimerTimeout);
+        disclaimerAudio.pause();
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+      }
+
+      // ----- Rehearsal timer: T starts a 5:00 countdown, T again hides it -----
+      let timerInterval;
+      function toggleTimer() {
+        if (!timerEl.hidden) {
+          clearInterval(timerInterval);
+          timerEl.hidden = true;
+          return;
+        }
+        const end = Date.now() + PITCH_SECONDS * 1000;
+        const tick = () => {
+          const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+          timerEl.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+          timerEl.classList.toggle("is-late", left <= LATE_SECONDS);
+          if (left === 0) clearInterval(timerInterval);
+        };
+        timerEl.hidden = false;
+        tick();
+        timerInterval = setInterval(tick, 250);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        switch (e.key) {
+          case "ArrowRight":
+          case "ArrowDown":
+          case "PageDown":
+          case " ":
+          case "Enter":
+            e.preventDefault();
+            next();
+            break;
+          case "ArrowLeft":
+          case "ArrowUp":
+          case "PageUp":
+          case "Backspace":
+            e.preventDefault();
+            prev();
+            break;
+          case "Home":
+            show(0);
+            break;
+          case "End":
+            show(slides.length - 1);
+            break;
+          case "f":
+          case "F":
+            document.fullscreenElement
+              ? document.exitFullscreen()
+              : document.documentElement.requestFullscreen();
+            break;
+          case "t":
+          case "T":
+            toggleTimer();
+            break;
+          case "d":
+          case "D":
+            playDisclaimer();
+            break;
+          case "b":
+          case "B":
+            blackout.hidden = !blackout.hidden;
+            break;
+          case "c":
+          case "C":
+            cc.hidden = !cc.hidden;
+            break;
+        }
+      });
+      deck.addEventListener("click", next);
+      addEventListener("resize", fit);
+
+      fit();
+      const fromHash = parseInt(location.hash.slice(1), 10);
+      show(Number.isFinite(fromHash) ? fromHash - 1 : 0, { flash: false });
+    </script>
+  </body>
+</html>
