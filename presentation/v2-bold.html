@@ -312,7 +312,27 @@
         color: #fff;
       }
 
+      /* === SCENE PHOTOS: a full-bleed still behind the slide, shaded for legibility === */
+      .bg-photo {
+        position: absolute;
+        inset: 0;
+        background: var(--img) var(--pos, center) / cover no-repeat;
+      }
+      .bg-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--shade, rgb(13 10 18 / 0.7));
+      }
+      .thumb .ph.img {
+        background: var(--img) var(--pos, center 35%) / cover no-repeat;
+      }
+
       /* === 1 and 12: WHO'S WATCHING === */
+      .s-who > :not(.bg-photo) {
+        position: relative;
+        z-index: 1;
+      }
       .s-who {
         display: flex;
         flex-direction: column;
@@ -1159,6 +1179,7 @@
 
         <!-- 1: Who's watching? FireStarter adds itself -->
         <section class="slide s-who" aria-label="Who's watching?" data-chrome="off" data-enter="possess">
+          <div class="bg-photo" style="--img: url(assets/photos/cover.jpg); --shade: linear-gradient(rgb(13 10 18 / 0.55), rgb(13 10 18 / 0.85))" aria-hidden="true"></div>
           <h2>Who's watching?</h2>
           <div class="profiles">
             <div class="profile"><div class="avatar av-anna focus">A</div><p>Anna</p></div>
@@ -1184,6 +1205,7 @@
 
         <!-- 3: The problem: the couple is a screensaver -->
         <section class="slide s-problem" aria-label="The problem" data-sec="problem">
+          <div class="bg-photo" style="--img: url(assets/photos/couple-together.jpg); --pos: center 40%; --shade: linear-gradient(rgb(7 5 10 / 0.45), rgb(7 5 10 / 0.9) 75%)" aria-hidden="true"></div>
           <div class="dvd" aria-hidden="true">Anna ♥ Tom</div>
           <h2 class="display">Couples are<br />too happy.</h2>
           <div class="card notice" data-step>
@@ -1212,6 +1234,7 @@
 
         <!-- 5: FireStarter lives in your Fire TV Stick -->
         <section class="slide s-intro" aria-label="Introducing FireStarter" data-sec="product" data-enter="countdown">
+          <div class="bg-photo" style="--img: url(assets/photos/firetv-hand.jpg); --pos: 70% center; --shade: linear-gradient(90deg, rgb(13 10 18 / 0.95) 30%, rgb(13 10 18 / 0.35))" aria-hidden="true"></div>
           <h2 class="display rise">FireStarter lives in your Fire TV Stick.</h2>
           <p class="sub">An evil AI with a weekly fight quota for your household.</p>
           <div class="dialog" role="img" aria-label="TV dialog: Are you still happy together? FireStarter chooses Not for long.">
@@ -1232,7 +1255,7 @@
           <h2 class="title">Amazon Prime Cheating Detector</h2>
           <div class="eps">
             <article>
-              <div class="thumb duo"><div class="ph p-1"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 30%"></div>
                 <span class="badge" data-step data-group="together" data-caption="[they promised: only together]"><i class="avatar av-anna">A</i><i class="avatar av-tom">T</i>Together</span>
                 <div class="bar-ep"><i></i></div>
               </div>
@@ -1240,7 +1263,7 @@
               <p class="ep-text">Anna and Tom agree to watch it only together.</p>
             </article>
             <article>
-              <div class="thumb duo"><div class="ph p-2"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 85%"></div>
                 <span class="badge" data-step data-group="together"><i class="avatar av-anna">A</i><i class="avatar av-tom">T</i>Together</span>
                 <div class="bar-ep"><i></i></div>
               </div>
@@ -1248,7 +1271,7 @@
               <p class="ep-text">They keep the promise. For one episode.</p>
             </article>
             <article>
-              <div class="thumb night">
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/tom-alone.jpg); --pos: center 40%"></div>
                 <span class="clock">11:41 PM</span>
                 <span class="badge alone" data-step data-caption="[Tom · 11:41 pm · alone]"><i class="avatar av-tom">T</i>Alone · 2×</span>
                 <div class="bar-ep"><i></i></div>
@@ -1257,7 +1280,7 @@
               <p class="ep-text">Tom watches it alone at 11:41 pm. Then again.</p>
             </article>
             <article>
-              <div class="thumb duo"><div class="ph p-all"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 40%"></div>
                 <span class="badge noted" data-step data-caption="[FireStarter takes notes]"><i class="avatar av-fire"></i>FireStarter saw that</span>
                 <div class="bar-ep"><i style="--w: 0%"></i></div>
               </div>
@@ -1294,25 +1317,25 @@
           <p class="picker"><b>Season 1 ▾</b> 5 episodes</p>
           <div class="ep-row">
             <article>
-              <div class="thumb duo"><div class="ph p-all"></div><div class="bar-ep"><i></i></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-busted.jpg)"></div><div class="bar-ep"><i></i></div></div>
               <p class="ep-title">1. The Cheating Detector</p>
               <p class="ep-text">Catches whoever watched ahead and tells the sofa. Mid-episode.</p>
               <p class="meta"><span class="rating">TV-MA</span>Watched</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-2"></div><div class="art-pause"><i></i><i></i></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-vote.jpg); --pos: center 30%"></div><div class="art-pause"><i></i><i></i></div></div>
               <p class="ep-title">2. The Pause of Doom</p>
               <p class="ep-text">Stops your show at the most divisive moment. You vote. Were they on a break?</p>
               <p class="meta"><span class="rating">TV-MA</span>10 sec to vote</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-1"></div><p class="art-cc">She's right. He never listens.</p></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg)"></div><p class="art-cc">She's right. He never listens.</p></div>
               <p class="ep-title">3. Passive-Aggressive Subtitles</p>
               <p class="ep-text">The captions take sides.</p>
               <p class="meta"><span class="rating">TV-MA</span>Every line</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-3"></div><div class="art-tile"><div></div><p>Love Island, ep. 34</p></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/guests-snitch.jpg); --pos: center 40%"></div></div>
               <p class="ep-title">4. Snitch Mode</p>
               <p class="ep-text">Guests over? Your guilty pleasure goes first in Continue Watching.</p>
               <p class="meta"><span class="rating">TV-MA</span>Guests only</p>
@@ -1355,6 +1378,7 @@
 
         <!-- 12: Every profile is FireStarter now -->
         <section class="slide s-who s-thanks" aria-label="Thank you" data-chrome="off">
+          <div class="bg-photo" style="--img: url(assets/photos/cover.jpg); --shade: linear-gradient(rgb(13 10 18 / 0.55), rgb(13 10 18 / 0.85))" aria-hidden="true"></div>
           <h2>Who's watching?</h2>
           <div class="profiles">
             <div class="profile"><div class="avatar av-fire"></div><p>FireStarter</p></div>
