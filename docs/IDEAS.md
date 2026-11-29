@@ -72,11 +72,33 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 
 ### FireStarter
 
-- Pitch: "Put the fire back in Fire TV." FireStarter is an evil AI in the Fire TV Stick with a weekly fight quota. Happy couples are bad for engagement, so it starts petty arguments using things people really fight about.
-- Why it wins on creativity: a satire of streaming engagement metrics. The TV that brings the family together becomes the TV that makes it argue. It absorbs earlier threads: Alexandra, Alexa's evil twin, and the roast game the team played with Claude.
-- Pitch format: a product launch, keynote style, for a room that launches products at re:Invent. "Today we're announcing FireStarter. Available in us-east-1. Pricing: one argument per week." Close with "and Kiro built it in four hours".
-- Tone rule: roast the choices, not the people. Be ruthless about taste in shows, hours in front of the TV, pineapple pizza, who watched ahead, whether Die Hard is a Christmas movie. Never looks, real relationships or real insecurities. Petty fights get laughs, real problems make the room uncomfortable, and Werner Vogels, Matt Garman and Julia White are in it. The system prompt carries a list of allowed and banned topics.
-- Features, with what is real on the device:
+Final idea, in the team's words:
+
+> **FireStarter: put the fire back in Fire TV**
+>
+> FireStarter is an evil AI in the Fire TV Stick with a weekly fight quota. Happy couples are bad for engagement, so it starts petty arguments using things people really do fight about.
+>
+> - **Netflix cheating detector:** It logs per-profile watch history in DynamoDB. When one partner watches ahead on a shared show, the AI exposes it on screen mid-episode. "Interesting. Mark has already seen this episode. Twice."
+> - **The pause of doom:** Bedrock finds the most divisive moment in whatever's playing, then pauses and calls a vote. "Were Ross and Rachel on a break? You have 10 seconds."
+> - **Passive-aggressive subtitles:** Fake captions on an overlay change the dialogue. "She's right. He never listens."
+> - **Snitch mode:** When guests are over, it puts the partner's guilty-pleasure show first in the "Continue watching" row.
+> - **Fight-o-meter:** Step Functions tracks the weekly quota. If the couple is too happy by Thursday, the AI escalates.
+>
+> Keep every fight petty, like spoilers, pineapple pizza, and whether Die Hard is a Christmas movie. Petty fights get laughs. Real relationship problems make a room uncomfortable.
+
+Pitch, in the team's words:
+
+> Couples who stop fighting stop talking.
+>
+> FireStarter is an evil AI living in your Fire TV Stick. It catches you watching ahead without your partner, pauses at the most divisive scene, and makes you both vote.
+>
+> It's built on Fire TV and Amazon Bedrock, with Step Functions making sure you hit your weekly fight quota.
+>
+> FireStarter. If you don't fight enough as a family, you need this.
+
+Team decisions: no roasting, the AI starts fights between people instead of insulting one of them. The goofier the better. Not "Light My Fire Stick", too borderline for the room. Logo made outside the repo.
+
+- Notes for the spec, what is real on the device:
 
   | Feature | The catch | How to make it real |
   | --- | --- | --- |
@@ -86,18 +108,16 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
   | Passive-aggressive subtitles: "She's right. He never listens." | Same overlay problem, impossible on Netflix without an APK. | Only if the clip plays in our own player (our page with an embedded video), where we own the captions. Otherwise cut. |
   | Snitch mode: the partner's guilty pleasure first in "Continue watching" when guests are over | We can't reorder Netflix's or Prime's rows. | A real ADB trick: play five silent seconds of the guilty pleasure, and it jumps to the front of "Continue watching" by itself. Needs the show on the account. |
   | Fight-o-meter: Step Functions tracks the weekly quota, escalates if the couple is too happy by Thursday | Easily looks bolted on, which the rubric penalises, and costs build time. | Make it visible: a gauge on the laptop or phone, and a "skip to Thursday" button so the escalation happens live. Step Functions only if someone already knows it well, otherwise a DynamoDB counter. |
-  | Burn mode ("Amazon Burn"): one nasty line about one person; keep going and it turns on the other | "Based on everything you know about me" works in Claude because Claude has your history. FireStarter doesn't know you. | It knows what you watch: the roast is fed by the DynamoDB watch history and what is on screen. "Fourteen hours of cooking shows this month and you still burn toast." That makes it ours: a plain "roast me" is the most predictable AI hackathon idea. The team is adapting a prompt they used with Claude: slang, no holding back, inside the tone rule. |
 
 - Build order, each layer a working demo:
   1. Cheating detector, interruption version. The core moment.
   2. Pause of doom with the audience vote. Puts the judges in the demo ("Werner, were they on a break? You have 10 seconds.").
-  3. Burn mode on the watch history.
-  4. Snitch mode, almost free.
-  5. Fight-o-meter, visible, with "skip to Thursday".
-  6. Subtitles, only in our player and only with time left.
+  3. Snitch mode, almost free.
+  4. Fight-o-meter, visible, with "skip to Thursday".
+  5. Subtitles, only in our player and only with time left.
 - Reused from Remote Possession: hijacking Alexa ("Alexa, play Friends", and FireStarter steps in), our page in the TV browser with a Polly voice, the device renamed, the laptop "ghost cam" for the stage, the Kiro closing line.
 - AWS: Bedrock, Polly, Lambda and API Gateway, DynamoDB, optionally Step Functions.
-- Open items: a logo (one is in Slack), the roast prompt from the team.
+- Open items: how much is built live and how much is staged (the team discussed staging parts of it). Option to make the pop-up real without fighting Netflix: our own player page on the TV browser, which owns the pop-up and logs per-profile progress to DynamoDB.
 - Risks: ADB on the venue network (hotspot fallback). The overlay limit, solved by interrupting instead. DRM black screenshots, solved by using titles and the model's knowledge. A Netflix or Prime account with the right shows for snitch mode and the demo.
 
 ### Remote Possession
