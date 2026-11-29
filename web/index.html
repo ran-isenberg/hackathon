@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireStarter · stage</title>
+<style>
+  :root {
+    --bg: #0b0b0f; --panel: #15151c; --line: #2a2a35; --text: #f2f2f5; --muted: #8b8b99;
+    --fire: #ff5a1f; --fire2: #ffb020; --ok: #3ddc97; --bad: #ff4d6d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; gap: 12px; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: .5px; }
+  header h1 span { background: linear-gradient(90deg, var(--fire), var(--fire2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  header small { color: var(--muted); }
+  main { display: grid; grid-template-columns: 340px 1fr; gap: 24px; padding: 24px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  label { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input, select { width: 100%; padding: 10px 12px; background: #0e0e14; color: var(--text); border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .profiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .profiles button { padding: 12px 6px; border-radius: 10px; border: 1px solid var(--line); background: #0e0e14; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .profiles button.on { border-color: var(--fire); background: #2a140c; box-shadow: 0 0 0 1px var(--fire) inset; }
+  .avatar { display: block; font-size: 22px; margin-bottom: 2px; }
+  #send { width: 100%; margin-top: 18px; padding: 14px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; font-size: 16px; color: #1a0a00; cursor: pointer;
+          background: linear-gradient(90deg, var(--fire), var(--fire2)); }
+  #send:disabled { opacity: .5; cursor: wait; }
+  #log { margin-top: 16px; font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 220px; overflow: auto; }
+  #log div { padding: 4px 0; border-top: 1px dashed var(--line); }
+  #log .snitch { color: var(--fire2); } #log .err { color: var(--bad); }
+
+  .tv { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 10px solid #050507; box-shadow: 0 20px 60px #000a, 0 0 0 1px #222 inset; background: #000; }
+  .screen { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 6%;
+            background: radial-gradient(120% 90% at 70% 20%, #3b2a5a 0%, #141020 55%, #050508 100%); transition: background .6s; }
+  .screen.playing::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #ffffff05 0 2px, transparent 2px 4px); pointer-events: none; }
+  .now { opacity: .85; }
+  .now .app { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #9fd6ff; }
+  .now .title { font-size: clamp(22px, 4vw, 46px); font-weight: 800; margin: 4px 0; text-shadow: 0 4px 20px #000; }
+  .now .ep { color: #ddd; }
+  .who { position: absolute; top: 5%; right: 5%; padding: 6px 12px; border-radius: 99px; background: #0008; font-size: 13px; }
+
+  .overlay { position: absolute; left: 50%; top: 12%; transform: translate(-50%, -20px) scale(.96); width: min(78%, 720px); opacity: 0; pointer-events: none;
+             background: #0a0a0ee8; border: 1px solid #ff5a1f66; border-radius: 16px; padding: 22px 26px; backdrop-filter: blur(6px);
+             box-shadow: 0 0 0 1px #000, 0 10px 50px #ff5a1f33; transition: opacity .35s, transform .35s; }
+  .overlay.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .overlay .brand { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--fire); font-weight: 700; }
+  .overlay .text { font-size: clamp(18px, 2.4vw, 28px); font-weight: 700; margin: 10px 0 14px; line-height: 1.25; }
+  .overlay .evidence { font: 13px ui-monospace, Menlo, monospace; color: #c9c9d6; border-top: 1px solid #ffffff1a; padding-top: 10px; }
+  .overlay .evidence div::before { content: '🧾 '; }
+  .overlay .bar { height: 3px; background: linear-gradient(90deg, var(--fire), var(--fire2)); border-radius: 3px; margin-top: 14px; transform-origin: left; }
+  .toast { position: absolute; left: 5%; top: 5%; padding: 8px 14px; border-radius: 8px; background: #000b; color: var(--ok); font-weight: 600; opacity: 0; transition: opacity .3s; }
+  .toast.show { opacity: 1; } .toast.err { color: var(--bad); }
+  .shake { animation: shake .5s; }
+  @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🔥 <span>FireStarter</span></h1>
+  <small>the TV that wants you to fight · stage view</small>
+</header>
+<main>
+  <section class="panel">
+    <label for="device">Device id</label>
+    <input id="device" value="firestick-demo-01">
+
+    <label>Profile</label>
+    <div class="profiles" id="profiles">
+      <button data-p="Tom"><span class="avatar">🧔</span>Tom</button>
+      <button data-p="Amanda"><span class="avatar">👩</span>Amanda</button>
+      <button data-p="Family" class="on"><span class="avatar">🛋️</span>Family</button>
+    </div>
+
+    <label for="show">Show</label>
+    <select id="show">
+      <option>The Boys</option>
+      <option>Bridgerton</option>
+      <option>Reacher</option>
+    </select>
+
+    <div class="row">
+      <div><label for="season">Season</label><input id="season" type="number" min="1" max="99" value="2"></div>
+      <div><label for="episode">Episode</label><input id="episode" type="number" min="1" max="99" value="3"></div>
+    </div>
+
+    <div class="row">
+      <div><label for="when">When</label>
+        <select id="when">
+          <option value="0">Now</option>
+          <option value="1">1 day ago</option>
+          <option value="3">3 days ago</option>
+          <option value="13">13 days ago</option>
+          <option value="14">14 days ago</option>
+          <option value="15">15 days ago</option>
+        </select>
+      </div>
+      <div><label for="app">App</label>
+        <select id="app"><option value="prime_video">Prime Video</option><option value="netflix">Netflix</option><option value="youtube">YouTube</option></select>
+      </div>
+    </div>
+
+    <button id="send">▶ Start episode</button>
+    <div id="log"></div>
+  </section>
+
+  <section>
+    <div class="tv" id="tv">
+      <div class="screen" id="screen">
+        <div class="who" id="who">🛋️ Family</div>
+        <div class="now">
+          <div class="app" id="nowApp">Prime Video</div>
+          <div class="title" id="nowTitle">Pick something to watch</div>
+          <div class="ep" id="nowEp"></div>
+        </div>
+      </div>
+      <div class="toast" id="toast">Logged.</div>
+      <div class="overlay" id="overlay">
+        <div class="brand"><span>🔥 FireStarter</span><span id="spice"></span></div>
+        <div class="text" id="text"></div>
+        <div class="evidence" id="evidence"></div>
+        <div class="bar" id="bar"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const AVATAR = { Tom: '🧔', Amanda: '👩', Family: '🛋️' };
+const APP_NAME = { prime_video: 'Prime Video', netflix: 'Netflix', youtube: 'YouTube' };
+let profile = 'Family', hideTimer, toastTimer;
+
+$('device').value = localStorage.getItem('fs-device') || $('device').value;
+$('device').addEventListener('change', () => localStorage.setItem('fs-device', $('device').value.trim()));
+
+$('profiles').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  profile = b.dataset.p;
+  document.querySelectorAll('#profiles button').forEach((x) => x.classList.toggle('on', x === b));
+});
+
+function log(html, cls = '') {
+  const d = document.createElement('div'); d.className = cls; d.innerHTML = html;
+  $('log').prepend(d);
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function toast(msg, isErr = false) {
+  clearTimeout(toastTimer);
+  $('toast').textContent = msg; $('toast').className = 'toast show' + (isErr ? ' err' : '');
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2500);
+}
+
+function evidenceLine(e) {
+  const parts = [e.profile, `S${e.season}E${e.episode}`, `${e.times}×`, e.days_ago === 0 ? 'today' : `${e.days_ago} day${e.days_ago === 1 ? '' : 's'} ago`];
+  if (e.furthest && (e.furthest.season !== e.season || e.furthest.episode !== e.episode)) parts.push(`got as far as S${e.furthest.season}E${e.furthest.episode}`);
+  return parts.join(' · ');
+}
+
+function showOverlay(o) {
+  clearTimeout(hideTimer);
+  $('text').textContent = o.text;
+  $('spice').textContent = '🌶️'.repeat(o.spice);
+  $('evidence').innerHTML = o.evidence.map((e) => `<div>${esc(evidenceLine(e))}</div>`).join('');
+  const bar = $('bar');
+  bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
+  requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.transition = `transform ${o.duration_sec}s linear`; bar.style.transform = 'scaleX(0)'; }));
+  $('overlay').classList.add('show');
+  $('tv').classList.remove('shake'); void $('tv').offsetWidth; $('tv').classList.add('shake');
+  hideTimer = setTimeout(() => $('overlay').classList.remove('show'), o.duration_sec * 1000);
+}
+
+$('send').addEventListener('click', async () => {
+  const daysAgo = Number($('when').value);
+  const body = {
+    device_id: $('device').value.trim(),
+    profile,
+    app: $('app').value,
+    show: $('show').value,
+    season: Number($('season').value),
+    episode: Number($('episode').value),
+    ts: new Date(Date.now() - daysAgo * 86400000).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+  };
+  localStorage.setItem('fs-device', body.device_id);
+  $('overlay').classList.remove('show');
+  $('who').textContent = `${AVATAR[profile] || '👤'} ${profile}`;
+  $('nowApp').textContent = APP_NAME[body.app] || body.app;
+  $('nowTitle').textContent = body.show;
+  $('nowEp').textContent = `Season ${body.season} · Episode ${body.episode}`;
+  $('screen').classList.add('playing');
+  const tag = `${esc(profile)} · ${esc(body.show)} S${body.season}E${body.episode}${daysAgo ? ` · ${daysAgo}d ago` : ''}`;
+
+  $('send').disabled = true;
+  const t0 = performance.now();
+  try {
+    const res = await fetch('events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json();
+    const ms = Math.round(performance.now() - t0);
+    if (!res.ok) {
+      const err = data.error || { code: res.status, message: 'Something went wrong.' };
+      toast(err.message, true);
+      log(`${tag} → ${esc(err.code)}: ${esc(err.message)} (${ms} ms)`, 'err');
+    } else if (data.overlay) {
+      showOverlay(data.overlay);
+      log(`${tag} → 🔥 snitched (${ms} ms)`, 'snitch');
+    } else {
+      toast('Logged.');
+      log(`${tag} → logged (${ms} ms)`);
+    }
+  } catch (e) {
+    toast('FireStarter tripped over the cable.', true);
+    log(`${tag} → network error`, 'err');
+  } finally {
+    $('send').disabled = false;
+  }
+});
+</script>
+</body>
+</html>

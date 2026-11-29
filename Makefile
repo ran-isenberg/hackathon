@@ -1,9 +1,10 @@
-.PHONY: dev format format-fix lint deps build unit e2e deploy destroy watch pr url
+.PHONY: dev format format-fix lint deps build unit e2e deploy destroy watch pr url inject clear
 PYTHON := ".venv/bin/python3"
 PY_VERSION := 3.13
 # Lambda and AgentCore both run on arm64. Wheels are fetched for that platform, so no Docker is needed.
 PLATFORM := aarch64-manylinux2014
 OUTPUTS := .build/outputs.json
+FILE ?= tests/e2e/history/demo.json
 
 .ONESHELL:  # run all commands in a single shell, ensuring it runs within a local virtual env
 
@@ -48,6 +49,14 @@ watch:
 
 url:
 	@cat $(OUTPUTS)
+
+# Send a watch history JSON through the API: make inject [FILE=...] [DEVICE=...]
+inject:
+	uv run python -m tests.e2e.inject $(FILE) $(DEVICE)
+
+# Delete history from the table: make clear DEVICE=<device_id>, or make clear ALL=1
+clear:
+	uv run python -m tests.e2e.clear $(if $(ALL),--all,$(DEVICE))
 
 # Hackathon gate: run before every merge to main
 pr: lint unit deploy e2e

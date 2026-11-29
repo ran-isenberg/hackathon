@@ -1,0 +1,7 @@
+{
+  "device_id": "firestick-demo-01",
+  "events": [
+    { "profile": "Tom", "app": "prime_video", "show": "The Boys", "season": 2, "episode": 3, "days_ago": 15 },
+    { "profile": "Tom", "app": "prime_video", "show": "The Boys", "season": 2, "episode": 4, "days_ago": 13 }
+  ]
+}

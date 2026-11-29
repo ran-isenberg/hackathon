@@ -16,7 +16,12 @@ Step 1 of 3. Changes no code.
 
 one aws service, one amazon device.
 Developers will work in teams to build something unconventional and entertaining in a technically novel way. Every team must use one Amazon device as part of their application and incorporate at least one AWS service.
-Traducción: Los desa
+
+cretieria
+
+entertainment - 35 points
+technical novelty - 30
+
 
 ## Steps
 
