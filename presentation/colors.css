@@ -1,0 +1,49 @@
+/*
+  Team Purple color system
+  Built for a live-streamed stage: a 1280x720 window, a projector that washes
+  out midtones, and a 60-second pitch where one moment must land.
+
+  Rule of use: purple is the room, yolk is the punchline.
+  Yolk appears once per slide at most, on the thing you want remembered.
+*/
+
+:root {
+  /* Base palette */
+  --night:       #1A0A3D; /* deepest purple. Demo frames, dark slides. Never plain black. */
+  --ultraviolet: #5B21D6; /* the team color. Full-bleed title and closing slides. */
+  --orchid:      #A98BFF; /* secondary text on dark, rules, chart lines, quiet details */
+  --lilac:       #F1EBFF; /* main text on dark, background for light slides */
+  --ink:         #160733; /* main text on light slides and on yolk */
+  --yolk:        #FFC93C; /* the punchline: the big number, the result, the one button */
+  --flare:       #FF5A7A; /* warnings and the "before" state in a before/after. Use rarely. */
+
+  /* Roles: use these in slides, not the raw names above */
+  --bg-stage:      var(--ultraviolet);
+  --bg-dark:       var(--night);
+  --bg-light:      var(--lilac);
+
+  --text-on-dark:  var(--lilac);
+  --muted-on-dark: var(--orchid);
+  --text-on-light: var(--ink);
+  --muted-on-light:var(--ultraviolet);
+
+  --highlight:     var(--yolk);
+  --on-highlight:  var(--ink);
+  --alert:         var(--flare);
+
+  --focus-ring:    var(--yolk);
+}
+
+/*
+  Contrast (WCAG), checked:
+  lilac on night        15.6  AAA
+  lilac on ultraviolet   6.9  AAA large, AA body
+  yolk on night         11.8  AAA
+  yolk on ultraviolet    5.2  AA
+  orchid on night        6.8  AA (keep for secondary text only)
+  ink on lilac          16.2  AAA
+  ultraviolet on lilac   6.9  AA
+  ink on yolk           12.3  AAA
+  flare on night         6.1  AA
+  Avoid: orchid on ultraviolet, flare on ultraviolet, yolk on lilac.
+*/
