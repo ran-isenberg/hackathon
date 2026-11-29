@@ -107,12 +107,20 @@ Every slide shows a TV caption, like "[unbearable contentment]" or "[Tom shifts 
 
 ## Deck v2
 
-`presentation/v2.html` is the same deck with a new slide 8: the FireStarter architecture in product voice. adb on the Fire TV Stick for the screen and the remote, an agent on Amazon Bedrock AgentCore Runtime, AgentCore Memory, Amazon DynamoDB and Amazon Bedrock. Every other slide, step and key is the same as `index.html`.
+`presentation/v2.html` tells the same story as a Fire TV that FireStarter has possessed. Every slide is a TV screen: Who's watching?, Continue watching, X-Ray, the show page, the episode row, the channel screen. It uses real photos of the team and the FireStarter mascot instead of the generated artwork. Same 12 slides and keys as `index.html`. What changes for the driver and the presenter:
 
-If you pitch from v2, the presenter says this at 3:15 instead of the slide 8 line above:
+| Slide | v2 does | Driver |
+| --- | --- | --- |
+| 1 | "Who's watching?" with Anna, Tom and Family. After 2.5 seconds FireStarter adds its own profile and takes the focus | Nothing, it runs by itself |
+| 3 | The screensaver bounces. The step shows a system notice: "Your relationship has entered screensaver mode." | Next on "That's not a relationship" |
+| 6 | The detector told through the episode list: Together, Tom alone 2× at 11:41 pm, "FireStarter saw that". It does not show the accusation, so the live demo keeps the surprise | 4 presses instead of 5: together, Tom alone, FireStarter saw that, "Now let's see that in action" |
+| 8 | The show's Details tab with the architecture: adb on the Fire TV Stick, the agent on Amazon Bedrock AgentCore Runtime, AgentCore Memory, Amazon DynamoDB, Amazon Bedrock | Nothing |
+| 9 | "Every episode is a fight": the full season in product voice, no "coming soon". The row follows the focus | 4 presses, one per episode |
+| 11 | The close is the show's hero page with the team photo and "Play S1 E1" | Same |
+| 12 | Every profile is FireStarter now. "Thanks for watching." | Same |
+
+At 3:15 the presenter says this instead of the slide 8 line above:
 
 > "Under the hood, we turned Fire TV's debug bridge into a possession layer. Through adb, FireStarter sees the screen and holds the remote. An agent on Amazon Bedrock AgentCore decides when to strike. AgentCore Memory remembers who watched what, DynamoDB keeps the receipts, and Amazon Bedrock writes the accusation, personal and in real time."
 
 In Q&A, be ready to say which parts run in today's demo.
-
-The artwork on slides 1 and 12 lists Step Functions under "Built with", which slide 8 doesn't use. Edit the image or drop slide 12 before pitching from v2.
