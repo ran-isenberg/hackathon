@@ -1,15 +1,151 @@
 # Idea bank
 
-Write these before the day. One line each, showable in a single live moment. The `ideas` skill reads this file, adds its own, and grades them against the rubric.
+Written by the `ideas` skill: the challenge, the rubric, the ideas, the shortlist and the choice. The `spec` skill builds from the choice.
 
-## Useful
+## The challenge
 
--
+> Developers will work in teams to build something unconventional and entertaining in a technically novel way. Each team must use one Amazon Device as part of their application and incorporate at least one AWS service.
 
-## Gloriously useless
+We use one device: either the Fire TV Stick 4K Max or the Bee Frontier Edition.
 
--
+## Judging criteria (Jeff and Swami)
 
-## Agent with a personality
+| Category | Max points | What judges look for |
+| --- | --- | --- |
+| Unconventional Creativity | 35 | Originality and audacity of the idea: something nobody expected, with bold ambition and a playful disregard for the obvious use case. |
+| Technical Novelty | 30 | Inventive use of the required Amazon Device and at least one AWS service, combined in a technically surprising way. |
+| Entertainment Excellence | 25 | Delight, humor and overall "wow" factor of the pitch and demo. |
+| Device and Service Integration | 10 | The Amazon Device and AWS service are essential to the experience, not bolted on. |
 
--
+Grading: 1 to 5 per criterion, scaled to the points above (creativity x7, novelty x6, entertainment x5, integration x2, out of 100). "Demoable in 4 hours" is graded separately: it earns no points, but a demo that fails live loses everything.
+
+## Event constraints
+
+- Build from 12:20 PM to 4:25 PM, about 4 hours. Pens down at 4:25 PM, computers stay in place.
+- During the build: a 2-minute concept pitch, team check-ins, a Skill Builder challenge (prize: time with the Bee or Fire Stick team), interviews.
+- Final pitch at 5:00 PM: one person on stage, 5 minutes max, computers run from the cubes.
+- Judges and guests likely include Werner Vogels, Matt Garman and Julia White.
+- Stage risk: the device stays in the cube. Ask the organisers early how its output reaches the stage screen. Plan for a laptop view that mirrors it.
+
+## What everyone else will build
+
+Ask any AI for ideas with these devices and it suggests "AI generates content and the TV shows it" (fake channels, an AI judge, a TV that roasts you) or "the Bee summarises your day". Expect several teams with those. Our first ten ideas were exactly that, so they are kept below only for the record.
+
+The lever few teams will use: the Fire TV is an Android device that can be driven over Wi-Fi with ADB. A laptop can send remote key presses (`input keyevent`), type text, open apps and take screenshots (`screencap`). An agent with vision can then use the TV like a person: look at the screen, pick a button, press it, look again. Computer use with a five-button D-pad instead of a mouse.
+
+## Ideas
+
+Fire TV:
+
+- Remote Possession (team idea): grandpa's soul lives inside the Fire Stick. He controls the TV and won't let his granddaughter watch what she wants. The twist: the ghost is Kiro.
+- Remote Control Freaks: two AI agents with opposite personalities fight over the remote. A grumpy grandpa wants the news, a teenager wants cat videos. Both see the screen and press real buttons, the TV jerks around on its own while each narrates what it is doing. The audience votes by QR for who gets the remote.
+- Tech Support Live: an overconfident support agent tries to "fix" the TV live, explaining every step to the audience while getting lost in the wrong menus.
+- Settings Speedrun: the agent races to a hidden TV setting (Klingon subtitles) in as few presses as possible, with a timer and a sports commentator.
+- Ouija TV: the on-screen search keyboard is a Ouija board. Someone asks "the spirit" a question and the cursor drifts letter by letter, hesitating over wrong letters, spelling the answer in the YouTube search box.
+- Humans vs AI, same remote: a human with the physical remote races an agent sending ADB keys, both fighting over the same cursor.
+- Escape the TV: an agent hijacks the TV's real settings (Finnish, inverted colours, renamed device, hidden captions) and dares a human to get it back with the remote. Needs a one-command restore script.
+- Rotten Thumbnails: an AI film critic scrolls Prime Video and savages films it never saw, from the thumbnail only. DRM video is black in screenshots, so it really can't see them.
+
+Bee:
+
+- Small Talk Kingdom: four hours of team chatter grow a civilisation on screen. Every topic founds a building, arguments start wars, laughter throws festivals. The pitch shows the kingdom the hackathon built. Bee sync delay does not matter, the material is hours old.
+- The Bee Testifies: the Bee is the witness in a trial about something that happened in the team, quoting what it heard, and an AI lawyer cross-examines it for contradictions.
+- Behind the Pitch: while the presenter says "it was easy", the screen shows what the Bee heard in the cube ("2:14 PM: this is going to explode"). A fact-check of our own pitch.
+- The Gossip Plant: a cube plant wears the Bee for four hours and builds a personality from overheard gossip.
+
+Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fire Stick, Couch Court, The Price is Wrong, Remote Control Dungeon, Buzzword Bingo, Reverse Pictionary, Trailer of Your Day, Live Sitcom, The Truman Stick (Bee feeds a fake cable TV, which also needs both devices).
+
+## Shortlist
+
+| Idea | Device | Creativity (35) | Technical novelty (30) | Entertainment (25) | Integration (10) | Total | Demoable in 4 h |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Remote Possession | Fire TV | 5 = 35 | 5 = 30 | 5 = 25 | 5 = 10 | 100 | 3 |
+| Remote Control Freaks | Fire TV | 5 = 35 | 5 = 30 | 4 = 20 | 5 = 10 | 95 | 3 |
+| Ouija TV | Fire TV | 5 = 35 | 4 = 24 | 5 = 25 | 5 = 10 | 94 | 4 |
+| Behind the Pitch | Bee | 5 = 35 | 4 = 24 | 5 = 25 | 5 = 10 | 94 | 2 |
+| Humans vs AI | Fire TV | 4 = 28 | 5 = 30 | 5 = 25 | 5 = 10 | 93 | 3 |
+| Small Talk Kingdom | Bee | 5 = 35 | 4 = 24 | 4 = 20 | 5 = 10 | 89 | 3 |
+| Tech Support Live | Fire TV | 4 = 28 | 5 = 30 | 4 = 20 | 5 = 10 | 88 | 3 |
+| The Truman Stick | Both | 4 = 28 | 4 = 24 | 5 = 25 | 5 = 10 | 87 | 3 |
+
+### Remote Possession
+
+- Pitch: grandpa never let go of the remote. Now he lives in the Fire Stick, and he has opinions about what you watch.
+- Story: the ghost of a grumpy but loving grandpa lives in the Fire Stick and wants to educate his grandkid. The kid asks for what kids ask for. Grandpa says "no, no, no" and offers something educational instead. Soft humour: the joke is the grumpy grandpa, never his death.
+- Team notes from the brainstorm:
+  - Pure blocking is annoying, not entertaining. The kid gets angry and so does the audience. The conflict needs a resolution.
+  - The device angle: not an app on the Fire Stick but an agent that controls the whole surface over ADB, like an agent driving a browser. Nobody expects Kiro inside a Fire Stick.
+  - Grandpa needs a face on the TV: a "no, no, no" interface.
+- Arc of the demo:
+  1. Request: the kid presses the mic button on the real remote and says "Alexa, play X-Men".
+  2. Veto: Alexa opens the results, and grandpa takes over the screen. "No, no, no. History Channel for you."
+  3. Negotiation: grandpa offers five educational shows on the TV, some real, some invented by the agent ("Rocks: The Director's Cut"). The kid rejects them and asks again.
+  4. Compromise: grandpa finds the educational angle in what the kid wants ("X-Men? Fine. A documentary on genetic mutation.") and the agent actually finds and plays it on YouTube over ADB.
+  5. Grandpa dozes off and snores. The kid sneaks a channel change. Grandpa wakes up: "I WAS WATCHING THAT!"
+  6. Resolution: the kid gives up. "Forget it, I'm going to play outside." Grandpa, satisfied, turns the TV off by itself. Mission accomplished.
+  7. Twist: the ghost is Kiro. "And yes, he built this app."
+- Who is the kid: whoever holds the remote, next to the TV (Bluetooth reaches about 10 metres). If the TV is in the cube, a teammate plays the kid and the presenter narrates; if it is on stage, the presenter plays the kid. A phone page lets a judge be the kid too ("Werner, what do you want to watch?"). Fallback: an AI kid persona, so the demo can run by itself.
+- How it works:
+  - The kid's voice, hijacking Alexa: the remote's mic only talks to Alexa, so we can't capture it. We don't need to. The kid asks Alexa as usual, Alexa opens the results, and the agent, watching the screen over ADB, sees the "X-Men" results and grandpa steps in. No Alexa skill needed.
+  - Optional, only if time is left: a custom Alexa skill ("Alexa, open grandpa") for a real spoken dialogue through the remote, Alexa to Lambda to our agent, answering with Polly voices in SSML. Costs: the developer account must be the one the TV is registered to, the skill locale, and the invocation phrase on every conversation.
+  - Phone page: push-to-talk or typed text, as a fallback for the remote and so a judge can play.
+  - Grandpa's face: our web page, served by the Lambda, opened in the TV browser over ADB. It shows the "no, no, no", the five shows, and speaks with a Polly voice. The kid can pick a show with the D-pad.
+  - Grandpa's hands: ADB tools to open YouTube, type the search, pick the result, go home, and turn the TV off.
+  - Grandpa's eyes: screenshots to Claude with vision, to find the right result on screen and to see what the kid is doing.
+  - Stage: the laptop shows the "ghost cam", what the TV shows plus what grandpa is thinking.
+  - AWS: Bedrock (Claude with vision), Polly, Lambda and API Gateway, all essential to the experience.
+- Comedy bits, ranked by laughs for the effort:
+
+  | Bit | What happens | How | Cost |
+  | --- | --- | --- | --- |
+  | "I was watching that!" | Grandpa dozes off and snores. The kid changes the channel, grandpa wakes up: "I WAS WATCHING THAT!" | A timer puts him to sleep, ADB detects the app or screen change, play the audio | Low |
+  | Tailored "educational" titles | Whatever the kid asks becomes a documentary: Cocomelon is "Melons: A Botanical Mystery", Fortnite is "Medieval Defensive Architecture" | A prompt | Very low |
+  | Grandpa's references | "The YouTubes", "the Netflix", the X-Men are "the boys from the factory", he blames the remote's batteries | The persona | Very low |
+  | Ghost entrance | Before he appears the screen flashes in inverted colours for a second and the volume dips | Accessibility settings over ADB (check in the spike) | Low |
+  | Ouija messages | While the kid searches, the cursor types by itself: "EAT YOUR VEGETABLES" | The ADB keyboard driver | Medium |
+  | Haggling with a score | "10 minutes of X-Men if you watch 10 of 'Rocks' first", counteroffers, "Grandpa 3, Kid 1" on the laptop | Negotiation state in the agent session | Low |
+  | "WHAT?" | Grandpa is hard of hearing and turns the volume up: "WHAT DID YOU SAY?" | Volume keys over ADB, capped in the room | Very low |
+  | Grandpa's memory | "Yesterday you asked for Cocomelon, today X-Men. We are making progress." | Session history | Low |
+  | The judges as grandkids | "Werner Vogels? Ah, the cloud fellow. In my day clouds were for rain." | Judge context loaded before the pitch, always affectionate | Very low |
+  | Grandpa's own show | One of the five options is "Grandpa's Channel: A History of the Remote Control, 1950 to 1987", slides generated on the spot and narrated by him | The web page and Polly | Medium |
+
+  Top three for the pitch: "I was watching that!" (the surest laugh, almost free), hijacking Alexa (the "how did they do that?" moment, worth the most in Technical Novelty) and the judges as grandkids.
+- Build in layers, each one a working demo: (1) kid asks, grandpa vetoes and talks on the TV page; (2) five shows and the negotiation; (3) grandpa plays the compromise on YouTube over ADB; (4) the ending, TV off; (5) Alexa hijack and vision; (6) comedy bits, cheapest first. If only the first three work by 3:30 PM, there is still a pitch.
+- Risks: ADB on the venue network (hotspot fallback). Whether ADB can open a URL in the TV browser, turn the TV off and invert colours, and whether the Alexa results screen can be detected, all checked in the spike. Voice recognition in a loud room (the phone page also accepts typed text). Volume in the room. The Kiro twist only holds if the team really builds with Kiro.
+
+### Remote Control Freaks
+
+- Pitch: we gave the AI a body. It is a TV. And it can't work the remote.
+- Live moment: a judge votes for grandpa. The TV leaves YouTube on its own, grandpa says "now where's the news button?", takes two wrong menus, types "news" letter by letter on the on-screen keyboard, and the teenager grabs the remote halfway through.
+- Agent and tools: `press(key)`, `type(text)`, `screenshot()` and `open(app)` over ADB. Claude with vision picks each step, Polly gives each character a voice. Build one agent first (already a full demo), then add the second for the fight.
+- Architecture: the agent runs on the cube laptop, because ADB must be on the same network as the TV, and calls Bedrock with the API key. The agent's view (screenshots plus inner monologue) is shown on the laptop, which also solves the stage screen problem.
+- Data: none beyond the personas and the vote count.
+- Risks: venue Wi-Fi isolating devices (put the TV on the laptop's hotspot). Each step takes 2 to 4 seconds (Haiku, short tasks, and the slowness is part of the joke). DRM video shows black in screenshots (the agent navigates menus, the audience watches the TV).
+
+### Small Talk Kingdom
+
+- Pitch: four hours of hackathon chatter, turned into a civilisation.
+- Live moment: the kingdom appears on screen and the presenter zooms into "the War of the Project Name, 1:47 PM".
+- Agent and tools: a tool reads what the Bee captured, the agent turns topics, arguments and jokes into world events, the page renders the kingdom.
+- Data: Bee conversations.
+- Biggest risk: unknown Bee API access.
+
+### Tech Support Live
+
+- Pitch: the support call nobody asked for.
+- Live moment: the agent confidently announces it will "optimise the picture" and ends up in the language settings.
+- Agent and tools: the same ADB tools as Remote Control Freaks, one persona.
+- Biggest risk: same as Remote Control Freaks, with less built-in drama.
+
+## Feasibility spike (15 minutes, before choosing)
+
+1. On the TV: Settings, My Fire TV, About, press the device name 7 times. Then Developer Options, turn on ADB debugging.
+2. Put the TV and the laptop on the same network.
+3. `brew install android-platform-tools`, `adb connect <tv-ip>:5555`, take a screenshot, press buttons, and time a full screenshot, decide, press loop.
+4. For Remote Possession, also confirm over ADB: opening a URL in the TV browser, turning the TV off, inverting colours, and detecting the Alexa results screen (by focused app or screenshot).
+
+## Choice
+
+Team decision: Remote Possession on the Fire TV, with the negotiation and the "go play outside" ending from the team brainstorm. Fallback if the vision loop is too slow: grandpa plays the compromise with a fixed YouTube search instead of reading the screen.
+
+Next step: the `spec` skill.
