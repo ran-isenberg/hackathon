@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Purple palette</title>
+<link rel="stylesheet" href="colors.css">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--text-on-dark);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 48px clamp(16px, 5vw, 64px) 80px;
+  }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 56px 0 16px; }
+  p.lede { color: var(--muted-on-dark); margin: 0; max-width: 60ch; }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .swatch {
+    border-radius: 6px;
+    padding: 72px 14px 14px;
+    outline: 1px solid rgb(241 235 255 / .15);
+  }
+  .swatch b { display: block; font-size: 1.05rem; }
+  .swatch code { font-size: .9rem; opacity: .85; }
+  .swatch span { display: block; font-size: .85rem; margin-top: 6px; opacity: .85; }
+
+  .slides {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 20px;
+  }
+  .slide {
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    padding: 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    container-type: inline-size;
+    outline: 1px solid rgb(241 235 255 / .15);
+  }
+  .slide small { font-size: 3.4cqi; }
+  .slide .big { font-size: 9cqi; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+  .slide .line { font-size: 4.2cqi; max-width: 30ch; }
+
+  .s-title  { background: var(--bg-stage); color: var(--text-on-dark); }
+  .s-title .line { color: var(--text-on-dark); opacity: .9; }
+
+  .s-demo   { background: var(--bg-dark); color: var(--text-on-dark); }
+  .s-demo .frame {
+    border: 1px solid var(--orchid);
+    border-radius: 4px;
+    padding: 4cqi;
+    font-size: 3.6cqi;
+    color: var(--muted-on-dark);
+  }
+  .s-demo .result { color: var(--highlight); font-size: 8cqi; font-weight: 800; line-height: 1.05; margin-top: 2cqi; }
+
+  .s-light  { background: var(--bg-light); color: var(--text-on-light); }
+  .s-light small { color: var(--muted-on-light); }
+  .s-light .before { color: var(--alert); font-weight: 700; }
+  .s-light .compare { display: flex; gap: 6cqi; font-size: 4cqi; }
+  .s-light .compare div b { display: block; font-size: 8cqi; line-height: 1; }
+
+  .s-close  { background: var(--bg-stage); color: var(--text-on-dark); align-items: flex-start; }
+  .cta {
+    background: var(--highlight);
+    color: var(--on-highlight);
+    border: 0;
+    border-radius: 999px;
+    font: 700 4cqi/1 inherit;
+    font-family: inherit;
+    padding: 2.4cqi 5cqi;
+    cursor: pointer;
+  }
+  .cta:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+
+  .rules { max-width: 70ch; color: var(--muted-on-dark); padding-left: 1.2em; }
+  .rules li { margin-bottom: 6px; }
+  .rules strong { color: var(--text-on-dark); }
+</style>
+</head>
+<body>
+  <h1>Team Purple palette</h1>
+  <p class="lede">Purple is the room, yolk is the punchline. Every slide sits on purple. Yellow shows up once per slide, on the thing the judges should remember.</p>
+
+  <h2>Colors</h2>
+  <div class="swatches">
+    <div class="swatch" style="background:var(--night);color:var(--lilac)"><b>Night</b><code>#1A0A3D</code><span>Dark slides, demo frame</span></div>
+    <div class="swatch" style="background:var(--ultraviolet);color:var(--lilac)"><b>Ultraviolet</b><code>#5B21D6</code><span>Team color, title slides</span></div>
+    <div class="swatch" style="background:var(--orchid);color:var(--ink)"><b>Orchid</b><code>#A98BFF</code><span>Secondary text, rules</span></div>
+    <div class="swatch" style="background:var(--lilac);color:var(--ink)"><b>Lilac</b><code>#F1EBFF</code><span>Text on dark, light slides</span></div>
+    <div class="swatch" style="background:var(--ink);color:var(--lilac)"><b>Ink</b><code>#160733</code><span>Text on light and on yolk</span></div>
+    <div class="swatch" style="background:var(--yolk);color:var(--ink)"><b>Yolk</b><code>#FFC93C</code><span>The punchline, once per slide</span></div>
+    <div class="swatch" style="background:var(--flare);color:var(--ink)"><b>Flare</b><code>#FF5A7A</code><span>The "before", warnings</span></div>
+  </div>
+
+  <h2>On slides</h2>
+  <div class="slides">
+    <section class="slide s-title" aria-label="Title slide">
+      <small>Road to re:Invent hackathon</small>
+      <div>
+        <div class="big">Product name</div>
+        <p class="line">One line that says what it does.</p>
+      </div>
+    </section>
+
+    <section class="slide s-demo" aria-label="Demo slide">
+      <div class="frame">You type one thing in…</div>
+      <div>
+        <small style="color:var(--muted-on-dark)">…and the agent returns</small>
+        <div class="result">The punchline result</div>
+      </div>
+    </section>
+
+    <section class="slide s-light" aria-label="Before and after slide">
+      <small>The biggest number</small>
+      <div class="compare">
+        <div><b class="before">3 months</b>before</div>
+        <div><b>4 seconds</b>with us</div>
+      </div>
+    </section>
+
+    <section class="slide s-close" aria-label="Closing slide">
+      <div class="big">Product name</div>
+      <button class="cta" type="button">Try it live</button>
+    </section>
+  </div>
+
+  <h2>Rules</h2>
+  <ul class="rules">
+    <li><strong>Purple fills the slide.</strong> Title and closing slides are full-bleed Ultraviolet. Demo slides are Night so the app stands out.</li>
+    <li><strong>Yolk once per slide.</strong> The result, the number, or the one button. If two things are yellow, neither lands.</li>
+    <li><strong>Flare only for the "before".</strong> In a before/after it marks the bad state. Nowhere else.</li>
+    <li><strong>No orchid or flare text on Ultraviolet.</strong> Contrast is too low for the back row.</li>
+    <li><strong>Use the role variables</strong> (<code>--bg-stage</code>, <code>--highlight</code>) in slides, so we can retune the palette in one place.</li>
+  </ul>
+</body>
+</html>
