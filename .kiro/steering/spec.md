@@ -58,8 +58,8 @@ If nobody watched ahead, Bedrock is not called and `overlay` is null.
 
 1. Tom starts *The Boys* S2E3 on his own profile. The event is logged and nothing appears. "Tom thinks nobody saw that."
 2. Tom and Amanda start *The Boys* S2E3 on the Family profile. The overlay snitches: "Interesting. Tom has already seen this episode. Twice." with the evidence line `Tom · S2E3 · 2× · 14 days ago · got as far as S2E4`.
-3. Amanda starts *Bridgerton* S1E2 on her own profile. Nothing appears.
-4. They start *Bridgerton* S1E1 on Family. The overlay snitches on Amanda this time, so it is not hard-wired to Tom.
+3. Amanda starts *Downton Abbey* S1E2 on her own profile. Nothing appears.
+4. They start *Downton Abbey* S1E1 on Family. The overlay snitches on Amanda this time, so it is not hard-wired to Tom.
 5. They start *Reacher* S1E1 on Family, which nobody watched. No overlay: it reads real data and does not invent a fight.
 
 ## 5. Contract
@@ -212,7 +212,7 @@ API Gateway HTTP API ──► API Lambda (Python 3.13, Powertools)
 | --- | --- | --- |
 | 1 | Tom, *The Boys* S2E3 at 14 and 15 days ago, S2E4 at 13 days ago | All return `overlay: null` |
 | 2 | Family, *The Boys* S2E3, now | `overlay.evidence[0]` is Tom, `times` 2, `furthest` S2E4. `text` is 1 to 140 characters |
-| 3 | Amanda, *Bridgerton* S1E2, 3 days ago, then Family, *Bridgerton* S1E1, now | `overlay.evidence[0].profile` is `Amanda`, `times` 0 |
+| 3 | Amanda, *Downton Abbey* S1E2, 3 days ago, then Family, *Downton Abbey* S1E1, now | `overlay.evidence[0].profile` is `Amanda`, `times` 0 |
 | 4 | Family, *Reacher* S1E1, now | `overlay` is null |
 
 ## 9. Delivery plan
@@ -280,5 +280,5 @@ Checked before the clock starts.
 - [ ] The API key in `hackathon/bedrock` works for `MODEL_ID` in `us-east-1`, tested with one Converse call, and its `expires_at` is after the 5:00 PM pitch.
 - [ ] CDK bootstrapped, `make dev` and `make build` pass on every laptop.
 - [ ] The Fire TV app owner agrees to the section 5 contract, sends `device_id` and `profile` on every event, and knows the overlay arrives in the `POST /events` response.
-- [ ] *The Boys*, *Bridgerton* and *Reacher* are available on the Prime account used on stage, or they are swapped in the seed script and demo script together.
+- [ ] *The Boys*, *Downton Abbey* and *Reacher* are available on the Prime account used on stage, or they are swapped in the seed script and demo script together.
 - [ ] `make build` still works with an empty `service/agent/` and no `agent` group. Check once, or drop those two lines from `make build` with the lead's yes.

@@ -32,8 +32,8 @@ def test_2_family_snitches_on_tom():
 
 
 def test_3_family_snitches_on_amanda():
-    assert overlay(send(DEVICE, 'Amanda', 'Bridgerton', 1, 2, days_ago=3)) is None
-    o = overlay(send(DEVICE, 'Family', 'Bridgerton', 1, 1))
+    assert overlay(send(DEVICE, 'Amanda', 'Downton Abbey', 1, 2, days_ago=3)) is None
+    o = overlay(send(DEVICE, 'Family', 'Downton Abbey', 1, 1))
     assert (o['evidence'][0]['profile'], o['evidence'][0]['times']) == ('Amanda', 0)
     print(f'\n  remark: {o["text"]} (spice {o["spice"]})')
 
