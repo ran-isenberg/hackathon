@@ -12,17 +12,11 @@ interface Props {
 
 export const HomeScreen = ({onOpenApp}: Props) => (
   <View style={styles.root} testID="home-screen">
-    {/* Blurred backdrop + one sharp window (right side of the hero) */}
+    {/* Full-bleed photo on the right, fading to dark on the left/bottom */}
     <Image
-      source={require('../assets/home_bg_blur.jpg')}
+      source={require('../assets/home_bg.jpg')}
       style={styles.backdrop}
       resizeMode="cover"
-    />
-    <Image
-      source={require('../assets/home_photo.jpg')}
-      style={styles.photo}
-      resizeMode="cover"
-      testID="home-photo"
     />
     <TopNav />
     <HeroBanner />
@@ -42,14 +36,6 @@ const styles = StyleSheet.create({
     paddingTop: 20,
   },
   backdrop: {...StyleSheet.absoluteFillObject, width: '100%', height: '100%'},
-  photo: {
-    position: 'absolute',
-    left: '48.5%',
-    top: '11.4%',
-    width: '48%',
-    aspectRatio: 2.14,
-    borderRadius: 14,
-  },
   rows: {position: 'absolute', left: 30, top: 300},
   gap: {height: 14},
 });
