@@ -1013,6 +1013,18 @@
       .reading b {
         color: var(--flare);
       }
+      /* Video slide: the whole frame, letterboxed on black */
+      .s-video {
+        background: #000;
+      }
+      .s-video video {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+      }
       /* Opening artwork, full bleed */
       .s-art {
         background: #000;
@@ -1331,6 +1343,11 @@
           <p class="in-action" data-step>Now let's see that in action.</p>
         </section>
 
+        <!-- Video, plays when the slide appears -->
+        <section class="slide s-video" aria-label="Video" data-chrome="off" data-enter="video">
+          <video src="assets/video.mov" preload="auto" playsinline></video>
+        </section>
+
         <!-- 7: Live -->
         <section class="slide s-live" aria-label="Live demo" data-sec="live" data-caption="[nervous laughter from the sofa]">
           <p class="live-pill"><i></i>LIVE <em>Amazon Prime Cheating Detector</em></p>
@@ -1486,6 +1503,11 @@
       /* === SLIDE HOOKS === */
       let possessTimer;
       const onEnter = {
+        video: () => {
+          const video = slides[current].querySelector("video");
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        },
         countdown: startCountdown,
         disclaimer: () => {
           disclaimerTimeout = setTimeout(playDisclaimer, 1800);
@@ -1498,6 +1520,7 @@
         },
       };
       function leaveAll() {
+        document.querySelectorAll(".s-video video").forEach((video) => video.pause());
         stopDisclaimer();
         clearInterval(countdownTimer);
         clearTimeout(possessTimer);
