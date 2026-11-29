@@ -120,6 +120,7 @@ Any non-200 response has the body `{ "error": { "code": "<CODE>", "message": "<t
 | --- | --- | --- | --- |
 | 400 | `INVALID_REQUEST` | The body does not match the contract | The validation message |
 | 504 | `TIMEOUT` | Bedrock did not answer in time. The event is still stored | Nothing on the TV. The stage page shows "FireStarter is plotting. Try again." |
+| 404 | `NOT_FOUND` | `GET /videos/{id}` with an id not in the catalog | "That video is not in the catalog." |
 | 500 | `AGENT_ERROR` | Anything else | Nothing on the TV. The stage page shows "FireStarter tripped over the cable." |
 
 ### 5.3 Steps (no agent tools, D9)
@@ -130,6 +131,52 @@ Any non-200 response has the body `{ "error": { "code": "<CODE>", "message": "<t
 | `write_remark` (one Bedrock Converse call, only when there is evidence) | The new event, the evidence and the persona prompt | `{ "text", "spice" }`, forced through a tool schema |
 
 Bedrock is used for one thing only: writing the quirky remark. Detection, evidence and everything else is code.
+
+### 5.4 `GET /videos`
+
+The catalog row on the TV. Optional query `type=series|movie`.
+
+```json
+{
+  "videos": [
+    { "id": "downton-abbey", "type": "series", "title": "Downton Abbey", "year": 2010, "genres": ["Drama", "Historical", "Melodramatic"], "rating": "TV-14", "imdb_rating": 8.7, "seasons_count": 1, "image_url": null }
+  ]
+}
+```
+
+### 5.5 `GET /videos/{id}`
+
+The detail screen: hero, metadata, cast, season picker and episode grid.
+
+```json
+{
+  "id": "downton-abbey",
+  "type": "series",
+  "title": "Downton Abbey",
+  "year": 2010,
+  "genres": ["Drama", "Historical", "Melodramatic"],
+  "rating": "TV-14",
+  "imdb_rating": 8.7,
+  "image_url": null,
+  "tagline": "15x Emmy-winner starring Hugh Bonneville, dry wit included",
+  "synopsis": "After a tragedy at sea claims the life of the presumed heir, ...",
+  "cast": ["Hugh Bonneville", "Michelle Dockery", "Maggie Smith"],
+  "subtitles": true,
+  "included_with_prime": true,
+  "duration_min": null,
+  "seasons": [
+    { "season": 1, "episodes": [
+      { "episode": 1, "title": "Episode 1", "synopsis": "The lives of the Crawley family ...", "duration_min": 68, "release_date": "2010-09-26", "thumbnail_url": null }
+    ] }
+  ],
+  "seasons_count": 1
+}
+```
+
+- The catalog is read-only data in `service/logic/catalog.json`. No model, no table.
+- `title` is the exact `show` to send in `POST /events`, so pressing play on the detail screen feeds the snitch.
+- `seasons_count` is computed from `seasons`. `duration_min` at the top level is for movies only.
+- An unknown `id` returns 404 `NOT_FOUND`.
 
 ## 6. Functional requirements
 
@@ -168,7 +215,7 @@ The page is the stage mirror and the fallback if the Fire TV app is not ready. I
 
 | ID | Requirement |
 | --- | --- |
-| API-1 | `POST /events` and `GET /` only. Request and response validated with Pydantic. Errors as in section 5.2. No auth. |
+| API-1 | `POST /events`, `GET /videos`, `GET /videos/{id}` and `GET /` only. Request and response validated with Pydantic. Errors as in section 5.2. No auth. |
 | API-2 | The Lambda timeout is 15 seconds, under the API Gateway limit of about 29 seconds. The Bedrock client read timeout is 10 seconds and maps to `TIMEOUT`. |
 | API-3 | The event is stored before Bedrock is called, so a model failure never loses it. The overlay is written back to the item after. |
 | API-4 | Powertools `Logger` logs each event, the evidence found, the model output, every AG-4 change and the Bedrock latency. Powertools `Tracer` with X-Ray active tracing on the Lambda, which is one flag. |
