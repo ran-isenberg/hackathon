@@ -71,6 +71,27 @@
         visibility: visible;
         transition: opacity 0.25s ease;
       }
+      /* Video slide: the whole frame, letterboxed on black */
+      .s-video {
+        padding: 0;
+        background: #000;
+      }
+      .s-video video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      /* Artwork slide: the image fills the screen */
+      .s-art {
+        padding: 0;
+        background: #000;
+      }
+      .s-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
 
       /* ---------- Type: TV UI is normal width; wide type is only the name ---------- */
       .name {
@@ -1392,16 +1413,9 @@
   </head>
   <body>
     <main class="deck" id="deck">
-      <!-- 1: Who's watching? FireStarter adds itself -->
-      <section class="slide s-who" aria-label="Who's watching?" data-bug="off" data-enter="possess">
-        <h1 class="h">Who's watching?</h1>
-        <div class="profiles">
-          <div class="profile"><div class="avatar av-anna focus">A</div><p>Anna</p></div>
-          <div class="profile"><div class="avatar av-mark">T</div><p>Tom</p></div>
-          <div class="profile"><div class="avatar av-family">F</div><p>Family</p></div>
-          <div class="profile add-slot"><div class="avatar add">+</div><p>Add profile</p></div>
-          <div class="profile fire-slot"><div class="avatar av-fire"></div><p>FireStarter</p></div>
-        </div>
+      <!-- 1: Walk-on artwork -->
+      <section class="slide s-art" aria-label="FireStarter artwork" data-bug="off">
+        <img src="logo.jpeg" alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV." />
       </section>
 
       <!-- 2: Title on a Continue watching row -->
@@ -1535,7 +1549,11 @@
         <p class="in-action yolk" data-step>Now let's see that in action.</p>
       </section>
 
-      <!-- 7: Live -->
+      <!-- 7: Video, plays when the slide appears -->
+      <section class="slide s-video" aria-label="Video" data-bug="off" data-enter="video">
+        <video src="assets/video.mov" preload="auto" playsinline></video>
+      </section>
+      <!-- 8: Live -->
       <section class="slide s-live" aria-label="Live demo" data-caption="[nervous laughter from the sofa]">
         <p class="live-bug"><i></i>LIVE <em>Amazon Prime Cheating Detector</em></p>
         <h2 class="name eyes">Eyes on<br />the TV.</h2>
@@ -1545,7 +1563,7 @@
         </div>
       </section>
 
-      <!-- 8: How it works, as the Details tab -->
+      <!-- 9: How it works, as the Details tab -->
       <section class="slide s-details" aria-label="How it works">
         <div class="page-head">
           <h2 class="h">FireStarter</h2>
@@ -1556,7 +1574,7 @@
         <img class="arch-img" src="assets/architecture.png" alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, AWS Lambda, the FireStarter agent on Amazon Bedrock AgentCore Runtime, Claude vision on Amazon Bedrock, AgentCore Memory and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation." />
       </section>
 
-      <!-- 9: The full season -->
+      <!-- 10: The full season -->
       <section class="slide s-season" aria-label="Every episode is a fight">
         <div class="page-head">
           <h2 class="h">Every episode is a fight.</h2>
@@ -1596,7 +1614,7 @@
         </div>
       </section>
 
-      <!-- 10: Add the channel -->
+      <!-- 11: Add the channel -->
       <section class="slide s-channel" aria-label="Pricing" data-caption="[mother-in-law has entered the chat]">
         <h2 class="h">Add FireStarter to your Fire TV</h2>
         <p class="sub">Cancel anytime. Your relationship may not.</p>
@@ -1610,7 +1628,7 @@
         </div>
       </section>
 
-      <!-- 11: Close as the show's hero page -->
+      <!-- 12: Close as the show's hero page -->
       <section class="slide s-hero" aria-label="Closing" data-enter="disclaimer" data-bug="off">
         <div class="hero-art" role="img" aria-label="Team Purple on stage"></div>
         <h2 class="name hero-name ignite" data-letters>FireStarter</h2>
@@ -1623,7 +1641,7 @@
         </div>
       </section>
 
-      <!-- 12: Every profile is FireStarter now -->
+      <!-- 13: Every profile is FireStarter now -->
       <section class="slide s-who" aria-label="Thank you" data-bug="off">
         <h2 class="h">Who's watching?</h2>
         <div class="profiles">
@@ -1704,6 +1722,11 @@
       // ----- Slide hooks -----
       let possessTimer;
       const onEnter = {
+        video: () => {
+          const video = slides[current].querySelector("video");
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        },
         countdown: startCountdown,
         disclaimer: () => {
           disclaimerTimeout = setTimeout(playDisclaimer, 1800);
@@ -1719,6 +1742,7 @@
         },
       };
       function leaveAll() {
+        document.querySelectorAll(".s-video video").forEach((video) => video.pause());
         stopDisclaimer();
         clearInterval(countdownTimer);
         clearTimeout(possessTimer);
