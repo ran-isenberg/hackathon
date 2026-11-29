@@ -4,15 +4,15 @@ Deck: `presentation/index.html`. Open it in Chrome and press `F` for full screen
 
 Team: Jimmy, Danielle, Ran, David, TaeSeong.
 
-Roles: the **presenter** talks and nothing else. The **driver** runs the deck. The **switcher** moves the screen between the deck and the Fire TV. **Anna** and **Mark** are two teammates on the sofa with the remote. Replace "Anna" and "Mark" with the real names in the deck (slides 3 and 7) and in this script.
+Roles: the **presenter** talks and nothing else. The **driver** runs the deck. The **switcher** moves the screen between the deck and the Fire TV. **Anna** and **Tom** are the couple on the sofa with the remote. Tom is the one who watched ahead. If Anna should have another name, change it in the deck (slides 3 and 7) and in this script.
 
 Rubric tags: **[C]** Unconventional Creativity (35), **[T]** Technical Novelty (30), **[E]** Entertainment Excellence (25), **[I]** Device and Service Integration (10).
 
 **Live:** the Amazon Prime Cheating Detector. **Pitched as the concept:** everything on slide 9, labeled "Season 2". Never say a Season 2 feature works today.
 
 **Check before rehearsal:**
-- Slide 6 shows the detector's accusation as an illustration: "Mark has already seen this episode. Twice. Last time: Tuesday, 11:41 pm. Alone." Make it match what the real detector says, so the live demo pays off the slide.
-- Slide 8 says the stick reads what's playing, DynamoDB keeps the receipts and Bedrock writes the accusation. If the build does it differently, change the slide and the line.
+- Slide 6 shows the detector's accusation as an illustration: "Tom has already seen this episode. Twice. Last time: Tuesday, 11:41 pm. Alone." Make it match what the real detector says, so the live demo pays off the slide.
+- Slide 8 says the Fire TV Stick reads what's playing, Lambda catches who watched ahead and Bedrock writes the accusation. If the build does it differently, change the slide and the line.
 
 ## Story
 
@@ -36,27 +36,27 @@ Rubric tags: **[C]** Unconventional Creativity (35), **[T]** Technical Novelty (
 | 1:08 | 5 Solution | (point at the dialog) "It even asks the hard questions. And it doesn't wait for your answer." | |
 | 1:15 | 6 Detector | "Season 1 ships with one feature. The most dangerous feature in streaming: the Amazon Prime Cheating Detector." **[C]** | Next |
 | 1:25 | 6 Detector | "Here's how it works. Step one: you and your partner promise to watch a show together. Only together. That's the deal." | Next, reveals step 1 |
-| 1:35 | 6 Detector | "Step two: one of you breaks the deal. Late at night. Alone. One more episode." | Next, reveals step 2 |
+| 1:35 | 6 Detector | "Step two: Tom breaks the deal. Late at night. Alone. One more episode." | Next, reveals step 2 |
 | 1:45 | 6 Detector | "Step three: FireStarter notices. It watches every profile on the Fire TV, so it knows exactly who watched ahead, when, and how many times. And it waits." **[T]** | Next, reveals step 3 |
 | 1:57 | 6 Detector | "Until the next time you're both on the sofa. Then, mid-episode, it tells your partner." | Next, the accusation pops up on the TV |
 | 2:05 | 6 Detector | (beat) "Now let's see that in action." | Next, reveals the line |
-| 2:10 | 7 Live | "Meet Anna and Mark. Together six years. Last fight: Tuesday. Unacceptable." | Next. Switcher moves the screen to the Fire TV |
-| 2:20 | TV | "Anna and Mark have a show they only watch together. Anna, press play." | Anna presses play |
+| 2:10 | 7 Live | "Meet Anna and Tom. Together six years. Last fight: Tuesday. Unacceptable." | Next. Switcher moves the screen to the Fire TV |
+| 2:20 | TV | "Anna and Tom have a show they only watch together. Anna, press play." | Anna presses play |
 | 2:28 | TV | (wait for it) | The detector fires on the TV |
 | 2:35 | TV | (read the accusation off the screen, slowly, deadpan) **[T] [E]** | Hold. Wait for the laugh |
-| 2:55 | TV | (to Mark) "Mark. Anything you want to say?" (Mark looks at the floor) "We'll give them a minute." **[E]** | |
-| 3:15 | 8 How | "Under the hood, we turned Fire TV's accessibility layer into a possession layer. The stick reads what's playing on every profile. DynamoDB keeps the receipts. Amazon Bedrock writes the accusation, personal and in real time." **[T] [I]** | Switcher moves back to the deck. Next |
+| 2:55 | TV | (to Tom) "Tom. Anything you want to say?" (Tom looks at the floor) "We'll give them a minute." **[E]** | |
+| 3:15 | 8 How | "Under the hood, we turned Fire TV's accessibility layer into a possession layer. The Fire TV Stick reads what's playing on every profile. AWS Lambda catches who watched ahead. And Amazon Bedrock writes the accusation, personal and in real time." **[T] [I]** | Switcher moves back to the deck. Next |
 | 3:35 | 8 How | "No cloud service was harmed. Several relationships were." **[E]** | |
 | 3:40 | 9 Season 2 | "That was season 1. Season 2 is in the writers' room. The Pause of Doom stops your show at the most divisive moment and makes you vote." **[C]** | Next, reveals card 1 |
 | 3:50 | 9 Season 2 | "Passive-aggressive subtitles take sides. Snitch mode puts your guilty pleasure at the front of Continue Watching, but only when guests are over." **[E]** | Next, then next, reveals cards 2 and 3 |
 | 4:00 | 9 Season 2 | "And the fight-o-meter escalates until you hit quota." | Next, reveals card 4 |
 | 4:05 | 10 Pricing | "Free gets you one fight a week, with ads between arguments. Pro is nine ninety-nine for unlimited fights." | Next |
-| 4:12 | 10 Pricing | "For families with in-laws, Enterprise comes with a dedicated account manager." (beat) "Your mother-in-law." **[E]** | Next on "Enterprise", reveals the card |
+| 4:12 | 10 Pricing | "For families with in-laws, Enterprise comes with a dedicated account manager." (beat) "Your mother-in-law." **[E]** | Next on "Enterprise", reveals the Enterprise column |
 | 4:20 | 11 Close | "FireStarter. Put the fire back in Fire TV. If you don't fight enough as a family, you need this." **[C]** | Next. The disclaimer plays by itself after 2 seconds |
 | 4:25 | 11 Close | (silent, straight face, while the disclaimer is read) | Press `D` if it didn't play |
 | 4:35 | 12 Artwork | "Thank you." | Next. The artwork stays up while the judges confer |
 
-**Optional judge moment.** At 2:55, instead of asking Mark, turn to the judges: "Jeff, Swami. You've worked together for years. Far too peacefully. Who watched ahead?" Decide in rehearsal whether it lands.
+**Optional judge moment.** At 2:55, instead of asking Tom, turn to the judges: "Jeff, Swami. You've worked together for years. Far too peacefully. Who watched ahead?" Decide in rehearsal whether it lands.
 
 **If you're running long,** cut the Season 2 lines to one sentence: "Season 2 adds the Pause of Doom, passive-aggressive subtitles, snitch mode and a fight-o-meter." The driver reveals all four cards in a row.
 
@@ -82,7 +82,7 @@ The driver triggers it again. If it stalls a second time, the presenter says "It
 
 ## Captions
 
-Every slide shows a TV caption, like "[unbearable contentment]" or "[Mark shifts uncomfortably]". Captions appear by themselves about a second after each slide, and some change when the driver reveals a step. Nobody reads them aloud. The presenter can glance at one now and then, deadpan, and leave a beat for the laugh. If they distract from the demo, the driver presses `C`.
+Every slide shows a TV caption, like "[unbearable contentment]" or "[Tom shifts uncomfortably]". Captions appear by themselves about a second after each slide, and some change when the driver reveals a step. Nobody reads them aloud. The presenter can glance at one now and then, deadpan, and leave a beat for the laugh. If they distract from the demo, the driver presses `C`.
 
 ## Before going on
 
@@ -90,7 +90,7 @@ Every slide shows a TV caption, like "[unbearable contentment]" or "[Mark shifts
 - [ ] Sofa names put in the deck on slides 3 and 7, and on slide 6 if the accusation names someone.
 - [ ] Polly disclaimer recorded with `presentation/make-disclaimer.sh`. Without it, the deck falls back to the browser voice.
 - [ ] The Fire TV is visible on the stream, through an HDMI capture card into the laptop or a switcher. Test the switch twice.
-- [ ] Mark's profile has the episode watched ahead, so the detector has something to catch.
+- [ ] Tom's profile has the episode watched ahead, so the detector has something to catch.
 - [ ] Warm-up run two minutes before going on, so the first Bedrock call isn't the slow one.
 - [ ] Fire TV paused at the right episode, with the screensaver and sleep timer off.
 - [ ] Spare batteries in the remote. Fire TV volume set for the room.
