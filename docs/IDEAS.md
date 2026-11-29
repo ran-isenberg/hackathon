@@ -70,19 +70,25 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 
 ### Remote Possession
 
-- Pitch: grandpa never let go of the remote. Now he lives in the Fire Stick, and he has opinions about what you watch.
-- Story: the ghost of a grumpy but loving grandpa lives in the Fire Stick and wants to educate his grandkid. The kid asks for what kids ask for. Grandpa says "no, no, no" and offers something educational instead. Soft humour: the joke is the grumpy grandpa, never his death.
+- Pitch: grandpa's ghost moved into the Fire Stick. His enemy is Alexa, who lets his granddaughter watch anything. His mission is to get the TV turned off. And Kiro built him.
+- One-liner for the stage: "Netflix measures hours watched. We measure hours outside."
+- Story: the ghost of a grumpy but loving grandpa lives in the Fire Stick. The kid asks Alexa for what kids ask for, Alexa obeys, and grandpa undoes it. Soft humour: the joke is the grumpy grandpa, never his death.
+- Why it is unconventional. As we added the education mission, the resolution and the negotiation, the idea drifted into an AI parental control that recommends educational content, which is the obvious use of a TV (filter and recommend). The technique stayed novel, but the idea lost its audacity (creativity down to about 3 of 5). Three twists bring it back without changing what we build:
+  1. The real antagonist is Alexa, not the kid. Grandpa thinks "this Alexa lady" is a bad influence ("Who is this young woman letting you watch that?"). Every time Alexa obeys, the ghost undoes it. An agent built with Kiro, from AWS, sabotaging Amazon's own assistant on Amazon's own device, pitched in front of AWS leaders. The kid is caught in the middle, which keeps it funny instead of annoying.
+  2. A TV whose mission is to be turned off. Every streaming app fights for your attention, this one fights to give it back. Its only metric is minutes not watched. "I'm going to play outside" stops being a sweet ending and becomes the product.
+  3. The ghost moves in. Beyond blocking, he settles into the TV: renames the device "Grandpa's TV", makes the system font huge because he can't see well, switches the language to his own. Real settings changed over ADB, so the TV visibly becomes his.
 - Team notes from the brainstorm:
   - Pure blocking is annoying, not entertaining. The kid gets angry and so does the audience. The conflict needs a resolution.
   - The device angle: not an app on the Fire Stick but an agent that controls the whole surface over ADB, like an agent driving a browser. Nobody expects Kiro inside a Fire Stick.
   - Grandpa needs a face on the TV: a "no, no, no" interface.
 - Arc of the demo:
+  0. Cold open: the TV is already his. The device is called "Grandpa's TV" and every menu is in huge letters.
   1. Request: the kid presses the mic button on the real remote and says "Alexa, play X-Men".
-  2. Veto: Alexa opens the results, and grandpa takes over the screen. "No, no, no. History Channel for you."
-  3. Negotiation: grandpa offers five educational shows on the TV, some real, some invented by the agent ("Rocks: The Director's Cut"). The kid rejects them and asks again.
+  2. Veto: Alexa opens the results, and grandpa takes over the screen. "Alexa again? Who is this young woman letting you watch that? No, no, no."
+  3. Negotiation: grandpa offers five shows on the TV, some real, some invented by the agent ("Rocks: The Director's Cut"). The kid rejects them and asks Alexa again, and grandpa undoes Alexa again.
   4. Compromise: grandpa finds the educational angle in what the kid wants ("X-Men? Fine. A documentary on genetic mutation.") and the agent actually finds and plays it on YouTube over ADB.
   5. Grandpa dozes off and snores. The kid sneaks a channel change. Grandpa wakes up: "I WAS WATCHING THAT!"
-  6. Resolution: the kid gives up. "Forget it, I'm going to play outside." Grandpa, satisfied, turns the TV off by itself. Mission accomplished.
+  6. Resolution: the kid gives up. "Forget it, I'm going to play outside." Grandpa, satisfied, turns the TV off by itself. The laptop shows the only metric that matters: "Minutes outside: 1".
   7. Twist: the ghost is Kiro. "And yes, he built this app."
 - Who is the kid: whoever holds the remote, next to the TV (Bluetooth reaches about 10 metres). If the TV is in the cube, a teammate plays the kid and the presenter narrates; if it is on stage, the presenter plays the kid. A phone page lets a judge be the kid too ("Werner, what do you want to watch?"). Fallback: an AI kid persona, so the demo can run by itself.
 - How it works:
@@ -91,6 +97,7 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
   - Phone page: push-to-talk or typed text, as a fallback for the remote and so a judge can play.
   - Grandpa's face: our web page, served by the Lambda, opened in the TV browser over ADB. It shows the "no, no, no", the five shows, and speaks with a Polly voice. The kid can pick a show with the D-pad.
   - Grandpa's hands: ADB tools to open YouTube, type the search, pick the result, go home, and turn the TV off.
+  - Moving in: ADB changes the device name, the system font scale and the language, and a one-command restore puts everything back after the demo.
   - Grandpa's eyes: screenshots to Claude with vision, to find the right result on screen and to see what the kid is doing.
   - Stage: the laptop shows the "ghost cam", what the TV shows plus what grandpa is thinking.
   - AWS: Bedrock (Claude with vision), Polly, Lambda and API Gateway, all essential to the experience.
@@ -107,11 +114,12 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
   | "WHAT?" | Grandpa is hard of hearing and turns the volume up: "WHAT DID YOU SAY?" | Volume keys over ADB, capped in the room | Very low |
   | Grandpa's memory | "Yesterday you asked for Cocomelon, today X-Men. We are making progress." | Session history | Low |
   | The judges as grandkids | "Werner Vogels? Ah, the cloud fellow. In my day clouds were for rain." | Judge context loaded before the pitch, always affectionate | Very low |
+  | Grandpa moves in | The device is renamed "Grandpa's TV", every menu is in huge letters, the language switches to his | Settings over ADB (check in the spike), plus a restore command | Low |
   | Grandpa's own show | One of the five options is "Grandpa's Channel: A History of the Remote Control, 1950 to 1987", slides generated on the spot and narrated by him | The web page and Polly | Medium |
 
-  Top three for the pitch: "I was watching that!" (the surest laugh, almost free), hijacking Alexa (the "how did they do that?" moment, worth the most in Technical Novelty) and the judges as grandkids.
+  Top three for the pitch: "I was watching that!" (the surest laugh, almost free), grandpa vs Alexa (the "how did they do that?" moment and the most audacious beat) and the judges as grandkids.
 - Build in layers, each one a working demo: (1) kid asks, grandpa vetoes and talks on the TV page; (2) five shows and the negotiation; (3) grandpa plays the compromise on YouTube over ADB; (4) the ending, TV off; (5) Alexa hijack and vision; (6) comedy bits, cheapest first. If only the first three work by 3:30 PM, there is still a pitch.
-- Risks: ADB on the venue network (hotspot fallback). Whether ADB can open a URL in the TV browser, turn the TV off and invert colours, and whether the Alexa results screen can be detected, all checked in the spike. Voice recognition in a loud room (the phone page also accepts typed text). Volume in the room. The Kiro twist only holds if the team really builds with Kiro.
+- Risks: ADB on the venue network (hotspot fallback). Whether ADB can open a URL in the TV browser, turn the TV off, invert colours and change the device name, font scale and language, and whether the Alexa results screen can be detected, all checked in the spike. Voice recognition in a loud room (the phone page also accepts typed text). Volume in the room. The Kiro twist only holds if the team really builds with Kiro.
 
 ### Remote Control Freaks
 
@@ -142,10 +150,10 @@ Earlier, predictable ideas: Infinite Cable, Previously on Hackathon, Haunted Fir
 1. On the TV: Settings, My Fire TV, About, press the device name 7 times. Then Developer Options, turn on ADB debugging.
 2. Put the TV and the laptop on the same network.
 3. `brew install android-platform-tools`, `adb connect <tv-ip>:5555`, take a screenshot, press buttons, and time a full screenshot, decide, press loop.
-4. For Remote Possession, also confirm over ADB: opening a URL in the TV browser, turning the TV off, inverting colours, and detecting the Alexa results screen (by focused app or screenshot).
+4. For Remote Possession, also confirm over ADB: opening a URL in the TV browser, turning the TV off, inverting colours, changing the device name, font scale and language and restoring them, and detecting the Alexa results screen (by focused app or screenshot).
 
 ## Choice
 
-Team decision: Remote Possession on the Fire TV, with the negotiation and the "go play outside" ending from the team brainstorm. Fallback if the vision loop is too slow: grandpa plays the compromise with a fixed YouTube search instead of reading the screen.
+Team decision: Remote Possession on the Fire TV, with the negotiation and the "go play outside" ending from the team brainstorm, and three twists to keep it unconventional: Alexa is the antagonist, the TV's mission is to be turned off, and the ghost moves into the device. Fallback if the vision loop is too slow: grandpa plays the compromise with a fixed YouTube search instead of reading the screen.
 
 Next step: the `spec` skill.
