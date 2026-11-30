@@ -238,6 +238,7 @@
       document.getElementById('screen-' + n).classList.toggle('active', n === name);
     });
     current = name;
+    console.log('[nav] -> ' + name);
     var fid = FOCUS[name];
     if (fid) { var el = document.getElementById(fid); if (el) el.focus(); }
     if (name === 'player') startClip(); else stopClip();
@@ -261,8 +262,10 @@
     });
     // text/plain + no-cors avoids a CORS preflight (the API has no OPTIONS route).
     try {
+      console.log('[events] POST ' + EVENTS_URL + ' body=' + body);
       fetch(EVENTS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body })
-        .catch(function () {});
+        .then(function () { console.log('[events] sent (no-cors, opaque response)'); })
+        .catch(function (e) { console.log('[events] failed: ' + e); });
     } catch (e) {}
   }
   function startClip() {
