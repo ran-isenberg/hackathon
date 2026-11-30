@@ -20,26 +20,29 @@ export const postWatchEvent = async (
     typeof AbortController !== 'undefined' ? new AbortController() : null;
   const timer = setTimeout(() => controller?.abort(), timeoutMs);
   try {
+    const body = JSON.stringify({
+      device_id: DEVICE_ID,
+      profile: PROFILE,
+      app: 'prime_video',
+      show: e.show,
+      season: e.season,
+      episode: e.episode,
+      ts: new Date().toISOString(),
+    });
+    console.log(`[events] POST ${EVENTS_URL} body=${body}`);
     const res = await fetch(EVENTS_URL, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        device_id: DEVICE_ID,
-        profile: PROFILE,
-        app: 'prime_video',
-        show: e.show,
-        season: e.season,
-        episode: e.episode,
-        ts: new Date().toISOString(),
-      }),
+      body,
       signal: controller?.signal,
     });
+    console.log(`[events] status=${res.status}`);
     if (!res.ok) {
       console.log(`[events] HTTP ${res.status}`);
       return null;
     }
     const json = (await res.json()) as EventResponse;
-    console.log(`[events] ok event_id=${json.event_id}`);
+    console.log(`[events] ok response=${JSON.stringify(json)}`);
     return json;
   } catch (err) {
     console.log(`[events] failed: ${String(err)}`);

@@ -4,6 +4,8 @@ import {FocusPressable} from './FocusPressable';
 import {navItems} from '../data/home';
 import {colors} from '../theme/colors';
 
+const GLOW_LAYERS = [1, 2, 3, 4, 5, 6, 7, 8];
+
 export const TopNav = () => (
   <View style={styles.bar}>
     <View style={styles.icons}>
@@ -17,7 +19,25 @@ export const TopNav = () => (
         </FocusPressable>
       ))}
     </View>
-    <Text style={styles.logo}>fire tv</Text>
+    <View style={styles.logoWrap}>
+      {/* Feathered dark glow: stacked translucent layers so no hard edge shows */}
+      {GLOW_LAYERS.map((i) => (
+        <View
+          key={i}
+          style={[
+            styles.glow,
+            {
+              left: -i * 7,
+              right: -i * 7,
+              top: -i * 4,
+              bottom: -i * 4,
+              borderRadius: 40,
+            },
+          ]}
+        />
+      ))}
+      <Text style={styles.logo}>fire tv</Text>
+    </View>
   </View>
 );
 
@@ -38,14 +58,11 @@ const styles = StyleSheet.create({
   },
   selected: {backgroundColor: colors.navFocus},
   glyph: {color: colors.text, fontSize: 18},
-  logo: {
-    color: colors.text,
-    fontSize: 18,
-    fontWeight: '700',
-    backgroundColor: 'rgba(6,8,13,0.6)',
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    borderRadius: 16,
-    overflow: 'hidden',
+  logoWrap: {paddingHorizontal: 14, paddingVertical: 4},
+  glow: {
+    position: 'absolute',
+    backgroundColor: 'rgb(6,8,13)',
+    opacity: 0.1,
   },
+  logo: {color: colors.text, fontSize: 18, fontWeight: '700'},
 });

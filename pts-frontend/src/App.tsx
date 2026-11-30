@@ -34,6 +34,7 @@ export const App = () => {
         duration: FADE_OUT_MS,
         useNativeDriver: true,
       }).start(() => {
+        console.log(`[nav] -> ${next}`);
         setScreen(next);
         Animated.timing(opacity, {
           toValue: 1,

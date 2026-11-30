@@ -15,3 +15,5 @@ generated
 
 # large source videos (not committed)
 assets-src/video/*.mov
+assets-src/video/
+.agents-report-player.md

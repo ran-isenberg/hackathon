@@ -6,6 +6,9 @@ const {getDefaultConfig, mergeConfig} = require('@react-native/metro-config');
   *
 + * @type {import('metro-config').MetroConfig}
   */
-const config = {};
+const defaults = getDefaultConfig(__dirname);
+const config = {
+  resolver: {assetExts: [...defaults.resolver.assetExts, 'mp4']},
+};
  
 module.exports = mergeConfig(getDefaultConfig(__dirname), config);

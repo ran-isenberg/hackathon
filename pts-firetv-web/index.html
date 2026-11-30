@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FireStarter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #06080d; overflow: hidden;
+    font-family: 'Amazon Ember', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #fff; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+    transform-origin: 0 0; overflow: hidden; background: #06080d; }
+  .screen { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+  .screen.active { opacity: 1; pointer-events: auto; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .f { outline: none; border: 4px solid transparent; transition: transform .15s ease, border-color .15s ease; cursor: pointer; }
+  .f:focus { border-color: #fff; transform: scale(1.07); z-index: 5; }
+  svg { width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* ---------- Home ---------- */
+  .nav { position: absolute; left: 60px; top: 40px; display: flex; gap: 28px; }
+  .nav .f { width: 72px; height: 72px; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+  .nav .sel { background: #3a3f4a; }
+  .ftlogo { position: absolute; right: 70px; top: 52px; font-size: 38px; font-weight: 700; padding: 6px 26px; border-radius: 30px; }
+  .ftlogo::before { content: ''; position: absolute; inset: 0; border-radius: 30px; z-index: -1;
+    background: rgba(6,8,13,.7); box-shadow: 0 0 40px 30px rgba(6,8,13,.55); }
+  .hero { position: absolute; left: 66px; top: 215px; }
+  .hero h1 { font-size: 76px; font-weight: 800; color: #e8b93c; letter-spacing: 1px; }
+  .badge { display: flex; align-items: center; margin-top: 22px; }
+  .badge .prime { color: #1aa7ff; font-size: 40px; font-weight: 800; }
+  .badge .sep { width: 2px; height: 48px; background: #b8bdc7; margin: 0 20px; }
+  .badge .t { font-size: 20px; font-weight: 700; line-height: 26px; }
+  .cta { display: inline-block; margin-top: 38px; background: #f4f4f4; color: #111; font-size: 28px; font-weight: 600; padding: 14px 46px; border-radius: 40px; }
+  .posters { position: absolute; left: 60px; top: 640px; display: flex; gap: 20px; }
+  .poster { position: relative; width: 320px; height: 180px; border-radius: 18px; overflow: hidden; flex: none; }
+  .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .poster .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, rgba(0,0,0,.75)); }
+  .poster span { position: absolute; left: 16px; bottom: 12px; right: 12px; font-size: 24px; font-weight: 800; }
+  .apps { position: absolute; left: 60px; top: 856px; display: flex; gap: 22px; }
+  .app { width: 168px; height: 96px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 25px; font-weight: 800; flex: none; }
+  .nf { color: #e50914; font-size: 30px; letter-spacing: 2px; display: flex; align-items: flex-end; }
+  .nf i { width: 8px; height: 8px; border-radius: 50%; background: #e50914; margin: 0 5px 5px 0; }
+
+  /* ---------- Prime ---------- */
+  .ptop { position: absolute; left: 32px; right: 32px; top: 14px; height: 150px; background: #161b25; border-radius: 16px; }
+  .prow { display: flex; align-items: center; height: 76px; padding: 0 16px; font-size: 22px; font-weight: 600; }
+  .prow .brand { font-weight: 800; margin-right: 30px; font-size: 24px; }
+  .prow .it { padding: 6px 14px; border-radius: 10px; margin-right: 6px; }
+  .prow .pr { color: #1aa7ff; font-weight: 800; font-size: 26px; margin: 0 12px 0 20px; }
+  .prow .av { margin-left: auto; width: 40px; height: 40px; border-radius: 50%; background: #3fa7d6; }
+  .tabs { display: flex; padding: 0 22px; font-size: 24px; font-weight: 700; color: #b8bdc7; }
+  .tabs div { padding: 6px 16px 10px; margin-right: 12px; }
+  .tabs .on { color: #fff; border-bottom: 4px solid #fff; }
+  .count { position: absolute; left: 50px; top: 184px; font-size: 22px; color: #b8bdc7; }
+  .grid { position: absolute; left: 32px; right: 32px; top: 226px; bottom: 0; overflow-y: auto; padding: 14px 20px 80px; display: flex; flex-wrap: wrap; align-content: flex-start; }
+  .grid::-webkit-scrollbar { display: none; }
+  .card { width: 540px; margin: 0 18px 30px 0; padding: 6px; border-radius: 20px; }
+  .card img { width: 100%; height: 292px; object-fit: cover; border-radius: 16px; display: block; }
+  .card h3 { font-size: 24px; margin-top: 14px; line-height: 30px; }
+  .card p { font-size: 20px; color: #b8bdc7; margin-top: 8px; line-height: 27px; height: 54px; overflow: hidden; }
+  .card .m { margin-top: 12px; font-size: 18px; color: #b8bdc7; display: flex; align-items: center; gap: 14px; }
+  .card .m b { background: #2a2f3a; padding: 1px 8px; border-radius: 6px; font-size: 16px; }
+
+  /* ---------- Detail ---------- */
+  .dl { position: absolute; left: 60px; top: 88px; width: 590px; }
+  .dl .pr { color: #1aa7ff; font-size: 40px; font-weight: 800; }
+  .dl h1 { font-size: 66px; font-weight: 700; margin-top: 6px; }
+  .ico { display: flex; gap: 20px; margin-top: 100px; }
+  .ico .f { width: 66px; height: 66px; border-radius: 50%; border-color: #9aa0aa; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .ico .f:focus { border-color: #fff; }
+  .btn { display: block; margin-top: 22px; height: 74px; border-radius: 12px; font-size: 28px; font-weight: 700; line-height: 66px; padding-left: 30px; background: rgba(90,96,108,.78); }
+  .btn.play { background: #f4f4f4; color: #111; margin-top: 26px; }
+  .dl .small { font-size: 19px; margin-top: 18px; }
+  .dl .dim { font-size: 16px; color: #b8bdc7; margin-top: 4px; }
+  .dl .redeem { font-size: 19px; text-decoration: underline; margin-top: 22px; }
+  .season { display: inline-block; margin-top: 18px; background: rgba(90,96,108,.78); padding: 12px 26px; border-radius: 12px; font-size: 25px; font-weight: 700; }
+  .dr { position: absolute; left: 700px; top: 590px; width: 1120px; }
+  .dr .aw { color: #3ddc97; font-size: 21px; font-weight: 700; }
+  .dr .ds { font-size: 25px; line-height: 36px; margin-top: 14px; }
+  .dr .mt { font-size: 20px; color: #b8bdc7; margin-top: 16px; }
+  .dr .tv { display: inline-block; margin-top: 14px; background: #2a2f3a; font-size: 17px; font-weight: 700; padding: 2px 10px; border-radius: 6px; color: #b8bdc7; }
+  .dtabs { position: absolute; left: 60px; bottom: 18px; display: flex; gap: 44px; font-size: 24px; font-weight: 700; color: #b8bdc7; }
+  .dtabs .on { color: #fff; }
+
+  /* ---------- Player ---------- */
+  #screen-player { background: #000; }
+  #screen-player img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. HOME -->
+  <section class="screen active" id="screen-home">
+    <img class="bg" src="img/home_bg.jpg" alt="">
+    <div class="nav" id="homenav"></div>
+    <div class="ftlogo">fire tv</div>
+    <div class="hero">
+      <h1>Road to re:Invent</h1>
+      <div class="badge"><span class="prime">prime</span><span class="sep"></span>
+        <span class="t">Season TWO<br>Watch PURPLE Team WIN</span></div>
+      <div class="cta f" tabindex="0">Learn more</div>
+    </div>
+    <div class="posters" id="posters"></div>
+    <div class="apps" id="apps"></div>
+  </section>
+
+  <!-- 2. PRIME EPISODES -->
+  <section class="screen" id="screen-prime">
+    <div class="ptop">
+      <div class="prow"><span class="brand">prime video</span>
+        <span class="it">Home</span><span class="it">Movies</span><span class="it">TV shows</span>
+        <span class="it">Sports</span><span class="it">News</span><span class="it">Live TV</span>
+        <span class="pr">prime</span><span class="it">Subscriptions</span><span class="it">Store</span>
+        <span class="av"></span></div>
+      <div class="tabs"><div class="on">Episodes</div><div>Related</div><div>Details</div><div>Explore &amp; Shop</div></div>
+    </div>
+    <div class="count">7 episodes</div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 3. SERIES DETAIL -->
+  <section class="screen" id="screen-detail">
+    <img class="bg" src="img/detail_bg.jpg" alt="">
+    <div class="dl">
+      <div class="pr">prime</div>
+      <h1>Downton Abbey</h1>
+      <div class="ico">
+        <div class="f" tabindex="0">+</div><div class="f" tabindex="0">&#9650;</div>
+        <div class="f" tabindex="0">&#9660;</div><div class="f" tabindex="0">&#10150;</div>
+        <div class="f" tabindex="0">&#8595;</div>
+      </div>
+      <div class="btn play f" id="playbtn" tabindex="0">&#9654;&nbsp; Play S1 E1</div>
+      <div class="btn f" tabindex="0">Go ad free</div>
+      <div class="btn f" tabindex="0">More ways to watch</div>
+      <div class="small">&#9679; Included with Prime</div>
+      <div class="dim">Terms apply</div>
+      <div class="redeem">Redeem a gift card or promotion code</div>
+      <div class="season f" tabindex="0">Season 1 &#8964;</div>
+    </div>
+    <div class="dr">
+      <div class="aw">15x Emmy-winner starring Hugh Bonneville, dry wit included</div>
+      <div class="ds">After a tragedy at sea claims the life of the presumed heir, Lord Crawley is faced with the possibility that the house he's loved his whole life might someday belong to a distant cousin he's never met. Will the fate of Downton and its family be resolved?</div>
+      <div class="mt">Drama &bull; Historical &bull; Melodramatic &nbsp; IMDb 8.7/10 &nbsp; 2011 &nbsp; 6 seasons</div>
+      <div class="mt">Cast: Huge Bonneville, Michelle Dockery, Maggie Smith</div>
+      <div class="tv">TV-14</div>
+    </div>
+    <div class="dtabs"><span class="on">Episodes</span><span>Related</span><span>Details</span><span>Explore &amp; Shop</span></div>
+  </section>
+
+  <!-- 4. PLAYER (full-screen clip) -->
+  <section class="screen" id="screen-player">
+    <img id="clip" alt="">
+  </section>
+</div>
+
+<script>
+(function () {
+  // ---- scale the 1920x1080 stage to the viewport ----
+  var stage = document.getElementById('stage');
+  function fit() {
+    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'scale(' + s + ')';
+    stage.style.left = Math.max(0, (window.innerWidth - 1920 * s) / 2) + 'px';
+    stage.style.top = Math.max(0, (window.innerHeight - 1080 * s) / 2) + 'px';
+  }
+  window.addEventListener('resize', fit); fit();
+
+  // ---- data ----
+  var icons = [
+    '<path d="M6 9h28M6 20h28M6 31h28"/>',
+    '<circle cx="18" cy="18" r="9"/><path d="M25 25l9 9"/>',
+    '<path d="M6 20L20 7l14 13v14H24V24H16v10H6z"/>',
+    '<rect x="8" y="8" width="24" height="24" rx="4"/><rect x="16" y="16" width="8" height="8"/>',
+    '<path d="M14 9l18 11-18 11z"/>',
+    '<circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="6"/>',
+    '<rect x="7" y="8" width="26" height="24" rx="2"/><path d="M7 16h26M7 24h26"/>',
+    '<rect x="7" y="9" width="26" height="22" rx="2"/><path d="M20 9v22"/>'
+  ];
+  var posters = [
+    ['CINDERFALL', 'poster1'], ['TURBO LAP: THE MOVIE', 'poster2'], ['DARK HOUND', 'poster3'],
+    ['THE WARD', 'poster4'], ['ALL HIS FAULT', 'poster5'], ['HIGHWAY 9', 'poster6']
+  ];
+  var apps = [
+    ['NETFLIX', '#141414', '#e50914', 'netflix'], ['prime vedio', '#1a98ff', '#fff', 'prime'],
+    ['UTube', '#f1f1f1', '#cc0000'], ['Dizzy+', '#0b2a4a', '#fff'], ['tubo', '#3a1c71', '#fff'],
+    ['pear tv', '#0a0a0a', '#fff'], ['Parakeet+', '#1e5bff', '#fff'], ['hullo', '#0a0a0a', '#1ce783'],
+    ['STARS', '#0a0a0a', '#fff']
+  ];
+  var eps = [
+    ['1. Downton Abbey: Original UK Version<br>Episode 1', "The lives of the Crawley family and Downton Abbey's servants are changed for ever when the heir to the estate is lost at sea.", '1 h 8 min', 'Jan 8, 2011'],
+    ['2. Downton Abbey: Original UK Version<br>Episode 2', 'Everyone is anxious at the arrival of Matthew Crawley, the heir presumptive.', '50min', 'Jan 8, 2011'],
+    ['3. Downton Abbey: Original UK Version<br>Episode 3', "Cora's attempts at matchmaking and dashed when Mary is smitten not by intended target.", '50min', 'Jan 15, 2011'],
+    ['4. Downton Abbey: Original UK Version<br>Episode 4', 'The Dowager hears a rumor about the cousin and decides to investigate it herself, with tea and a sharp tongue.', '50min', 'Jan 22, 2011'],
+    ['5. Downton Abbey: Original UK Version<br>Episode 5', 'A village flower show turns into a rivalry between the abbey and the neighbors. A prize cabbage goes missing.', '50min', 'Jan 29, 2011'],
+    ['6. Downton Abbey: Original UK Version<br>Episode 6', 'A letter arrives for the new footman. Downstairs, everyone has a theory about who sent it and why.', '50min', 'Feb 5, 2011'],
+    ['7. Downton Abbey: Original UK Version<br>Episode 7', 'The season ends at a grand dinner. The cousin makes an announcement, and the heir finally walks through the door.', '1 h 30 min', 'Feb 12, 2011']
+  ];
+
+  // ---- build DOM ----
+  var nav = document.getElementById('homenav');
+  icons.forEach(function (p, i) {
+    var d = document.createElement('div');
+    d.className = 'f' + (i === 2 ? ' sel' : ''); d.tabIndex = 0;
+    d.innerHTML = '<svg viewBox="0 0 40 40">' + p + '</svg>';
+    nav.appendChild(d);
+  });
+  var pw = document.getElementById('posters');
+  posters.forEach(function (p) {
+    var d = document.createElement('div'); d.className = 'poster f'; d.tabIndex = 0;
+    d.innerHTML = '<img src="img/' + p[1] + '.jpg" alt=""><div class="shade"></div><span>' + p[0] + '</span>';
+    pw.appendChild(d);
+  });
+  var aw = document.getElementById('apps');
+  apps.forEach(function (a) {
+    var d = document.createElement('div'); d.className = 'app f'; d.tabIndex = 0;
+    d.style.background = a[1]; d.style.color = a[2];
+    d.innerHTML = a[3] === 'netflix' ? '<span class="nf"><i></i>NETFLIX</span>' : a[0];
+    if (a[3] === 'prime') d.id = 'primeTile';
+    aw.appendChild(d);
+  });
+  var grid = document.getElementById('grid');
+  eps.forEach(function (e, i) {
+    var d = document.createElement('div'); d.className = 'card f'; d.tabIndex = 0;
+    if (i === 0) d.id = 'ep1';
+    d.innerHTML = '<img src="img/ep' + (i + 1) + '.jpg" alt=""><h3>' + e[0] + '</h3><p>' + e[1] +
+      '</p><div class="m"><b>TV-14</b><span>' + e[2] + '</span><span>' + e[3] + '</span></div>';
+    grid.appendChild(d);
+  });
+
+  // ---- navigation with fade ----
+  var current = 'home';
+  var PARENT = { home: null, prime: 'home', detail: 'prime', player: 'detail' };
+  var FOCUS = { home: 'primeTile', prime: 'ep1', detail: 'playbtn', player: null };
+  var busy = false;
+  function show(name) {
+    ['home', 'prime', 'detail', 'player'].forEach(function (n) {
+      document.getElementById('screen-' + n).classList.toggle('active', n === name);
+    });
+    current = name;
+    var fid = FOCUS[name];
+    if (fid) { var el = document.getElementById(fid); if (el) el.focus(); }
+    if (name === 'player') startClip(); else stopClip();
+  }
+  function go(name) {
+    if (busy || name === current) return;
+    busy = true;
+    stage.style.transition = 'opacity .25s ease'; stage.style.opacity = 0;
+    setTimeout(function () {
+      show(name); stage.style.opacity = 1;
+      setTimeout(function () { busy = false; }, 300);
+    }, 260);
+  }
+
+  // ---- player: full-screen clip + watch event ----
+  var EVENTS_URL = 'https://cs0ya6k6f1.execute-api.us-east-1.amazonaws.com/events';
+  function postEvent() {
+    var body = JSON.stringify({
+      device_id: 'firestick-living-room', profile: 'Family', app: 'prime_video',
+      show: 'Downton Abbey', season: 1, episode: 1, ts: new Date().toISOString()
+    });
+    // text/plain + no-cors avoids a CORS preflight (the API has no OPTIONS route).
+    try {
+      fetch(EVENTS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: body })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  function startClip() {
+    var c = document.getElementById('clip');
+    c.src = 'img/firestick-overlay.gif?' + Date.now(); // restart the GIF from frame 1
+    postEvent();
+  }
+  function stopClip() { document.getElementById('clip').removeAttribute('src'); }
+
+  // ---- click / OK wiring ----
+  document.getElementById('primeTile').addEventListener('click', function () { go('prime'); });
+  document.getElementById('ep1').addEventListener('click', function () { go('detail'); });
+  document.getElementById('playbtn').addEventListener('click', function () { go('player'); });
+
+  // D-pad spatial navigation inside the active screen
+  var DIRS = { 37: 'l', 38: 'u', 39: 'r', 40: 'd' };
+  function moveFocus(dir) {
+    var scr = document.getElementById('screen-' + current);
+    var items = Array.prototype.slice.call(scr.querySelectorAll('.f'));
+    var cur = document.activeElement;
+    if (!cur || items.indexOf(cur) < 0) { if (items[0]) items[0].focus(); return; }
+    var a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+    var best = null, bestScore = Infinity;
+    items.forEach(function (el) {
+      if (el === cur) return;
+      var b = el.getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
+      var dx = bx - ax, dy = by - ay, main, cross;
+      if (dir === 'l') { main = -dx; cross = dy; } else if (dir === 'r') { main = dx; cross = dy; }
+      else if (dir === 'u') { main = -dy; cross = dx; } else { main = dy; cross = dx; }
+      if (main <= 2) return;
+      var score = main + Math.abs(cross) * 2.5;
+      if (score < bestScore) { bestScore = score; best = el; }
+    });
+    if (best) best.focus();
+  }
+
+  // OK/Enter on any focused element => click it
+  document.addEventListener('keydown', function (e) {
+    if (DIRS[e.keyCode]) { moveFocus(DIRS[e.keyCode]); e.preventDefault(); return; }
+    if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 23) {
+      var t = document.activeElement; if (t && t.click) { t.click(); e.preventDefault(); }
+    } else if (e.key === 'Escape' || e.key === 'Backspace' || e.keyCode === 4) {
+      if (window.__back()) e.preventDefault();
+    }
+  });
+  // Used by the Android wrapper's Back button. Returns true if handled.
+  window.__back = function () {
+    var p = PARENT[current];
+    if (!p) return false;
+    go(p); return true;
+  };
+  document.addEventListener('focusin', function (e) {
+    if (e.target.scrollIntoView) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+  show('home');
+})();
+</script>
+</body>
+</html>

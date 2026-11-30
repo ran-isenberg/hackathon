@@ -3,6 +3,20 @@ import {render, fireEvent, waitFor} from '@testing-library/react-native';
 import * as React from 'react';
 import {App} from '../src/App';
 
+jest.mock('@amazon-devices/react-native-w3cmedia', () => {
+  const React = require('react');
+  const {View} = require('react-native');
+  class VideoPlayer {
+    autoplay = false;
+    src = '';
+    initialize = jest.fn().mockResolvedValue(undefined);
+    deinitialize = jest.fn().mockResolvedValue(undefined);
+    pause = jest.fn();
+    addEventListener = jest.fn();
+  }
+  return {VideoPlayer, KeplerVideoView: () => React.createElement(View)};
+});
+
 beforeEach(() => {
   (globalThis as any).fetch = jest.fn().mockResolvedValue({
     ok: true,
