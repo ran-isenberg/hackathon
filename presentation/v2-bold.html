@@ -312,7 +312,27 @@
         color: #fff;
       }
 
+      /* === SCENE PHOTOS: a full-bleed still behind the slide, shaded for legibility === */
+      .bg-photo {
+        position: absolute;
+        inset: 0;
+        background: var(--img) var(--pos, center) / cover no-repeat;
+      }
+      .bg-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--shade, rgb(13 10 18 / 0.7));
+      }
+      .thumb .ph.img {
+        background: var(--img) var(--pos, center 35%) / var(--zoom, cover) no-repeat;
+      }
+
       /* === 1 and 12: WHO'S WATCHING === */
+      .s-who > :not(.bg-photo) {
+        position: relative;
+        z-index: 1;
+      }
       .s-who {
         display: flex;
         flex-direction: column;
@@ -966,8 +986,55 @@
         margin-left: -3px;
         background: var(--cream);
         transform-origin: bottom center;
-        transform: rotate(52deg);
+        transform: rotate(68deg);
         border-radius: 3px;
+      }
+      /* Fight-o-meter over a dimmed still, with a scoreboard reading */
+      .thumb .ph.dim::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(0 0 0 / 0.6);
+      }
+      .meter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .meter .gauge-wrap {
+        margin-top: 0;
+      }
+      .reading {
+        margin-top: 16px;
+        font-size: 28px;
+        font-weight: 800;
+        text-shadow: 0 2px 10px rgb(0 0 0 / 0.6);
+      }
+      .reading b {
+        color: var(--flare);
+      }
+      /* Video slide: the whole frame, letterboxed on black */
+      .s-video {
+        background: #000;
+      }
+      .s-video video {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+        max-width: none;
+        max-height: none;
+        object-fit: contain;
+      }
+      /* Opening artwork, full bleed */
+      .s-art {
+        background: #000;
+      }
+      .s-art .art {
+        width: 1920px;
+        height: 1080px;
+        max-width: none;
+        max-height: none;
+        object-fit: cover;
       }
 
       /* === 10: PRICING (add the channel) === */
@@ -1157,16 +1224,9 @@
           <span data-sec="plans">Plans</span>
         </nav>
 
-        <!-- 1: Who's watching? FireStarter adds itself -->
-        <section class="slide s-who" aria-label="Who's watching?" data-chrome="off" data-enter="possess">
-          <h2>Who's watching?</h2>
-          <div class="profiles">
-            <div class="profile"><div class="avatar av-anna focus">A</div><p>Anna</p></div>
-            <div class="profile"><div class="avatar av-tom">T</div><p>Tom</p></div>
-            <div class="profile"><div class="avatar av-family">F</div><p>Family</p></div>
-            <div class="profile add-slot"><div class="avatar add">+</div><p>Add profile</p></div>
-            <div class="profile fire-slot"><div class="avatar av-fire" aria-label="FireStarter"></div><p>FireStarter</p></div>
-          </div>
+        <!-- 1: The FireStarter artwork, on screen while the team walks on -->
+        <section class="slide s-art" aria-label="FireStarter artwork" data-chrome="off">
+          <img class="art" src="logo.jpeg" alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV." />
         </section>
 
         <!-- 2: Title -->
@@ -1184,6 +1244,7 @@
 
         <!-- 3: The problem: the couple is a screensaver -->
         <section class="slide s-problem" aria-label="The problem" data-sec="problem">
+          <div class="bg-photo" style="--img: url(assets/photos/couple-together.jpg); --pos: center 40%; --shade: linear-gradient(rgb(7 5 10 / 0.3), rgb(7 5 10 / 0.85) 80%)" aria-hidden="true"></div>
           <div class="dvd" aria-hidden="true">Anna ♥ Tom</div>
           <h2 class="display">Couples are<br />too happy.</h2>
           <div class="card notice" data-step>
@@ -1212,6 +1273,7 @@
 
         <!-- 5: FireStarter lives in your Fire TV Stick -->
         <section class="slide s-intro" aria-label="Introducing FireStarter" data-sec="product" data-enter="countdown">
+          <div class="bg-photo" style="--img: url(assets/photos/firetv-hand.jpg); --pos: 70% center; --shade: linear-gradient(90deg, rgb(13 10 18 / 0.95) 30%, rgb(13 10 18 / 0.35))" aria-hidden="true"></div>
           <h2 class="display rise">FireStarter lives in your Fire TV Stick.</h2>
           <p class="sub">An evil AI with a weekly fight quota for your household.</p>
           <div class="dialog" role="img" aria-label="TV dialog: Are you still happy together? FireStarter chooses Not for long.">
@@ -1232,7 +1294,7 @@
           <h2 class="title">Amazon Prime Cheating Detector</h2>
           <div class="eps">
             <article>
-              <div class="thumb duo"><div class="ph p-1"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 30%"></div>
                 <span class="badge" data-step data-group="together" data-caption="[they promised: only together]"><i class="avatar av-anna">A</i><i class="avatar av-tom">T</i>Together</span>
                 <div class="bar-ep"><i></i></div>
               </div>
@@ -1240,7 +1302,7 @@
               <p class="ep-text">Anna and Tom agree to watch it only together.</p>
             </article>
             <article>
-              <div class="thumb duo"><div class="ph p-2"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg); --zoom: 190% auto; --pos: 48% 42%"></div>
                 <span class="badge" data-step data-group="together"><i class="avatar av-anna">A</i><i class="avatar av-tom">T</i>Together</span>
                 <div class="bar-ep"><i></i></div>
               </div>
@@ -1248,7 +1310,7 @@
               <p class="ep-text">They keep the promise. For one episode.</p>
             </article>
             <article>
-              <div class="thumb night">
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/tom-alone.jpg); --pos: center 40%"></div>
                 <span class="clock">11:41 PM</span>
                 <span class="badge alone" data-step data-caption="[Tom · 11:41 pm · alone]"><i class="avatar av-tom">T</i>Alone · 2×</span>
                 <div class="bar-ep"><i></i></div>
@@ -1257,7 +1319,7 @@
               <p class="ep-text">Tom watches it alone at 11:41 pm. Then again.</p>
             </article>
             <article>
-              <div class="thumb duo"><div class="ph p-all"></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 40%"></div>
                 <span class="badge noted" data-step data-caption="[FireStarter takes notes]"><i class="avatar av-fire"></i>FireStarter saw that</span>
                 <div class="bar-ep"><i style="--w: 0%"></i></div>
               </div>
@@ -1266,6 +1328,11 @@
             </article>
           </div>
           <p class="in-action" data-step>Now let's see that in action.</p>
+        </section>
+
+        <!-- Video, plays when the slide appears -->
+        <section class="slide s-video" aria-label="Video" data-chrome="off" data-enter="video">
+          <video src="../demo.mp4" preload="auto" playsinline></video>
         </section>
 
         <!-- 7: Live -->
@@ -1284,7 +1351,7 @@
           <img
             class="arch-img"
             src="assets/architecture.png"
-            alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, AWS Lambda, the FireStarter agent on Amazon Bedrock AgentCore Runtime, Claude vision on Amazon Bedrock, AgentCore Memory and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation."
+            alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, the FireStarter AWS Lambda, Claude on Amazon Bedrock and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation."
           />
         </section>
 
@@ -1294,31 +1361,31 @@
           <p class="picker"><b>Season 1 ▾</b> 5 episodes</p>
           <div class="ep-row">
             <article>
-              <div class="thumb duo"><div class="ph p-all"></div><div class="bar-ep"><i></i></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-busted.jpg)"></div><div class="bar-ep"><i></i></div></div>
               <p class="ep-title">1. The Cheating Detector</p>
               <p class="ep-text">Catches whoever watched ahead and tells the sofa. Mid-episode.</p>
               <p class="meta"><span class="rating">TV-MA</span>Watched</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-2"></div><div class="art-pause"><i></i><i></i></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-vote.jpg); --pos: center 30%"></div><div class="art-pause"><i></i><i></i></div></div>
               <p class="ep-title">2. The Pause of Doom</p>
               <p class="ep-text">Stops your show at the most divisive moment. You vote. Were they on a break?</p>
               <p class="meta"><span class="rating">TV-MA</span>10 sec to vote</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-1"></div><p class="art-cc">She's right. He never listens.</p></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/couple-together.jpg)"></div><p class="art-cc">She's right. He never listens.</p></div>
               <p class="ep-title">3. Passive-Aggressive Subtitles</p>
               <p class="ep-text">The captions take sides.</p>
               <p class="meta"><span class="rating">TV-MA</span>Every line</p>
             </article>
             <article data-step>
-              <div class="thumb duo"><div class="ph p-3"></div><div class="art-tile"><div></div><p>Love Island, ep. 34</p></div></div>
+              <div class="thumb"><div class="ph img" style="--img: url(assets/photos/guests-snitch.jpg); --pos: center 40%"></div></div>
               <p class="ep-title">4. Snitch Mode</p>
               <p class="ep-text">Guests over? Your guilty pleasure goes first in Continue Watching.</p>
               <p class="meta"><span class="rating">TV-MA</span>Guests only</p>
             </article>
             <article data-step>
-              <div class="thumb night"><div class="gauge-wrap"><div class="gauge"></div><i class="needle"></i></div></div>
+              <div class="thumb"><div class="ph img dim" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 40%"></div><div class="meter"><div class="gauge-wrap"><div class="gauge"></div><i class="needle"></i></div><p class="reading"><b>2</b> of 7 fights · Thursday</p></div></div>
               <p class="ep-title">5. The Fight-o-meter</p>
               <p class="ep-text">Behind on quota by Thursday? It escalates.</p>
               <p class="meta"><span class="rating">TV-MA</span>7 a week</p>
@@ -1355,6 +1422,7 @@
 
         <!-- 12: Every profile is FireStarter now -->
         <section class="slide s-who s-thanks" aria-label="Thank you" data-chrome="off">
+          <div class="bg-photo" style="--img: url(assets/photos/cover.jpg); --shade: linear-gradient(rgb(13 10 18 / 0.55), rgb(13 10 18 / 0.85))" aria-hidden="true"></div>
           <h2>Who's watching?</h2>
           <div class="profiles">
             <div class="profile"><div class="avatar av-fire"></div><p>FireStarter</p></div>
@@ -1422,6 +1490,11 @@
       /* === SLIDE HOOKS === */
       let possessTimer;
       const onEnter = {
+        video: () => {
+          const video = slides[current].querySelector("video");
+          video.currentTime = 0;
+          video.play().catch(() => {});
+        },
         countdown: startCountdown,
         disclaimer: () => {
           disclaimerTimeout = setTimeout(playDisclaimer, 1800);
@@ -1434,6 +1507,7 @@
         },
       };
       function leaveAll() {
+        document.querySelectorAll(".s-video video").forEach((video) => video.pause());
         stopDisclaimer();
         clearInterval(countdownTimer);
         clearTimeout(possessTimer);

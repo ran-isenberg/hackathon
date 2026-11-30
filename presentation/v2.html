@@ -71,27 +71,6 @@
         visibility: visible;
         transition: opacity 0.25s ease;
       }
-      /* Video slide: the whole frame, letterboxed on black */
-      .s-video {
-        padding: 0;
-        background: #000;
-      }
-      .s-video video {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
-      /* Artwork slide: the image fills the screen */
-      .s-art {
-        padding: 0;
-        background: #000;
-      }
-      .s-art img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
 
       /* ---------- Type: TV UI is normal width; wide type is only the name ---------- */
       .name {
@@ -743,6 +722,24 @@
           radial-gradient(ellipse 70% 90% at 80% 20%, rgb(86 120 255 / 0.35), transparent 70%),
           #07060a;
       }
+      .ep-thumb.ph-img {
+        background: var(--img) var(--pos, center 35%) / var(--zoom, cover) no-repeat;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        background: var(--img) var(--pos, center) / cover no-repeat;
+      }
+      .scene::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--shade, rgb(12 10 16 / 0.7));
+      }
+      .s-who > :not(.scene) {
+        position: relative;
+        z-index: 1;
+      }
       .ep-thumb::before {
         content: "";
         position: absolute;
@@ -1133,8 +1130,50 @@
         margin-left: -2px;
         background: var(--text-on-dark);
         transform-origin: bottom center;
-        transform: rotate(52deg);
+        transform: rotate(68deg);
         border-radius: 2px;
+      }
+      /* Fight-o-meter over a dimmed still, with a scoreboard reading */
+      .ep-thumb.dim::before {
+        background: rgb(0 0 0 / 0.6);
+      }
+      .meter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .meter .gauge-wrap {
+        margin-top: 0;
+      }
+      .reading {
+        margin-top: 10px;
+        font-size: 18px;
+        font-weight: 800;
+        text-shadow: 0 2px 8px rgb(0 0 0 / 0.6);
+      }
+      .reading b {
+        color: var(--alert);
+      }
+      /* Video slide: the whole frame, letterboxed on black */
+      .s-video {
+        padding: 0;
+        background: #000;
+      }
+      .s-video video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      /* Opening artwork, full bleed */
+      .s-art {
+        padding: 0;
+        background: #000;
+      }
+      .s-art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
 
       /* ---------- 7: Live ---------- */
@@ -1413,7 +1452,7 @@
   </head>
   <body>
     <main class="deck" id="deck">
-      <!-- 1: Walk-on artwork -->
+      <!-- 1: The FireStarter artwork, on screen while the team walks on -->
       <section class="slide s-art" aria-label="FireStarter artwork" data-bug="off">
         <img src="logo.jpeg" alt="FireStarter: an evil Fire TV Stick holding a torch next to a couple on a sofa. Put the fire back in Fire TV." />
       </section>
@@ -1457,6 +1496,7 @@
 
       <!-- 3: The couple is a screensaver -->
       <section class="slide s-saver" aria-label="The problem">
+        <div class="scene" style="--img: url(assets/photos/couple-together.jpg); --pos: center 40%; --shade: linear-gradient(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.85) 80%)" aria-hidden="true"></div>
         <div class="dvd" aria-hidden="true">Anna ♥ Tom</div>
         <h2 class="h">Couples are too happy.</h2>
         <div class="toast" data-step>
@@ -1470,7 +1510,7 @@
 
       <!-- 4: X-Ray trivia over a paused episode -->
       <section class="slide s-xray" aria-label="The research" data-caption="[peer review pending]">
-        <div class="frame" aria-hidden="true"></div>
+        <div class="frame" style="background: url(assets/photos/couple-busted.jpg) center 40% / cover" aria-hidden="true"></div>
         <div class="xray">
           <div class="xray-tabs"><span class="on">X-Ray</span><span>Cast</span><span>Trivia</span></div>
           <h2 class="h">Fights about TV, per couple, per week</h2>
@@ -1486,7 +1526,7 @@
 
       <!-- 5: Are you still happy together? -->
       <section class="slide s-still" aria-label="Introducing FireStarter" data-enter="countdown">
-        <div class="frame" aria-hidden="true"></div>
+        <div class="frame" style="background: url(assets/photos/couple-together.jpg) center 40% / cover" aria-hidden="true"></div>
         <div>
           <h2 class="h">FireStarter lives in your Fire TV Stick.</h2>
           <p class="sub">An evil AI with a weekly fight quota for your household.</p>
@@ -1513,7 +1553,7 @@
         <div class="tabs"><span class="on">Episodes</span><span>Related</span><span>Details</span></div>
         <div class="episodes">
           <article>
-            <div class="ep-thumb th-1">
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 30%">
               <span class="watched" data-step data-group="together" data-caption="[they promised: only together]"><i class="avatar av-anna">A</i><i class="avatar av-mark">T</i>Together</span>
               <div class="ep-bar"><i></i></div>
             </div>
@@ -1521,7 +1561,7 @@
             <p class="ep-text">Anna and Tom agree to watch it only together.</p>
           </article>
           <article>
-            <div class="ep-thumb th-2">
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-together.jpg); --zoom: 190% auto; --pos: 48% 42%">
               <span class="watched" data-step data-group="together"><i class="avatar av-anna">A</i><i class="avatar av-mark">T</i>Together</span>
               <div class="ep-bar"><i></i></div>
             </div>
@@ -1529,7 +1569,7 @@
             <p class="ep-text">They keep the promise. For one episode.</p>
           </article>
           <article>
-            <div class="ep-thumb th-night">
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/tom-alone.jpg); --pos: center 40%">
               <span class="clock">11:41 PM</span>
               <span class="watched alone" data-step data-caption="[Tom · 11:41 pm · alone]"><i class="avatar av-mark">T</i>Alone · 2×</span>
               <div class="ep-bar"><i></i></div>
@@ -1538,7 +1578,7 @@
             <p class="ep-text">Tom watches it alone at 11:41 pm. Then again.</p>
           </article>
           <article>
-            <div class="ep-thumb th-4">
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 40%">
               <span class="watched noted" data-step data-caption="[FireStarter takes notes]"><i class="avatar av-fire"></i>FireStarter saw that</span>
               <div class="ep-bar"><i style="--w: 0%"></i></div>
             </div>
@@ -1549,11 +1589,12 @@
         <p class="in-action yolk" data-step>Now let's see that in action.</p>
       </section>
 
-      <!-- 7: Video, plays when the slide appears -->
+      <!-- 7: Live -->
+      <!-- Video, plays when the slide appears -->
       <section class="slide s-video" aria-label="Video" data-bug="off" data-enter="video">
-        <video src="assets/video.mov" preload="auto" playsinline></video>
+        <video src="../demo.mp4" preload="auto" playsinline></video>
       </section>
-      <!-- 8: Live -->
+
       <section class="slide s-live" aria-label="Live demo" data-caption="[nervous laughter from the sofa]">
         <p class="live-bug"><i></i>LIVE <em>Amazon Prime Cheating Detector</em></p>
         <h2 class="name eyes">Eyes on<br />the TV.</h2>
@@ -1563,7 +1604,7 @@
         </div>
       </section>
 
-      <!-- 9: How it works, as the Details tab -->
+      <!-- 8: How it works, as the Details tab -->
       <section class="slide s-details" aria-label="How it works">
         <div class="page-head">
           <h2 class="h">FireStarter</h2>
@@ -1571,10 +1612,10 @@
         </div>
         <div class="tabs"><span>Episodes</span><span>Related</span><span class="on">Details</span></div>
         <p class="synopsis">We turned Fire TV's debug bridge into a possession layer.</p>
-        <img class="arch-img" src="assets/architecture.png" alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, AWS Lambda, the FireStarter agent on Amazon Bedrock AgentCore Runtime, Claude vision on Amazon Bedrock, AgentCore Memory and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation." />
+        <img class="arch-img" src="assets/architecture.png" alt="FireStarter architecture: Fire TV Stick and an ADB bridge in the living room; Amazon API Gateway, the FireStarter AWS Lambda, Claude on Amazon Bedrock and Amazon DynamoDB in the AWS Cloud; ADB pauses the show and drops the accusation." />
       </section>
 
-      <!-- 10: The full season -->
+      <!-- 9: The full season -->
       <section class="slide s-season" aria-label="Every episode is a fight">
         <div class="page-head">
           <h2 class="h">Every episode is a fight.</h2>
@@ -1582,31 +1623,31 @@
         <div style="margin-top: 22px"><span class="picker">Season 1</span> <span class="meta" style="margin-left: 14px">5 episodes</span></div>
         <div class="ep-row">
           <article>
-            <div class="ep-thumb th-4"><div class="ep-bar"><i></i></div></div>
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 35%"><div class="ep-bar"><i></i></div></div>
             <p class="ep-title">1. The Cheating Detector</p>
             <p class="ep-text">Catches whoever watched ahead and tells the sofa. Mid-episode.</p>
             <div class="badges"><span class="rating">TV-MA</span><span class="cc-icon">CC</span>Watched</div>
           </article>
           <article data-step>
-            <div class="ep-thumb th-2"><div class="art-pause"><i></i><i></i></div></div>
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-vote.jpg); --pos: center 30%"><div class="art-pause"><i></i><i></i></div></div>
             <p class="ep-title">2. The Pause of Doom</p>
             <p class="ep-text">Stops your show at the most divisive moment. You vote. Were they on a break?</p>
             <div class="badges"><span class="rating">TV-MA</span><span class="cc-icon">CC</span>10 sec to vote</div>
           </article>
           <article data-step>
-            <div class="ep-thumb th-1"><p class="art-cc">She's right. He never listens.</p></div>
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/couple-together.jpg); --pos: center 35%"><p class="art-cc">She's right. He never listens.</p></div>
             <p class="ep-title">3. Passive-Aggressive Subtitles</p>
             <p class="ep-text">The captions take sides.</p>
             <div class="badges"><span class="rating">TV-MA</span><span class="cc-icon">CC</span>Every line</div>
           </article>
           <article data-step>
-            <div class="ep-thumb th-3"><div class="art-row"><div></div><p>Love Island, ep. 34</p></div></div>
+            <div class="ep-thumb ph-img" style="--img: url(assets/photos/guests-snitch.jpg); --pos: center 40%"></div>
             <p class="ep-title">4. Snitch Mode</p>
             <p class="ep-text">Guests over? Your guilty pleasure goes first in Continue Watching.</p>
             <div class="badges"><span class="rating">TV-MA</span><span class="cc-icon">CC</span>Guests only</div>
           </article>
           <article data-step>
-            <div class="ep-thumb th-night"><div class="gauge-wrap"><div class="gauge"></div><i class="needle"></i></div></div>
+            <div class="ep-thumb ph-img dim" style="--img: url(assets/photos/couple-busted.jpg); --pos: center 40%"><div class="meter"><div class="gauge-wrap"><div class="gauge"></div><i class="needle"></i></div><p class="reading"><b>2</b> of 7 fights · Thursday</p></div></div>
             <p class="ep-title">5. The Fight-o-meter</p>
             <p class="ep-text">Behind on quota by Thursday? It escalates.</p>
             <div class="badges"><span class="rating">TV-MA</span><span class="cc-icon">CC</span>7 a week</div>
@@ -1614,7 +1655,7 @@
         </div>
       </section>
 
-      <!-- 11: Add the channel -->
+      <!-- 10: Add the channel -->
       <section class="slide s-channel" aria-label="Pricing" data-caption="[mother-in-law has entered the chat]">
         <h2 class="h">Add FireStarter to your Fire TV</h2>
         <p class="sub">Cancel anytime. Your relationship may not.</p>
@@ -1628,7 +1669,7 @@
         </div>
       </section>
 
-      <!-- 12: Close as the show's hero page -->
+      <!-- 11: Close as the show's hero page -->
       <section class="slide s-hero" aria-label="Closing" data-enter="disclaimer" data-bug="off">
         <div class="hero-art" role="img" aria-label="Team Purple on stage"></div>
         <h2 class="name hero-name ignite" data-letters>FireStarter</h2>
@@ -1641,8 +1682,9 @@
         </div>
       </section>
 
-      <!-- 13: Every profile is FireStarter now -->
+      <!-- 12: Every profile is FireStarter now -->
       <section class="slide s-who" aria-label="Thank you" data-bug="off">
+        <div class="scene" style="--img: url(assets/photos/cover.jpg); --shade: linear-gradient(rgb(12 10 16 / 0.55), rgb(12 10 16 / 0.85))" aria-hidden="true"></div>
         <h2 class="h">Who's watching?</h2>
         <div class="profiles">
           <div class="profile"><div class="avatar av-fire"></div><p>FireStarter</p></div>

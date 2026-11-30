@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <title>FireStarter architecture</title>
-    <!-- Icons: official AWS Architecture Icons (assets/aws). Source of assets/architecture.png. Render: see architecture/README in the PR, 1728x780, transparent. -->
+    <!-- Icons: official AWS Architecture Icons (assets/aws). Source of assets/architecture.png.
+         Export: Chrome headless, window 1728x810, --default-background-color=00000000 (transparent). -->
     <style>
       @font-face {
         font-family: "Archivo";
@@ -42,16 +43,15 @@
       /* Nodes: icon, name, one line on what it does */
       .node { position: absolute; width: 250px; text-align: center; }
       .node img { width: 96px; height: 96px; display: block; margin: 0 auto 12px; border-radius: 12px; }
-      .node img.outline { filter: invert(1); opacity: 0.92; }
       .node b { display: block; font-size: 25px; font-weight: 800; line-height: 1.15; }
       .node span { display: block; font-size: 19px; line-height: 1.3; color: rgb(245 242 249 / 0.7); margin-top: 6px; }
       .node code { font-family: ui-monospace, Menlo, monospace; font-size: 17px; color: #FFC93C; }
 
-      /* The agent is the focal point */
-      .agent {
+      /* The Lambda is FireStarter's brain: the focal point */
+      .brain {
         position: absolute;
-        left: 1010px;
-        top: 250px;
+        left: 900px;
+        top: 235px;
         width: 330px;
         padding: 26px 24px 28px;
         border-radius: 18px;
@@ -59,9 +59,9 @@
         box-shadow: 0 0 0 4px #FFC93C;
         text-align: center;
       }
-      .agent img { width: 110px; height: 110px; border-radius: 14px; display: block; margin: 0 auto 14px; }
-      .agent b { display: block; font-size: 32px; font-weight: 900; font-stretch: 112%; color: #FFC93C; line-height: 1.05; }
-      .agent span { display: block; font-size: 20px; color: rgb(245 242 249 / 0.75); margin-top: 8px; line-height: 1.3; }
+      .brain img { width: 110px; height: 110px; border-radius: 14px; display: block; margin: 0 auto 14px; }
+      .brain b { display: block; font-size: 34px; font-weight: 900; font-stretch: 112%; color: #FFC93C; line-height: 1.05; }
+      .brain span { display: block; font-size: 20px; color: rgb(245 242 249 / 0.75); margin-top: 8px; line-height: 1.3; }
 
       svg { position: absolute; inset: 0; overflow: visible; }
       .wire { fill: none; stroke: #f5f2f9; stroke-width: 3.5; }
@@ -88,32 +88,23 @@
         <span>Controls the app<br /><code>adb screencap · adb input</code></span>
       </div>
 
-      <div class="node" style="left: 560px; top: 300px; width: 200px">
+      <div class="node" style="left: 590px; top: 300px; width: 200px">
         <img src="../assets/aws/api-gateway.svg" alt="" />
         <b>Amazon API Gateway</b>
       </div>
-      <div class="node" style="left: 790px; top: 300px; width: 190px">
+
+      <div class="brain">
         <img src="../assets/aws/lambda.svg" alt="" />
-        <b>AWS Lambda</b>
+        <b>FireStarter</b>
+        <span>AWS Lambda<br />Catches who watched ahead</span>
       </div>
 
-      <div class="agent">
-        <img src="../assets/aws/agentcore.svg" alt="" />
-        <b>FireStarter agent</b>
-        <span>Amazon Bedrock AgentCore Runtime</span>
-      </div>
-
-      <div class="node" style="left: 1450px; top: 40px">
+      <div class="node" style="left: 1430px; top: 90px">
         <img src="../assets/aws/bedrock.svg" alt="" />
-        <b>Claude vision</b>
-        <span>Amazon Bedrock. Reads the screen, writes the accusation</span>
+        <b>Claude</b>
+        <span>Amazon Bedrock. Writes the accusation</span>
       </div>
-      <div class="node" style="left: 1450px; top: 300px">
-        <img src="../assets/aws/agentcore.svg" alt="" />
-        <b>AgentCore Memory</b>
-        <span>Remembers who watched what</span>
-      </div>
-      <div class="node" style="left: 1450px; top: 560px">
+      <div class="node" style="left: 1430px; top: 460px">
         <img src="../assets/aws/dynamodb.svg" alt="" />
         <b>Amazon DynamoDB</b>
         <span>Keeps the receipts and the logs</span>
@@ -134,28 +125,23 @@
         <text class="tag" x="206" y="342">screen + keys</text>
 
         <!-- 1: bridge to API Gateway -->
-        <path class="wire" d="M292 440 H576" marker-end="url(#a)" />
-        <g class="step"><circle cx="430" cy="440" r="20" /><text x="430" y="440">1</text></g>
+        <path class="wire" d="M292 440 H606" marker-end="url(#a)" />
+        <g class="step"><circle cx="440" cy="440" r="20" /><text x="440" y="440">1</text></g>
         <text class="tag" x="330" y="412">screenshot + what's on</text>
 
-        <!-- 2: API Gateway to Lambda -->
-        <path class="wire" d="M718 348 H818" marker-end="url(#a)" />
-        <g class="step"><circle cx="768" cy="348" r="20" /><text x="768" y="348">2</text></g>
+        <!-- 2: API Gateway to the Lambda -->
+        <path class="wire" d="M744 348 H896" marker-end="url(#a)" />
+        <g class="step"><circle cx="820" cy="348" r="20" /><text x="820" y="348">2</text></g>
 
-        <!-- 3: Lambda to agent -->
-        <path class="wire" d="M942 348 H1006" marker-end="url(#a)" />
-        <g class="step"><circle cx="975" cy="300" r="20" /><text x="975" y="300">3</text></g>
+        <!-- 3: the Lambda fans out to Claude and DynamoDB -->
+        <path class="wire" d="M1234 340 C1330 340 1330 138 1500 138" marker-end="url(#a)" />
+        <path class="wire" d="M1234 420 C1330 420 1330 508 1500 508" marker-end="url(#a)" />
+        <g class="step"><circle cx="1300" cy="380" r="20" /><text x="1300" y="380">3</text></g>
 
-        <!-- 4: agent fans out to vision, memory, receipts -->
-        <path class="wire" d="M1344 330 C1400 330 1400 90 1520 90" marker-end="url(#a)" />
-        <path class="wire" d="M1344 350 H1518" marker-end="url(#a)" />
-        <path class="wire" d="M1344 370 C1400 370 1400 610 1520 610" marker-end="url(#a)" />
-        <g class="step"><circle cx="1400" cy="350" r="20" /><text x="1400" y="350">4</text></g>
-
-        <!-- 5: back to the living room: pause and accuse -->
-        <path class="wire back" d="M1175 560 V720 H190 V600" marker-end="url(#ay)" />
-        <g class="step"><circle cx="700" cy="720" r="20" /><text x="700" y="720">5</text></g>
-        <text class="tag y" x="730" y="706">ADB pauses the show and drops the accusation</text>
+        <!-- 4: back to the living room: pause and accuse -->
+        <path class="wire back" d="M1065 530 V720 H190 V600" marker-end="url(#ay)" />
+        <g class="step"><circle cx="540" cy="720" r="20" /><text x="540" y="720">4</text></g>
+        <text class="tag y" x="570" y="706">ADB pauses the show and drops the accusation</text>
       </svg>
     </div>
   </body>
