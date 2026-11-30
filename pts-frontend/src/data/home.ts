@@ -43,7 +43,7 @@ export const posters: Poster[] = [
   },
   {id: 'p3', title: 'DARK HOUND', image: require('../assets/poster3.jpg')},
   {id: 'p4', title: 'THE WARD', image: require('../assets/poster4.jpg')},
-  {id: 'p5', title: 'ALL HIS FAULT', image: require('../assets/poster5.jpg')},
+  {id: 'p5', title: 'ALL HIS CREDIT', image: require('../assets/poster5.jpg')},
   {id: 'p6', title: 'HIGHWAY 9', image: require('../assets/poster6.jpg')},
 ];
 
